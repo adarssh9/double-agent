@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cd5751ce",
+    "file": "cd5751ce.json",
+    "created_at": "2026-12-12T20:34:34.455015Z",
+    "winner": "double_agent",
+    "models": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+    ],
+    "headline": "Double Agents win · Ghost burned (innocent) · cd5751ce"
+  },
+  {
+    "id": "3ca786a4",
+    "file": "3ca786a4.json",
+    "created_at": "2026-12-12T20:06:50.983490Z",
+    "winner": "operative",
+    "models": [
+      "openai/gpt-oss-120b"
+    ],
+    "headline": "Operatives win · Ghost burned (traitor) · 3ca786a4"
+  }
+]

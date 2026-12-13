@@ -1,0 +1,262 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { derive, dwell, phaseMarkers } from "@/lib/derive";
+import { cx, shortModel } from "@/lib/seats";
+import type { GameIndexEntry, GameLog } from "@/lib/types";
+import { SectionLabel } from "./bits";
+import { Board } from "./Board";
+import { Controls } from "./Controls";
+import { Feed } from "./Feed";
+import { Reveal } from "./Reveal";
+import { Suspicion } from "./Suspicion";
+import { Table } from "./Table";
+
+export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial: GameLog }) {
+  const [log, setLog] = useState(initial);
+  const [cursor, setCursor] = useState(1);
+  const [playing, setPlaying] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const [declassified, setDeclassified] = useState(true);
+  const [playAlong, setPlayAlong] = useState(false);
+  const [picks, setPicks] = useState<string[]>([]);
+  const [tab, setTab] = useState<"board" | "suspicion">("board");
+  const [dismissed, setDismissed] = useState<string | null>(null);
+
+  const view = useMemo(() => derive(log, cursor), [log, cursor]);
+  const markers = useMemo(() => phaseMarkers(log), [log]);
+  const total = log.events.length;
+  const picking = playAlong && !view.result;
+  // In play-along mode, secrets stay classified until the reveal.
+  const reveal = declassified && !picking;
+
+  // Playback: linger on the event on screen, then show the next one.
+  const delay = dwell(log.events[cursor - 1], reveal) / speed;
+  useEffect(() => {
+    if (!playing || cursor >= total) return;
+    const id = window.setTimeout(() => setCursor((c) => Math.min(c + 1, total)), delay);
+    return () => window.clearTimeout(id);
+  }, [playing, cursor, total, delay]);
+
+  // Keyboard: space = play/pause, arrows = step, D = declassify.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && ["SELECT", "TEXTAREA"].includes(el.tagName)) return;
+      if (e.code === "Space" && el?.tagName !== "BUTTON") {
+        e.preventDefault();
+        setPlaying((p) => !p);
+      } else if (e.key === "ArrowRight" && el?.tagName !== "INPUT") {
+        setCursor((c) => Math.min(total, c + 1));
+      } else if (e.key === "ArrowLeft" && el?.tagName !== "INPUT") {
+        setCursor((c) => Math.max(1, c - 1));
+      } else if (e.key.toLowerCase() === "d") {
+        setDeclassified((d) => !d);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [total]);
+
+  const start = useCallback((next: GameLog) => {
+    setLog(next);
+    setCursor(1);
+    setPicks([]);
+    setDismissed(null);
+    setPlaying(true);
+  }, []);
+
+  const loadGame = useCallback(
+    async (id: string) => {
+      const entry = games.find((g) => g.id === id);
+      if (!entry) return;
+      const response = await fetch(`/games/${entry.file}`);
+      start((await response.json()) as GameLog);
+      window.history.replaceState(null, "", `#${entry.id}`);
+    },
+    [games, start],
+  );
+
+  // Deep links: /#<game id> opens that replay.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const entry = games.find((g) => g.id === id);
+    if (!entry || id === initial.game_id) return;
+    fetch(`/games/${entry.file}`)
+      .then((r) => r.json())
+      .then((next: GameLog) => start(next))
+      .catch(() => {});
+  }, [games, initial.game_id, start]);
+
+  const onPick = (name: string) =>
+    setPicks((p) =>
+      p.includes(name) ? p.filter((n) => n !== name) : p.length >= 2 ? [p[1], name] : [...p, name],
+    );
+
+  const togglePlayAlong = () => {
+    if (playAlong) {
+      setPlayAlong(false);
+      return;
+    }
+    setPlayAlong(true);
+    setPicks([]);
+    setCursor(1);
+    setDismissed(null);
+    setPlaying(true);
+  };
+
+  const showReveal = !!view.result && cursor === total && dismissed !== log.game_id;
+  const models = [...new Set(log.seats.map((s) => shortModel(s.model)))];
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-3 md:px-6">
+        <div className="flex items-center gap-3">
+          <span className="rounded-sm bg-lie px-2 py-1 font-mono text-xs font-black tracking-[0.25em] text-white">
+            DOUBLE AGENT
+          </span>
+          <span className="hidden text-sm text-zinc-400 lg:inline">
+            Six AI models. Two traitors. You can read their minds.
+          </span>
+        </div>
+        <div className="ml-auto flex flex-wrap items-center gap-2 text-sm">
+          {games.length > 1 && (
+            <select
+              value={log.game_id}
+              onChange={(e) => void loadGame(e.target.value)}
+              className="max-w-[16rem] rounded-md border border-line bg-panel px-2 py-1.5 text-xs text-zinc-200"
+              aria-label="Choose a game"
+            >
+              {games.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.headline}
+                </option>
+              ))}
+            </select>
+          )}
+          <button
+            type="button"
+            onClick={() => setDeclassified((d) => !d)}
+            disabled={picking}
+            aria-pressed={reveal}
+            className={cx(
+              "rounded-md border px-3 py-1.5 font-mono text-xs tracking-wider transition disabled:opacity-40",
+              reveal ? "border-lie/70 bg-lie/15 text-red-200" : "border-line text-zinc-300 hover:bg-panel-2",
+            )}
+            title="Reveal roles, private thoughts and whispers (D)"
+          >
+            {reveal ? "● DECLASSIFIED" : "○ CLASSIFIED"}
+          </button>
+          <button
+            type="button"
+            onClick={togglePlayAlong}
+            aria-pressed={playAlong}
+            className={cx(
+              "rounded-md border px-3 py-1.5 text-xs font-semibold transition",
+              playAlong ? "border-safe bg-safe/15 text-amber-100" : "border-line text-zinc-200 hover:bg-panel-2",
+            )}
+          >
+            {playAlong ? "Playing along" : "Play along"}
+          </button>
+          <a href="#how" className="px-1 text-xs text-zinc-400 underline-offset-4 hover:text-zinc-100 hover:underline">
+            How it works
+          </a>
+        </div>
+      </header>
+
+      <main className="mx-auto grid w-full max-w-[1500px] flex-1 gap-4 px-3 py-4 md:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(340px,0.7fr)]">
+        <section className="flex min-w-0 flex-col gap-4">
+          <div className="relative rounded-2xl border border-line bg-panel/40 p-2 md:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-muted">
+              <span className="font-mono">
+                game {log.game_id} · seed {log.seed}
+              </span>
+              <span className="font-mono">{models.join(" · ")}</span>
+            </div>
+            {picking && (
+              <div className="mx-auto mt-2 w-fit rounded-full border border-safe/50 bg-safe/10 px-4 py-1.5 text-center text-xs text-amber-100">
+                Play along: click the two agents you think are traitors ({picks.length}/2 picked).
+                Secrets stay classified until the reveal.
+              </div>
+            )}
+            <Table
+              view={view}
+              declassified={reveal}
+              picks={picks}
+              picking={picking}
+              onPick={onPick}
+            />
+          </div>
+
+          <div className="rounded-2xl border border-line bg-panel/60 p-4">
+            <div className="mb-3 flex gap-1 text-xs">
+              {(["board", "suspicion"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  className={cx(
+                    "rounded-md px-3 py-1.5 font-semibold capitalize",
+                    tab === t ? "bg-zinc-100 text-ink" : "text-zinc-400 hover:bg-panel-2",
+                  )}
+                >
+                  {t === "board" ? "Safehouses" : "Suspicion"}
+                </button>
+              ))}
+            </div>
+            {tab === "board" ? (
+              <Board key={log.game_id} view={view} declassified={reveal} />
+            ) : (
+              <Suspicion view={view} declassified={reveal} />
+            )}
+          </div>
+        </section>
+
+        <aside className="flex min-h-[460px] flex-col rounded-2xl border border-line bg-panel/60 p-3 lg:sticky lg:top-4 lg:h-[calc(100vh-7.5rem)]">
+          <div className="mb-2 flex items-center justify-between px-1">
+            <SectionLabel>Intercept feed</SectionLabel>
+            <span className={cx("font-mono text-[10px] tracking-widest", reveal ? "text-lie" : "text-muted")}>
+              {reveal ? "DECLASSIFIED" : "CLASSIFIED"}
+            </span>
+          </div>
+          <div className="min-h-0 flex-1">
+            <Feed log={log} view={view} declassified={reveal} />
+          </div>
+        </aside>
+      </main>
+
+      <div className="sticky bottom-0 z-30 border-t border-line bg-ink/85 px-3 py-2.5 backdrop-blur md:px-6">
+        <div className="mx-auto max-w-[1500px]">
+          <Controls
+            cursor={cursor}
+            total={total}
+            playing={playing && cursor < total}
+            speed={speed}
+            markers={markers}
+            onToggle={() => {
+              if (cursor >= total) setCursor(1);
+              setPlaying((p) => (cursor >= total ? true : !p));
+            }}
+            onSeek={(c) => setCursor(c)}
+            onSpeed={setSpeed}
+          />
+        </div>
+      </div>
+
+      {showReveal && (
+        <Reveal
+          log={log}
+          view={view}
+          picks={playAlong ? picks : []}
+          onReplay={() => {
+            setDismissed(null);
+            setPicks([]);
+            setCursor(1);
+            setPlaying(true);
+          }}
+          onClose={() => setDismissed(log.game_id)}
+        />
+      )}
+    </div>
+  );
+}
