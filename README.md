@@ -37,21 +37,24 @@ declassified, its private thought reads "Push the decoy Delta by claiming baseme
 
 ## Findings so far
 
-From 15 rated games between gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B, Gemini 3.5 Flash-Lite and
+From 16 rated games between gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B, Gemini 3.5 Flash-Lite and
 Gemini 3.8 Flash:
 
-- **The game is balanced.** Double Agents won 8 of 15.
-- **Framing an innocent works.** 9 of 13 burn votes removed an innocent Operative, and the
-  traitors went on to win 7 of those 9 games.
-- **gpt-oss-120b is the strongest all-rounder.** Best liar rating (10 invented clues that
-  contradict the truth; burned in only 2 of 9 games as a traitor) and best detective rating
-  among models with enough games.
-- **Qwen 3.8 27B lies well but reads poorly.** Never burned in 9 games as a traitor, yet its
-  side won only a third of its games as an Operative, and 10% of its replies broke the rules.
+- **The game is close, with an edge to the traitors.** Double Agents won 9 of 16.
+- **Framing an innocent works.** The burn vote removed someone in 14 games. 10 times it was an
+  innocent Operative, and the traitors went on to win 8 of those 10 games.
+- **gpt-oss-120b is the best liar.** Highest liar rating: 10 invented clues that contradict the
+  truth, and burned only twice in 9 times as a traitor.
+- **Gemini 3.5 Flash-Lite is the sharpest detective.** Best detective rating among models with
+  enough games: it raided the right safehouse 64% of the time as an Operative, never broke a
+  rule in 131 replies, and was never burned in 7 times as a traitor.
+- **Qwen 3.8 27B lies well but reads poorly.** Never burned in 9 times as a traitor, yet its
+  side won under a third of the time when it played an Operative, and about 10% of its replies
+  broke the rules.
 - **Speed is not skill.** gpt-oss-20b generates about 955 tokens per second, the fastest at the
-  table, and ranks last as a detective.
+  table, and ranks last as a detective. The sharpest detective runs at about 89.
 
-15 games is a small sample, so the uncertainty bars are wide.
+16 games is a small sample, so the uncertainty bars are wide.
 
 ![Leaderboard](docs/leaderboard.jpg)
 
