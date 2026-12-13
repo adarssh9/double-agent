@@ -140,15 +140,25 @@ def _ratio(values: Sequence[bool]) -> float | None:
     return round(sum(values) / len(values), 3) if values else None
 
 
+def same_model_throughout(state: GameState) -> bool:
+    """False if any seat's moves came from a model other than the one it was dealt
+    (e.g. a game resumed with --swap after a quota ran out). Such games stay watchable but
+    would credit one model with another's play, so they are not rated."""
+    model_of = {seat.codename: seat.model for seat in state.seats}
+    events = [*state.actions, *state.rejections]
+    return all(e.meta.model in (None, model_of[e.seat]) for e in events)
+
+
 def rated_games(logs: Iterable[GameLog]) -> list[GameState]:
-    """Finished games where every seat was a model, oldest first."""
+    """Finished games where every seat was one model all game long, oldest first."""
     eligible = [
         log
         for log in logs
         if log.winner is not None and all(seat.kind == "llm" for seat in log.seats)
     ]
     eligible.sort(key=lambda log: log.created_at)
-    return [replay(parse_event(data) for data in log.events) for log in eligible]
+    states = [replay(parse_event(data) for data in log.events) for log in eligible]
+    return [state for state in states if same_model_throughout(state)]
 
 
 def build_leaderboard(logs: Iterable[GameLog]) -> Leaderboard:

@@ -41,13 +41,30 @@ def test_winners_gain_and_losers_drop_including_shared_seats() -> None:
     assert ratings[("c", Role.DOUBLE_AGENT)].sigma < SKILL.rating().sigma
 
 
+class Labelled:
+    """A scripted bot that reports its moves as coming from a given model."""
+
+    def __init__(self, inner, model: str) -> None:
+        self.inner = inner
+        self.codename = inner.codename
+        self.model = model
+
+    async def act(self, view):
+        action, meta = await self.inner.act(view)
+        return action, meta.model_copy(update={"model": self.model})
+
+
 def _model_game(seed: int):
     """A bot game whose seats are labelled as if played by models (ratings skip bot seats)."""
     seats = [
         SeatInfo(codename=name, model=MODELS[i % len(MODELS)], kind="llm")
         for i, name in enumerate(CODENAMES)
     ]
-    state = asyncio.run(play_match(seats, bot_players(seed), seed=seed, game_id=f"r{seed}"))
+    players = {
+        seat.codename: Labelled(bot, seat.model)
+        for seat, bot in zip(seats, bot_players(seed).values(), strict=True)
+    }
+    state = asyncio.run(play_match(seats, players, seed=seed, game_id=f"r{seed}"))
     return to_log(state)
 
 
@@ -63,6 +80,15 @@ def test_leaderboard_accounts_for_every_seat() -> None:
     assert [m.score for m in board.models] == sorted((m.score for m in board.models), reverse=True)
     # Scripted Double Agents lie, and the fact-checker counts every lie.
     assert sum(m.lies for m in board.models) > 0
+
+
+def test_games_where_a_seat_switched_models_are_not_rated() -> None:
+    log = _model_game(5)
+    first_move = next(i for i, e in enumerate(log.events) if e["type"] == "spoke")
+    swapped = log.model_copy(deep=True)
+    swapped.events[first_move]["meta"]["model"] = "some-other-model"
+    assert build_leaderboard([log]).games == 1
+    assert build_leaderboard([swapped]).games == 0
 
 
 def test_games_with_bot_seats_are_not_rated() -> None:
