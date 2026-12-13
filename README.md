@@ -79,6 +79,7 @@ The game runner (Python, holds the API keys) and the website (static, no keys) n
 run time: recorded event logs in git are the only bridge.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart TB
     subgraph RUNNER["① Game runner · Python 3.12 · uv · owner only, holds the API keys"]
         direction LR

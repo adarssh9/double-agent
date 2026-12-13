@@ -28,6 +28,7 @@ costs nothing to host, and every replay loads instantly.
 ## 1. System overview
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart TB
     subgraph RUNNER["① Game runner · Python 3.12 · uv · owner only, holds the API keys"]
         direction LR
@@ -146,6 +147,7 @@ sequenceDiagram
 ## 3. Match loop (LangGraph)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart LR
     S0(("START")) --> ADV["advance<br/>the engine emits phase_started,<br/>burn_resolved, game_over"]
     ADV -->|"talk phase"| TALK["talk<br/>one speaker at a time"]
@@ -168,6 +170,7 @@ flowchart LR
 The game the loop walks through:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart TB
     subgraph R1["Round 1"]
         direction LR
@@ -200,6 +203,7 @@ A hidden-role game is only meaningful if no model can see another's secrets.
 property-tested.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart TB
     HIDDEN[("Hidden state in the log<br/>roles · real safehouse<br/>clue hands · thoughts<br/>whispers · lie checks")]
     HIDDEN --> OBS{{"observe(state, seat)<br/>the only way in"}}
@@ -243,6 +247,7 @@ State is never edited directly. It is rebuilt by applying events in order, so ev
 is a fold over the same log.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart LR
     LOG[("Event log<br/>game_created · phase_started · spoke<br/>whispered · burn_voted · burn_resolved<br/>raid_voted · action_rejected · game_over")]
     LOG -->|"replay()"| STATE["GameState<br/>rebuilt by every graph node"]
@@ -380,6 +385,7 @@ flowchart TB
 ## 9. Delivery
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
 flowchart LR
     DEV["Owner<br/>local CLI games"] -->|"git push"| MAIN["GitHub main"]
     MAN["Actions: tournament<br/>manual only"] -->|"commits replays<br/>and leaderboard"| MAIN
