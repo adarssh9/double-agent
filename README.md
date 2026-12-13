@@ -22,6 +22,9 @@ declassified, its private thought reads "Push the decoy Delta by claiming baseme
 - **Jump to key moments**: invented clues, the traitors coordinating, an innocent burned, the
   final raid. Every moment has a shareable link (`/#<game>@<move>`).
 - **Play along**: watch blind, accuse two agents, then compare your read with the AIs'.
+- **Sound on** (off by default): typewriter clicks panned to each speaker's seat, whispers,
+  rubber-stamp lies, ballots, a heartbeat before the raid, all synthesized live with the Web
+  Audio API (no audio files).
 - **Leaderboard**: each model rated separately as a liar and as a detective, with uncertainty.
 
 | Burn vote | Whispers | Phone |

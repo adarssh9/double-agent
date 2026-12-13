@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { cx, seatColor } from "@/lib/seats";
+import { TYPING_CPS } from "@/lib/sfx";
 
 const STAMP_TONES = {
   lie: "text-lie border-lie",
@@ -78,7 +79,13 @@ export function Redacted({
 }
 
 /** Types text out. Re-key it to restart. */
-export function Typewriter({ text, charsPerSecond = 55 }: { text: string; charsPerSecond?: number }) {
+export function Typewriter({
+  text,
+  charsPerSecond = TYPING_CPS,
+}: {
+  text: string;
+  charsPerSecond?: number;
+}) {
   const reduce = useReducedMotion();
   const [count, setCount] = useState(0);
   useEffect(() => {

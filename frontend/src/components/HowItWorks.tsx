@@ -12,6 +12,7 @@ const WATCHING = [
   ["LIE / SAFE LIE", "The engine fact-checks every claim. A safe lie is invented but still true about the real safehouse."],
   ["Safehouses", "Filters live as clues are claimed. Ignore a player's claims to test a theory."],
   ["Play along", "Watch blind, accuse two agents, and see how your read compares with the AIs'."],
+  ["Sound", "Typing, whispers, stamps and votes, positioned at each speaker's seat. Synthesized live in the browser; press M to toggle."],
 ];
 
 const UNDER_THE_HOOD = [

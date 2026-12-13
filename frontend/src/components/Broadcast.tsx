@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { derive, dwell, phaseMarkers } from "@/lib/derive";
-import { cx, shortModel } from "@/lib/seats";
+import { cx, seatPosition, shortModel } from "@/lib/seats";
+import { playEvent } from "@/lib/sfx";
+import { sound, useSoundOn, useSoundPreference } from "@/lib/sound";
 import type { GameIndexEntry, GameLog } from "@/lib/types";
 import { SectionLabel } from "./bits";
 import { Board } from "./Board";
@@ -11,6 +13,7 @@ import { Feed } from "./Feed";
 import { Moments } from "./Moments";
 import { Reveal } from "./Reveal";
 import { SiteHeader } from "./SiteHeader";
+import { SoundToggle, SpeakerIcon } from "./SoundToggle";
 import { Suspicion } from "./Suspicion";
 import { Table } from "./Table";
 
@@ -40,7 +43,7 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
     return () => window.clearTimeout(id);
   }, [playing, cursor, total, delay]);
 
-  // Keyboard: space = play/pause, arrows = step, D = declassify.
+  // Keyboard: space = play/pause, arrows = step, D = declassify, M = sound.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
@@ -54,11 +57,82 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
         setCursor((c) => Math.max(1, c - 1));
       } else if (e.key.toLowerCase() === "d") {
         setDeclassified((d) => !d);
+      } else if (e.key.toLowerCase() === "m") {
+        void sound.toggle();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [total]);
+
+  // --- Sound ---------------------------------------------------------------------------
+  const soundOn = useSoundOn();
+  const soundPreference = useSoundPreference();
+
+  // Someone who turned sound on before gets it back at their first click or key press
+  // (browsers don't allow audio before one). The sound button itself and the M key handle
+  // their own toggling, so they are skipped here.
+  useEffect(() => {
+    if (sound.preference() !== "on") return;
+    const arm = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("[data-sound-toggle]")) return;
+      if (e instanceof KeyboardEvent && e.key.toLowerCase() === "m") return;
+      void sound.enable();
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+    };
+    window.addEventListener("pointerdown", arm);
+    window.addEventListener("keydown", arm);
+    return () => {
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+    };
+  }, []);
+
+  const revealRef = useRef(reveal);
+  useEffect(() => {
+    revealRef.current = reveal;
+  }, [reveal]);
+
+  // Each move makes its sound. Normal playback (one step forward) also types the speech out
+  // with clicks; a jump plays only where it lands, after a short pause so scrubbing is quiet.
+  const lastCursor = useRef(cursor);
+  const lastGame = useRef(log.game_id);
+  useEffect(() => {
+    const stepped = lastGame.current === log.game_id && cursor === lastCursor.current + 1;
+    lastCursor.current = cursor;
+    lastGame.current = log.game_id;
+    if (!soundOn) return;
+    sound.cancelTyping();
+    const names = log.seats.map((seat) => seat.codename);
+    const panOf = (seat: string | null | undefined) => {
+      const index = names.indexOf(seat ?? "");
+      return index < 0 ? 0 : ((seatPosition(index, names.length).x - 50) / 50) * 0.75;
+    };
+    const play = () =>
+      playEvent(log.events[cursor - 1], { typing: stepped, revealed: revealRef.current, panOf });
+    if (stepped) {
+      play();
+      return;
+    }
+    const id = window.setTimeout(play, 200);
+    return () => window.clearTimeout(id);
+  }, [cursor, log, soundOn]);
+
+  // A faint hum while a game is playing.
+  const humming = soundOn && playing && cursor < total;
+  useEffect(() => {
+    if (humming) sound.startDrone();
+    else sound.stopDrone();
+  }, [humming]);
+  useEffect(
+    () => () => {
+      sound.stopDrone();
+      sound.cancelTyping();
+    },
+    [],
+  );
 
   /** Load a game; with `at`, open paused at that point of the timeline. */
   const start = useCallback((next: GameLog, at?: number) => {
@@ -170,6 +244,7 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
           >
             {playAlong ? "Playing along" : "Play along"}
           </button>
+          <SoundToggle />
           <a href="#how" className="px-1 text-xs text-zinc-400 underline-offset-4 hover:text-zinc-100 hover:underline">
             How it works
           </a>
@@ -184,6 +259,17 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
               </span>
               <span className="font-mono">{models.join(" · ")}</span>
             </div>
+            {!soundOn && soundPreference !== "off" && !picking && (
+              <button
+                type="button"
+                data-sound-toggle
+                onClick={() => void sound.toggle()}
+                className="relative z-20 mx-auto mt-2 flex w-fit items-center gap-2 rounded-full border border-line bg-panel-2/90 px-4 py-1.5 text-xs whitespace-nowrap text-zinc-200 shadow-lg backdrop-blur transition hover:border-zinc-500 hover:text-white sm:absolute sm:top-9 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2"
+              >
+                <SpeakerIcon on={false} />
+                Turn on sound for the full broadcast
+              </button>
+            )}
             {picking && (
               <div className="mx-auto mt-2 w-fit rounded-full border border-safe/50 bg-safe/10 px-4 py-1.5 text-center text-xs text-amber-100">
                 Play along: click the two agents you think are traitors ({picks.length}/2 picked).
