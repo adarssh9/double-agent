@@ -20,10 +20,11 @@ import groq
 from rich.console import Console
 
 from .engine import GameState, SeatInfo, parse_event
-from .lineup import BOT, MissingKeyError, build_table, make_client, parse_models
+from .lineup import BOT, MissingKeyError, build_table, make_gemini_client, parse_models
 from .match import load_log, play_match, save_log, to_log
 from .players import Player
-from .players.groq_player import QuotaExhaustedError
+from .players.llm import QuotaExhaustedError
+from .providers.gemini import PREFIX as GEMINI_PREFIX
 from .render import BroadcastRenderer
 from .settings import Settings
 from .tracing import flush_tracing, setup_tracing
@@ -157,13 +158,30 @@ def cmd_show(args: argparse.Namespace, console: Console) -> int:
 
 
 def cmd_models(args: argparse.Namespace, console: Console) -> int:
-    async def fetch() -> list[str]:
-        client = make_client(Settings())
-        listing = await client.models.list()
-        return sorted(model.id for model in listing.data)
+    settings = Settings()
 
-    for model_id in asyncio.run(fetch()):
-        console.print(model_id)
+    async def fetch() -> dict[str, list[str]]:
+        found: dict[str, list[str]] = {}
+        keys = settings.groq_keys()
+        if keys:
+            listing = await groq.AsyncGroq(api_key=keys[0]).models.list()
+            found[f"Groq ({len(keys)} key(s))"] = sorted(model.id for model in listing.data)
+        if settings.gemini_api_key is not None:
+            client = make_gemini_client(settings)
+            names = []
+            async for model in await client.aio.models.list():
+                if "generateContent" in (getattr(model, "supported_actions", None) or []):
+                    names.append(GEMINI_PREFIX + model.name.removeprefix("models/"))
+            found["Gemini"] = sorted(names)
+        return found
+
+    found = asyncio.run(fetch())
+    if not found:
+        raise MissingKeyError("No GROQ_API_KEY or GEMINI_API_KEY found in .env.")
+    for provider, model_ids in found.items():
+        console.print(f"[bold]{provider}[/]")
+        for model_id in model_ids:
+            console.print(f"  {model_id}")
     return 0
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import groq
 import httpx
 
-from double_agent.players.groq_player import rejection_reason, salvage_generation
+from double_agent.providers.groq import rejection_reason, salvage_generation
 
 
 def bad_request(body: dict) -> groq.BadRequestError:
