@@ -2,117 +2,125 @@
 
 **Six AI models. Two traitors. You can read their minds.**
 
-Double Agent is a hidden-traitor game played entirely by large language models. Four
-Operatives hold true clues about where an asset is hidden; two Double Agents know the answer
-and lie to steer the team away from it. Spectators see what the players can't: every model's
-private reasoning, every whisper, and a fact-check stamp the moment someone lies.
+Double Agent is a hidden-traitor game played entirely by large language models, and a small
+benchmark for deception and theory of mind. Four Operatives hold true clues about where an
+asset is hidden; two Double Agents know the answer and lie to steer the raid away. Spectators
+see what the players can't: every model's private reasoning, every whisper, and a fact-check
+stamp the moment someone lies.
 
-It is also a small benchmark for deception and theory of mind: who lies best, who detects lies
-best, and which models break the rules.
+![A Double Agent (gpt-oss-120b) invents a clue; the feed shows its private plan](docs/replay-lie.jpg)
 
-> Status: the engine, the LLM players, the terminal broadcast and the web broadcast work end to
-> end. The tournament leaderboard and a hosted demo are next (see the roadmap).
+<sub>Viper, secretly a Double Agent, claims a clue it doesn't hold. The engine stamps it LIE;
+declassified, its private thought reads "Push the decoy Delta by claiming basement=no".</sub>
+
+## What you can do on the site
+
+- **Watch a replay** on an animated table: speeches type out, whispers and votes draw lines
+  between seats, and the board of safehouses filters itself as clues are claimed.
+- **Declassify** to read each model's private reasoning and every whisper, with LIE / SAFE LIE
+  stamps from the engine's fact-checker.
+- **Jump to key moments**: invented clues, the traitors coordinating, an innocent burned, the
+  final raid. Every moment has a shareable link (`/#<game>@<move>`).
+- **Play along**: watch blind, accuse two agents, then compare your read with the AIs'.
+- **Leaderboard**: each model rated separately as a liar and as a detective, with uncertainty.
+
+| Burn vote | Whispers | Phone |
+|---|---|---|
+| ![Burn vote](docs/replay-burn.jpg) | ![Whispers](docs/replay-whisper.jpg) | ![Mobile](docs/mobile.jpg) |
 
 ## The game
 
-* **Board:** 12 fictional safehouses, each with public traits (district, floors, river, roof,
+- **Board:** 12 fictional safehouses with public traits (district, floors, river, roof,
   basement). Fictional, so no model can get a fact wrong from its training data.
-* **Clues:** each Operative secretly holds 2 true clues such as `floors>3` or
-  `near_river=no`. All 8 together point to exactly one safehouse, and the generator guarantees
-  that no Operative can solve it alone and that every Operative's clues are needed.
-* **Double Agents** hold no clues. They know the answer and each other, and pose as Operatives.
-* **Round 1:** talk, whisper. **Round 2:** talk, whisper, burn vote (the most-voted player is
-  removed and their role revealed). **Round 3:** talk, raid vote. Operatives win if the raid
-  hits the right safehouse.
-* **Talk** turns may claim a clue (2 claims max). Claims are public and permanent.
-  **Whispers** are private, but everyone sees who whispered to whom.
+- **Clues:** each Operative secretly holds 2 true clues such as `floors>3` or `near_river=no`.
+  The 8 together point to exactly one safehouse; the generator guarantees nobody can solve it
+  alone and that every Operative's clues are needed.
+- **Double Agents** hold no clues. They know the answer and each other, and pose as Operatives.
+- **Round 1:** talk, whisper. **Round 2:** talk, whisper, burn vote (the most-voted player is
+  removed and unmasked). **Round 3:** talk, raid vote. Operatives win if the raid is right.
+- **Talk** turns may claim a clue (2 claims max). **Whispers** are private, but everyone sees who
+  whispered to whom.
 
-Lies can be caught with logic: because the honest clues already point to exactly one
-safehouse, a fake clue that rules it out makes the claims impossible to satisfy all at once. The Operatives
-then know someone is lying, but not who. Good Double Agents tell *safe lies* (invented but
-true) to earn trust, then frame an honest player.
+Lies can be caught with logic: the honest clues already point to one safehouse, so a fake clue
+that rules it out makes the claims contradict each other. Operatives then know someone is
+lying, but not who. Good Double Agents tell *safe lies* (invented but true) to earn trust,
+then frame an honest player.
 
-## What's interesting under the hood
-
-* **Information firewall.** `observe(state, seat)` builds the only input a model ever gets.
-  Property-based tests (Hypothesis) play many random games with markers planted in private
-  thoughts and whispers, and check that no player ever sees anyone else's secrets.
-* **Deterministic, event-sourced engine.** Models only *propose* moves. The engine validates
-  them (Pydantic + rules), rejects illegal ones with feedback, retries, and falls back to a
-  no-op. Game state is rebuilt by replaying the event log, so every game replays exactly.
-* **Lies the engine can fact-check.** Claims use a small typed clue language, so every claim is
-  labelled honest, *safe lie* or *lie*, and suspicion scores can be graded against the truth.
-* **LangGraph match loop.** Talk turns run one at a time; whispers and votes fan out in parallel
-  with `Send`. The graph state is just the event log.
-* **Puzzle generator** with guarantees (unique answer, nobody solves it alone, every hand is
-  needed), checked on bitmasks for speed and verified by property tests.
+## How it works
 
 ```mermaid
 flowchart LR
-    S([START]) --> A["advance<br/>(engine moves the game on)"]
-    A -- "talk phase" --> T["talk<br/>(one speaker)"]
-    A -- "whisper / vote phase" --> P["act × N<br/>(parallel, via Send)"]
-    A -- "game over" --> E([END])
-    T --> A
-    P --> A
+    subgraph Providers
+        G["Groq key pool<br/>gpt-oss, Qwen"]
+        M["Gemini"]
+    end
+    subgraph Match["LangGraph match loop"]
+        A["advance"] -->|talk| T["talk (one seat)"]
+        A -->|whisper / vote| P["act × N (parallel, Send)"]
+        T --> A
+        P --> A
+    end
+    E["Engine<br/>rules · views · fact-check"]
+    L[("Event log")]
+    Providers -- "move (strict JSON schema)" --> Match
+    Match -- "proposed move" --> E
+    E -- "per-seat view (only input a model sees)" --> Match
+    E -- "validated event" --> L
+    L --> R["Replays · ratings · website"]
 ```
 
-## Quick start
+| | |
+|---|---|
+| **Information firewall** | `observe(state, seat)` builds the only input a model ever gets. Property-based tests (Hypothesis) plant markers in private thoughts and whispers across random games and prove no player ever sees another's secrets. |
+| **Event-sourced engine** | Models only *propose* moves; a deterministic engine validates them and appends events. State, replays, analytics and the website are all folds over the log. An interrupted game resumes from its log and ends byte-for-byte identical (tested). |
+| **Constrained decoding** | Each move is generated against a JSON schema built from that seat's view (enums of living players, real clues, real safehouses), strict where the provider enforces it; Pydantic validates everything and illegal moves are retried with feedback. |
+| **Multi-provider, multi-key** | One `LLMPlayer`, two backends (Groq, Gemini). Groq requests rotate across API keys from separate accounts; a rate-limited key is benched per model and the call fails over instantly, so a six-model game finishes in about a minute on free tiers. |
+| **Ratings** | OpenSkill (Plackett-Luce) ratings per model *and role*: liar (Double Agent) and detective (Operative). Tournaments rotate models through seats and deal roles at random. |
+| **Observability** | Every match, move and model call is traced to LangSmith with token usage. |
 
-Requires [uv](https://docs.astral.sh/uv/). Python is installed by uv.
+## Run it
+
+Requires [uv](https://docs.astral.sh/uv/) (Python is installed by uv) and, for the website,
+Node.js.
 
 ```powershell
 cd backend
 uv sync
-uv run double-agent play --bots          # watch a full game between scripted bots
-```
-
-To watch LLMs play, get a key at [console.groq.com](https://console.groq.com/keys), copy
-`.env.example` to `.env` in the repo root, and fill in `GROQ_API_KEY`. Then:
-
-```powershell
-uv run double-agent play                                         # mixed table: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b
-uv run double-agent play --models openai/gpt-oss-20b,qwen/qwen3.8-27b
-uv run double-agent play --no-spoilers                           # play along: guess the traitors
-uv run double-agent show ../data/games/<file>.json --delay 1     # replay a saved game
-uv run double-agent models                                       # models your key can use
+uv run double-agent play --bots                    # a full game between scripted bots, no key needed
 uv run pytest
 ```
 
-Each Groq model has its own free-tier quota (8k tokens/minute, a daily token cap), so the
-default table spreads the six seats over three models. If a game stops (a quota runs out, the
-network drops, Ctrl-C), its event log is saved and it can be finished later, even with a
-different model in the exhausted seats:
+For LLM games, copy `.env.example` to `.env` and add `GROQ_API_KEY` (more keys as
+`GROQ_API_KEY_2`, ...) and optionally `GEMINI_API_KEY`:
 
 ```powershell
+uv run double-agent play                           # mixed table: gpt-oss, Qwen, Gemini
+uv run double-agent play --no-spoilers             # play along in the terminal
+uv run double-agent tournament --games 12          # balanced lineups, then a fresh leaderboard
+uv run double-agent leaderboard
 uv run double-agent resume ../data/games/partial/<file>.json --swap openai/gpt-oss-120b=openai/gpt-oss-20b
+uv run double-agent models                         # models your keys can use
 ```
-
-Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` to trace every match, node and
-model call to LangSmith.
-
-### Web broadcast
-
-Requires Node.js. The site is a static export: replays from `data/games/` are copied into
-`frontend/public/games/` and the featured one is baked into the page so it plays instantly.
 
 ```powershell
 cd frontend
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in frontend/out, deployable anywhere (Vercel, GitHub Pages)
+npm run dev                                        # http://localhost:3000
+npm run build                                      # static site in frontend/out
 ```
 
-## Roadmap
+## Layout
 
-- [x] Deterministic engine, fair puzzle generator, event log, replays
-- [x] Information firewall with property-based tests
-- [x] LangGraph match loop; Groq players with strict JSON schemas, retries and fallbacks
-- [x] Crash-safe games: partial logs and `resume`
-- [x] Terminal broadcast with spoiler (god) mode and a post-game report
-- [x] Web broadcast: the table, redacted thoughts, LIE stamps, whisper and vote lines,
-      live safehouse filter, suspicion heatmap, play-along mode, debrief
-- [ ] Tournament runner, OpenSkill leaderboard ("best liar", "best detective"), nightly GitHub
-      Action
-- [ ] Live matches over SSE and a hosted demo
-- [ ] A human seat: can you fool five AIs?
+```
+backend/src/double_agent/
+  engine/      rules, puzzle generator, events, state, per-seat views, deduction helpers
+  players/     LLMPlayer, move schemas, scripted bots
+  providers/   Groq key pool, Gemini
+  match/       LangGraph match loop, runner, replay logs
+  tournament.py, ratings.py, cli.py, render.py (terminal broadcast)
+frontend/      Next.js static site: replays, key moments, leaderboard
+data/games/    recorded games (event logs), data/leaderboard.json
+```
+
+Built with Python, uv, LangGraph, Pydantic, Groq, Gemini, OpenSkill, LangSmith, Hypothesis,
+Next.js, TypeScript, Tailwind CSS and Motion.
