@@ -197,4 +197,5 @@ export interface GameIndexEntry {
   winner: Role | null;
   models: string[];
   headline: string;
+  drama?: number;
 }

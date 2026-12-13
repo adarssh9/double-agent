@@ -8,6 +8,7 @@ import { SectionLabel } from "./bits";
 import { Board } from "./Board";
 import { Controls } from "./Controls";
 import { Feed } from "./Feed";
+import { Moments } from "./Moments";
 import { Reveal } from "./Reveal";
 import { SiteHeader } from "./SiteHeader";
 import { Suspicion } from "./Suspicion";
@@ -176,6 +177,15 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
               picks={picks}
               picking={picking}
               onPick={onPick}
+            />
+            <Moments
+              log={log}
+              cursor={cursor}
+              revealed={reveal || !!view.result}
+              onSeek={(index) => {
+                setCursor(index);
+                setPlaying(false);
+              }}
             />
           </div>
 
