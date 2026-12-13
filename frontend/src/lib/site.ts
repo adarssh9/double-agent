@@ -1,2 +1,2 @@
-// Fill in once the repository is public; links are hidden while it is empty.
-export const REPO_URL = "";
+// Public source repository; shown in the header and the "How it works" section.
+export const REPO_URL = "https://github.com/adarssh9/double-agent";

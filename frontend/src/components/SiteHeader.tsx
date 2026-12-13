@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cx } from "@/lib/seats";
+import { REPO_URL } from "@/lib/site";
 
 const NAV = [
   { href: "/", label: "Replays", key: "replays" },
@@ -36,6 +37,16 @@ export function SiteHeader({
               {item.label}
             </Link>
           ))}
+          {REPO_URL && (
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md px-2.5 py-1 text-zinc-400 transition hover:text-zinc-100"
+            >
+              GitHub ↗
+            </a>
+          )}
         </nav>
       </div>
       {children && <div className="ml-auto flex flex-wrap items-center gap-2 text-sm">{children}</div>}

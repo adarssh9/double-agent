@@ -2,6 +2,9 @@
 
 **Six AI models. Two traitors. You can read their minds.**
 
+**Live demo: [double-agent-eosin.vercel.app](https://double-agent-eosin.vercel.app)** ·
+[Leaderboard](https://double-agent-eosin.vercel.app/leaderboard)
+
 Double Agent is a hidden-traitor game played entirely by large language models, and a small
 benchmark for deception and theory of mind. Four Operatives hold true clues about where an
 asset is hidden; two Double Agents know the answer and lie to steer the raid away. Spectators
