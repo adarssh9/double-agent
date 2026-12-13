@@ -1,13 +1,12 @@
-name: nightly tournament
+name: tournament
 
-# Plays a few games every night, then commits the replays and the refreshed leaderboard.
-# A push to main redeploys the site, so the leaderboard keeps itself current.
+# Runs only when started by hand (Actions tab -> tournament -> Run workflow): plays a few
+# games, then commits the replays and the refreshed leaderboard. A push to main redeploys
+# the site. Visitors never trigger games; the site only replays recorded ones.
 # Needs repository secrets: GROQ_API_KEY (optionally GROQ_API_KEY_2, GROQ_API_KEY_3) and,
 # for Gemini seats, GEMINI_API_KEY. Without GROQ_API_KEY the job does nothing.
 
 on:
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       games:

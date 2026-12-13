@@ -44,8 +44,7 @@ Gemini 3.8 Flash:
 - **Speed is not skill.** gpt-oss-20b generates about 955 tokens per second, the fastest at the
   table, and ranks last as a detective.
 
-15 games is a small sample, so the uncertainty bars are wide; the nightly tournament keeps
-adding games.
+15 games is a small sample, so the uncertainty bars are wide.
 
 ![Leaderboard](docs/leaderboard.jpg)
 
@@ -130,9 +129,11 @@ npm run dev                                        # http://localhost:3000
 npm run build                                      # static site in frontend/out
 ```
 
-**Nightly tournament:** add `GROQ_API_KEY` (optionally `GROQ_API_KEY_2`, `GROQ_API_KEY_3`)
-and `GEMINI_API_KEY` as repository secrets; `.github/workflows/tournament.yml` then plays a few
-games every night and commits the replays and the refreshed leaderboard.
+**Who runs games:** only the owner. The website is static and only replays recorded games, so
+visitors can't start one or spend API quota. New games come from the CLI above, or from the
+manual `tournament` workflow on GitHub (Actions → tournament → Run workflow), which needs
+`GROQ_API_KEY` (optionally `GROQ_API_KEY_2`, `GROQ_API_KEY_3`) and `GEMINI_API_KEY` as
+repository secrets and commits the replays and the refreshed leaderboard.
 
 ## Layout
 
