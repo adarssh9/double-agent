@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { derive, dwell, phaseMarkers } from "@/lib/derive";
-import { cx, seatPosition, shortModel } from "@/lib/seats";
+import { cx, seatPosition } from "@/lib/seats";
 import { playEvent } from "@/lib/sfx";
 import { sound, useSoundOn, useSoundPreference } from "@/lib/sound";
 import type { GameIndexEntry, GameLog } from "@/lib/types";
@@ -201,7 +201,6 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
   };
 
   const showReveal = !!view.result && cursor === total && dismissed !== log.game_id;
-  const models = [...new Set(log.seats.map((s) => shortModel(s.model)))];
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -257,7 +256,6 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
               <span className="font-mono">
                 game {log.game_id} · seed {log.seed}
               </span>
-              <span className="font-mono">{models.join(" · ")}</span>
             </div>
             {!soundOn && soundPreference !== "off" && !picking && (
               <button
