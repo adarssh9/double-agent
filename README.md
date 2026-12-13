@@ -3,7 +3,8 @@
 **Six AI models. Two traitors. You can read their minds.**
 
 **Live demo: [double-agent-eosin.vercel.app](https://double-agent-eosin.vercel.app)** ·
-[Leaderboard](https://double-agent-eosin.vercel.app/leaderboard)
+[Leaderboard](https://double-agent-eosin.vercel.app/leaderboard) ·
+[Architecture](docs/ARCHITECTURE.md)
 
 Double Agent is a hidden-traitor game played entirely by large language models, and a small
 benchmark for deception and theory of mind. Four Operatives hold true clues about where an
@@ -74,26 +75,65 @@ then frame an honest player.
 
 ## How it works
 
+The game runner (Python, holds the API keys) and the website (static, no keys) never talk at
+run time: recorded event logs in git are the only bridge.
+
 ```mermaid
-flowchart LR
-    subgraph Providers
-        G["Groq key pool<br/>gpt-oss, Qwen"]
-        M["Gemini"]
+flowchart TB
+    subgraph RUNNER["① Game runner · Python 3.12 · uv · owner only, holds the API keys"]
+        direction LR
+        CLI["CLI or manual<br/>GitHub Actions run"]
+        MATCH["Match loop<br/>LangGraph"]
+        ENGINE["Game engine<br/>pure, deterministic"]
+        PLAYER["LLMPlayer<br/>prompt + JSON schema"]
+        PROV["Providers<br/>Groq key pool · Gemini"]
+        CLI --> MATCH
+        MATCH <-->|"views / events"| ENGINE
+        MATCH --> PLAYER --> PROV
     end
-    subgraph Match["LangGraph match loop"]
-        A["advance"] -->|talk| T["talk (one seat)"]
-        A -->|whisper / vote| P["act × N (parallel, Send)"]
-        T --> A
-        P --> A
+
+    subgraph EXT["② External APIs"]
+        direction LR
+        GROQ["Groq<br/>gpt-oss-120b · gpt-oss-20b · Qwen"]
+        GEM["Gemini<br/>3.5 Flash Lite"]
+        LS["LangSmith<br/>traces · token usage"]
     end
-    E["Engine<br/>rules · views · fact-check"]
-    L[("Event log")]
-    Providers -- "move (strict JSON schema)" --> Match
-    Match -- "proposed move" --> E
-    E -- "per-seat view (only input a model sees)" --> Match
-    E -- "validated event" --> L
-    L --> R["Replays · ratings · website"]
+
+    subgraph REPO["③ Git repository · the only bridge"]
+        direction TB
+        LOGS[("data/games/*.json<br/>event logs")]
+        RATE["Ratings<br/>OpenSkill"]
+        LB[("leaderboard.json")]
+        LOGS --> RATE --> LB
+    end
+
+    subgraph WEB["④ Website · Next.js static export on Vercel · no server, no keys"]
+        direction LR
+        SYNC["sync-games<br/>rank by drama"]
+        BUILD["next build<br/>replay baked in"]
+        CDN["Vercel CDN"]
+        UI["Browser<br/>UI = derive(log, cursor)"]
+        SYNC --> BUILD --> CDN --> UI
+    end
+
+    RUNNER -->|"model calls · tracing"| EXT
+    RUNNER -->|"append events"| REPO
+    REPO -->|"git push → Vercel build"| WEB
+
+    classDef runner fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef ext fill:#f3e8ff,stroke:#7e22ce,color:#3b0764
+    classDef store fill:#fef3c7,stroke:#b45309,color:#451a03
+    classDef web fill:#dcfce7,stroke:#15803d,color:#052e16
+    class CLI,MATCH,ENGINE,PLAYER,PROV runner
+    class GROQ,GEM,LS ext
+    class LOGS,RATE,LB store
+    class SYNC,BUILD,CDN,UI web
 ```
+
+**Full architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), with diagrams of the life of
+one move, the LangGraph match loop, the information firewall, provider failover across API
+keys, tournaments and ratings, the website and delivery, plus design decisions and the test
+strategy.
 
 | | |
 |---|---|
@@ -152,6 +192,7 @@ backend/src/double_agent/
   tournament.py, ratings.py, cli.py, render.py (terminal broadcast)
 frontend/      Next.js static site: replays, key moments, leaderboard
 data/games/    recorded games (event logs), data/leaderboard.json
+docs/          ARCHITECTURE.md (diagrams and design decisions), screenshots
 ```
 
 Built with Python, uv, LangGraph, Pydantic, Groq, Gemini, OpenSkill, LangSmith, Hypothesis,

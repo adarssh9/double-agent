@@ -89,12 +89,20 @@ export function HowItWorks() {
             Tailwind · Motion
           </span>
           {REPO_URL && (
-            <a
-              href={REPO_URL}
-              className="ml-auto rounded-md border border-line px-3 py-1.5 text-zinc-200 hover:bg-panel-2"
-            >
-              Source on GitHub →
-            </a>
+            <div className="ml-auto flex flex-wrap gap-2">
+              <a
+                href={`${REPO_URL}/blob/main/docs/ARCHITECTURE.md`}
+                className="rounded-md border border-line px-3 py-1.5 text-zinc-200 hover:bg-panel-2"
+              >
+                Full architecture →
+              </a>
+              <a
+                href={REPO_URL}
+                className="rounded-md border border-line px-3 py-1.5 text-zinc-200 hover:bg-panel-2"
+              >
+                Source on GitHub →
+              </a>
+            </div>
           )}
         </div>
       </div>
