@@ -6,7 +6,7 @@ LIE stamp whenever someone claims a clue they don't hold.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from rich.console import Console, Group
 from rich.padding import Padding
@@ -34,7 +34,51 @@ from .engine import (
     pending_actors,
 )
 
+if TYPE_CHECKING:
+    from .ratings import Leaderboard
+
 SEAT_COLORS = ("cyan", "magenta", "yellow", "green", "bright_blue", "dark_orange")
+
+
+def _pct(value: float | None) -> str:
+    return "-" if value is None else f"{value * 100:.0f}%"
+
+
+def leaderboard_table(board: Leaderboard) -> Group:
+    """The model leaderboard as a terminal table."""
+    title = (
+        f"Leaderboard · {board.games} games · Operatives won {board.operative_wins}, "
+        f"Double Agents won {board.double_agent_wins}"
+    )
+    table = Table(title=title, title_justify="left", show_edge=False)
+    for column in ("#", "Model", "Score", "Liar", "Detective", "DA win", "Op win", "Lies"):
+        table.add_column(column)
+    for column in ("Caught", "Raid acc", "Burn acc", "Rule breaks", "tok/s"):
+        table.add_column(column, justify="right")
+    for rank, m in enumerate(board.models, start=1):
+        table.add_row(
+            str(rank),
+            short_model(m.model),
+            f"{m.score:+.2f}",
+            f"{m.liar_rating.mu:.1f}±{m.liar_rating.sigma:.1f}",
+            f"{m.detective_rating.mu:.1f}±{m.detective_rating.sigma:.1f}",
+            f"{_pct(m.double_agent.win_rate)} ({m.double_agent.seats})",
+            f"{_pct(m.operative.win_rate)} ({m.operative.seats})",
+            f"{m.lies} ({m.false_lies} false)",
+            f"{m.caught}/{m.double_agent.seats}",
+            _pct(m.raid_accuracy),
+            _pct(m.burn_accuracy),
+            _pct(m.rule_break_rate),
+            f"{m.tokens_per_second:.0f}" if m.tokens_per_second else "-",
+        )
+    note = Text(
+        "Score = mean of the liar and detective ratings' conservative estimates (mu - 3 sigma), "
+        "OpenSkill Plackett-Luce. Brackets: seats played in that role.",
+        style="dim",
+    )
+    return Group(table, note)
+
+
 PHASE_TITLES = {
     Phase.TALK: "TALK",
     Phase.WHISPER: "WHISPERS",

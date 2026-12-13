@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     max_completion_tokens: int = 4096
     max_concurrency: int = 3
     games_dir: Path = REPO_ROOT / "data" / "games"
+    leaderboard_path: Path = REPO_ROOT / "data" / "leaderboard.json"
 
     def groq_keys(self) -> list[str]:
         """Every GROQ_API_KEY, GROQ_API_KEY_2, ... from .env files and the environment."""

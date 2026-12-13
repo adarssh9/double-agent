@@ -1,8 +1,10 @@
-"""Command line: play a game, replay a saved one, or list your Groq models.
+"""Command line: play games, run tournaments, replay games, show the leaderboard.
 
 uv run double-agent play --bots            # no API key needed
 uv run double-agent play                   # the default mixed lineup
-uv run double-agent play --models openai/gpt-oss-120b,openai/gpt-oss-20b
+uv run double-agent play --models openai/gpt-oss-120b,gemini/gemini-3.5-flash-lite
+uv run double-agent tournament --games 10  # balanced lineups, then a fresh leaderboard
+uv run double-agent leaderboard
 uv run double-agent show ../data/games/<file>.json
 uv run double-agent models
 """
@@ -25,8 +27,10 @@ from .match import load_log, play_match, save_log, to_log
 from .players import Player
 from .players.llm import QuotaExhaustedError
 from .providers.gemini import PREFIX as GEMINI_PREFIX
-from .render import BroadcastRenderer
+from .ratings import refresh_leaderboard
+from .render import BroadcastRenderer, leaderboard_table
 from .settings import Settings
+from .tournament import run_tournament
 from .tracing import flush_tracing, setup_tracing
 
 
@@ -157,6 +161,37 @@ def cmd_show(args: argparse.Namespace, console: Console) -> int:
     return 0
 
 
+def cmd_tournament(args: argparse.Namespace, console: Console) -> int:
+    settings = Settings()
+    if args.effort:
+        settings.reasoning_effort = args.effort
+    models = [m.strip() for m in (args.models or settings.default_models).split(",") if m.strip()]
+    project = setup_tracing(enabled=not args.no_trace)
+    if project:
+        console.print(f"[dim]Tracing to LangSmith project '{project}'.[/]")
+    console.print(f"Tournament: {args.games} games across {', '.join(models)}")
+    try:
+        finished = asyncio.run(
+            run_tournament(models, args.games, settings, console, seed=args.seed)
+        )
+    finally:
+        if project:
+            flush_tracing()
+    board = refresh_leaderboard(settings.games_dir, settings.leaderboard_path)
+    console.print(f"\n{finished}/{args.games} games finished.")
+    console.print(leaderboard_table(board))
+    console.print(f"[dim]Saved {settings.leaderboard_path}[/]")
+    return 0
+
+
+def cmd_leaderboard(args: argparse.Namespace, console: Console) -> int:
+    settings = Settings()
+    board = refresh_leaderboard(settings.games_dir, settings.leaderboard_path)
+    console.print(leaderboard_table(board))
+    console.print(f"[dim]Saved {settings.leaderboard_path}[/]")
+    return 0
+
+
 def cmd_models(args: argparse.Namespace, console: Console) -> int:
     settings = Settings()
 
@@ -205,6 +240,19 @@ def build_parser() -> argparse.ArgumentParser:
     play.add_argument("--no-trace", action="store_true", help="don't send traces to LangSmith")
     play.add_argument("--out", type=Path, help="directory for saved replays")
     play.set_defaults(handler=cmd_play)
+
+    tournament = sub.add_parser("tournament", help="play many games, then rate the models")
+    tournament.add_argument("--games", type=int, default=10)
+    tournament.add_argument("--models", help="comma-separated model pool (default: the lineup)")
+    tournament.add_argument("--seed", type=int, help="make lineups and deals reproducible")
+    tournament.add_argument("--effort", choices=["low", "medium", "high"], help="gpt-oss reasoning")
+    tournament.add_argument(
+        "--no-trace", action="store_true", help="don't send traces to LangSmith"
+    )
+    tournament.set_defaults(handler=cmd_tournament)
+
+    leaderboard = sub.add_parser("leaderboard", help="rate every recorded game and print it")
+    leaderboard.set_defaults(handler=cmd_leaderboard)
 
     resume = sub.add_parser("resume", help="finish a game that was interrupted")
     resume.add_argument("path", help="the partial replay saved when the game stopped")

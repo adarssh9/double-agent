@@ -62,12 +62,22 @@ def make_gemini_client(settings: Settings) -> Any:
 
 
 def build_table(
-    models: list[str], settings: Settings, *, seed: int
+    models: list[str],
+    settings: Settings,
+    *,
+    seed: int,
+    clients: dict[str, Any] | None = None,
 ) -> tuple[list[SeatInfo], dict[str, Player]]:
+    """Seats and players for one game.
+
+    Pass the same ``clients`` dict for several games in one event loop to share provider
+    clients (and the Groq pool's rate-limit memory) between them.
+    """
+    clients = {} if clients is None else clients
     seats: list[SeatInfo] = []
     players: dict[str, Player] = {}
-    pool: GroqKeyPool | None = None
-    gemini: Any = None
+    pool: GroqKeyPool | None = clients.get("groq")
+    gemini: Any = clients.get("gemini")
     limiters: dict[str, asyncio.Semaphore] = {}
     for codename, model in zip(CODENAMES, models, strict=True):
         provider = provider_of(model)
@@ -78,7 +88,7 @@ def build_table(
         limiter = limiters.setdefault(model, asyncio.Semaphore(settings.max_concurrency))
         backend: GroqBackend | GeminiBackend
         if provider == "gemini":
-            gemini = gemini or make_gemini_client(settings)
+            gemini = clients["gemini"] = gemini or make_gemini_client(settings)
             backend = GeminiBackend(
                 model,
                 gemini,
@@ -86,7 +96,7 @@ def build_table(
                 max_output_tokens=settings.max_completion_tokens,
             )
         else:
-            pool = pool or make_groq_pool(settings)
+            pool = clients["groq"] = pool or make_groq_pool(settings)
             backend = GroqBackend(
                 model,
                 pool,
