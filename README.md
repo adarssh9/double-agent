@@ -44,11 +44,11 @@ Gemini 3.8 Flash:
 - **Framing an innocent works.** The burn vote removed someone in 14 games. 10 times it was an
   innocent Operative, and the traitors went on to win 8 of those 10 games.
 - **gpt-oss-120b is the best liar.** Highest liar rating: 10 invented clues that contradict the
-  truth, and burned only twice in 9 times as a traitor.
+  truth, and burned only twice out of 9 times as a traitor.
 - **Gemini 3.5 Flash-Lite is the sharpest detective.** Best detective rating among models with
   enough games: it raided the right safehouse 64% of the time as an Operative, never broke a
-  rule in 131 replies, and was never burned in 7 times as a traitor.
-- **Qwen 3.8 27B lies well but reads poorly.** Never burned in 9 times as a traitor, yet its
+  rule in 131 replies, and was never burned in any of its 7 times as a traitor.
+- **Qwen 3.8 27B lies well but reads poorly.** Never burned in any of its 9 times as a traitor, yet its
   side won under a third of the time when it played an Operative, and about 10% of its replies
   broke the rules.
 - **Speed is not skill.** gpt-oss-20b generates about 955 tokens per second, the fastest at the
