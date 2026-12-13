@@ -9,6 +9,7 @@ import { Board } from "./Board";
 import { Controls } from "./Controls";
 import { Feed } from "./Feed";
 import { Reveal } from "./Reveal";
+import { SiteHeader } from "./SiteHeader";
 import { Suspicion } from "./Suspicion";
 import { Table } from "./Table";
 
@@ -110,16 +111,7 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-3 md:px-6">
-        <div className="flex items-center gap-3">
-          <span className="rounded-sm bg-lie px-2 py-1 font-mono text-xs font-black tracking-[0.25em] text-white">
-            DOUBLE AGENT
-          </span>
-          <span className="hidden text-sm text-zinc-400 lg:inline">
-            Six AI models. Two traitors. You can read their minds.
-          </span>
-        </div>
-        <div className="ml-auto flex flex-wrap items-center gap-2 text-sm">
+      <SiteHeader active="replays">
           {games.length > 1 && (
             <select
               value={log.game_id}
@@ -161,8 +153,7 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
           <a href="#how" className="px-1 text-xs text-zinc-400 underline-offset-4 hover:text-zinc-100 hover:underline">
             How it works
           </a>
-        </div>
-      </header>
+      </SiteHeader>
 
       <main className="mx-auto grid w-full max-w-[1500px] flex-1 gap-4 px-3 py-4 md:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(340px,0.7fr)]">
         <section className="flex min-w-0 flex-col gap-4">

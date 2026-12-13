@@ -58,6 +58,14 @@ async function main() {
   }
   await writeFile(path.join(target, "index.json"), JSON.stringify(index, null, 2));
   console.log(`[games] ${index.length} replay(s) -> public/games`);
+
+  try {
+    const board = await readFile(path.resolve(root, "..", "data", "leaderboard.json"), "utf8");
+    await writeFile(path.join(root, "public", "leaderboard.json"), board);
+    console.log("[games] leaderboard -> public/leaderboard.json");
+  } catch {
+    console.log("[games] no ../data/leaderboard.json yet");
+  }
 }
 
 await main();

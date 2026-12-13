@@ -147,6 +147,49 @@ export interface GameLog {
   events: GameEvent[];
 }
 
+export interface Rating {
+  mu: number;
+  sigma: number;
+  ordinal: number;
+}
+
+export interface RoleRecord {
+  seats: number;
+  wins: number;
+  win_rate: number | null;
+}
+
+export interface ModelStats {
+  model: string;
+  games: number;
+  seats: number;
+  score: number;
+  detective_rating: Rating;
+  liar_rating: Rating;
+  operative: RoleRecord;
+  double_agent: RoleRecord;
+  lies: number;
+  false_lies: number;
+  safe_lies: number;
+  caught: number;
+  raid_accuracy: number | null;
+  burn_accuracy: number | null;
+  detective: number | null;
+  calls: number;
+  rejected: number;
+  rule_break_rate: number | null;
+  tokens_per_call: number | null;
+  tokens_per_second: number | null;
+}
+
+export interface Leaderboard {
+  generated_at: string;
+  games: number;
+  operative_wins: number;
+  double_agent_wins: number;
+  models: ModelStats[];
+}
+
 export interface GameIndexEntry {
   id: string;
   file: string;
