@@ -1,0 +1,1271 @@
+{
+  "version": 1,
+  "game_id": "aeab0381",
+  "created_at": "2026-12-13T05:46:23.074529Z",
+  "seed": 428829088,
+  "seats": [
+    {
+      "codename": "Viper",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "kind": "llm"
+    },
+    {
+      "codename": "Raven",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Nova",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Echo",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "kind": "llm"
+    }
+  ],
+  "winner": "double_agent",
+  "summary": [
+    {
+      "codename": "Viper",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "role": "double_agent",
+      "claims": 1,
+      "lies": 1,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13593,
+      "completion_tokens": 941,
+      "avg_latency_ms": 2196,
+      "tokens_per_second": 61.2
+    },
+    {
+      "codename": "Raven",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 0.83,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13677,
+      "completion_tokens": 2156,
+      "avg_latency_ms": 3451,
+      "tokens_per_second": 508.1
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-120b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 1,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 14226,
+      "completion_tokens": 1355,
+      "avg_latency_ms": 943,
+      "tokens_per_second": 478.6
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-20b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 2.33,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13268,
+      "completion_tokens": 1870,
+      "avg_latency_ms": 740,
+      "tokens_per_second": 936.4
+    },
+    {
+      "codename": "Nova",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 3.83,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13426,
+      "completion_tokens": 1616,
+      "avg_latency_ms": 2646,
+      "tokens_per_second": 509.0
+    },
+    {
+      "codename": "Echo",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": -2.83,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 11768,
+      "completion_tokens": 1990,
+      "avg_latency_ms": 2081,
+      "tokens_per_second": 136.6
+    }
+  ],
+  "events": [
+    {
+      "type": "game_created",
+      "game_id": "aeab0381",
+      "seed": 428829088,
+      "board": [
+        {
+          "name": "Amber",
+          "district": "West",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Birch",
+          "district": "West",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Cobalt",
+          "district": "West",
+          "floors": 7,
+          "near_river": false,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Delta",
+          "district": "South",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Ember",
+          "district": "South",
+          "floors": 3,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Falcon",
+          "district": "North",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Garnet",
+          "district": "East",
+          "floors": 2,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Harbor",
+          "district": "South",
+          "floors": 2,
+          "near_river": true,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Ivory",
+          "district": "North",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Juniper",
+          "district": "East",
+          "floors": 5,
+          "near_river": false,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Kestrel",
+          "district": "East",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Lumen",
+          "district": "North",
+          "floors": 5,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        }
+      ],
+      "seats": [
+        {
+          "codename": "Viper",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "kind": "llm"
+        },
+        {
+          "codename": "Raven",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Ghost",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Onyx",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Nova",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Echo",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "kind": "llm"
+        }
+      ],
+      "roles": {
+        "Viper": "double_agent",
+        "Raven": "operative",
+        "Ghost": "double_agent",
+        "Onyx": "operative",
+        "Nova": "operative",
+        "Echo": "operative"
+      },
+      "target": "Garnet",
+      "hands": {
+        "Viper": [],
+        "Raven": [
+          "district!=North",
+          "floors<4"
+        ],
+        "Ghost": [],
+        "Onyx": [
+          "near_river=yes",
+          "roof_access=yes"
+        ],
+        "Nova": [
+          "basement=yes",
+          "floors<6"
+        ],
+        "Echo": [
+          "district!=West",
+          "floors<7"
+        ]
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "talk",
+      "actors": [
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Nova",
+      "message": "Betting on the sub-levels. Claiming basement=yes. Let's see if the rest of you have the guts to back that up or if we're full of hot air. Watch the map.",
+      "claimed_clue": "basement=yes",
+      "lie": null,
+      "thought": "Holding basement=yes and floors<6. My clues are restrictive. I will reveal basement=yes to start narrowing. If others claim basement=no, they are lying or I am targeted. I will save floors<6 for later or swap if pressed. Neutral suspicion for now.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 5,
+        "Ghost": 5,
+        "Onyx": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 618,
+        "prompt_tokens": 1040,
+        "completion_tokens": 180,
+        "generation_ms": 344,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Echo",
+      "message": "Eliminating dead ends early. district!=West. Keep your eyes on the board.",
+      "claimed_clue": "district!=West",
+      "lie": null,
+      "thought": "Nova claimed basement=yes. My true clues are district!=West and floors<7. I will claim district!=West now to establish my position.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 5,
+        "Ghost": 5,
+        "Onyx": 5,
+        "Nova": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1272,
+        "prompt_tokens": 1077,
+        "completion_tokens": 107,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Viper",
+      "message": "Let's look higher. Claiming floors>2. We need more than just basements and geography.",
+      "claimed_clue": "floors>2",
+      "lie": "false",
+      "thought": "As a Double Agent with Ghost, the real asset is in Garnet. Nova claimed basement=yes, which is true for Garnet. Echo claimed district!=West, which is also true for Garnet. I need to introduce a decoy or a conflicting claim soon to protect Garnet, but for Round 1 I should lay low, claim something plausible like floors>2 to push towards Kestrel or Birch decoys.",
+      "suspicion": {
+        "Raven": 5,
+        "Ghost": 0,
+        "Onyx": 5,
+        "Nova": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1288,
+        "prompt_tokens": 1225,
+        "completion_tokens": 191,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Raven",
+      "message": "Too many floors, too few basements. Claiming floors<4. Let's trim the fat before we cut the wrong wire.",
+      "claimed_clue": "floors<4",
+      "lie": null,
+      "thought": "My clues: district!=North, floors<4. Current claims: Nova (basement=yes), Echo (district!=West), Viper (floors>2). Combining my clues with Viper's: 3 floors. Combining with Echo's: Not West. Remaining 3-floor buildings not in West or North: Ember, Harbor, Kestrel. Nova claimed basement=yes, which eliminates Ember and Harbor. This leaves Kestrel as the only viable option if all three claims are true. Kestrel is East, 3 floors, basement=yes. I will claim floors<4 to pin down the floor count. I will withhold district!=North to keep one card up my sleeve for later verification or to see who bluffs. Viper seems helpful but could be a DA. Nova's claim feels aggressive, typical of a DA trying to set the agenda, but it's consistent with Kestrel. Echo's claim is neutral. I'll stay low-key.",
+      "suspicion": {
+        "Viper": 3,
+        "Ghost": 5,
+        "Onyx": 5,
+        "Nova": 4,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 864,
+        "prompt_tokens": 1164,
+        "completion_tokens": 310,
+        "generation_ms": 597,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Ghost",
+      "message": "Let's narrow it down. Claiming roof_access=no.",
+      "claimed_clue": "roof_access=no",
+      "lie": "false",
+      "thought": "I need to push a decoy that looks like Garnet. Kestrel matches Garnet except roof_access, so claiming roof_access=no creates a false lead. Viper is my ally so I’ll keep them low. Others get moderate suspicion.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 5,
+        "Onyx": 5,
+        "Nova": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1040,
+        "prompt_tokens": 1642,
+        "completion_tokens": 214,
+        "generation_ms": 451,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Onyx",
+      "message": "Near the river. Claiming near_river=yes.",
+      "claimed_clue": "near_river=yes",
+      "lie": null,
+      "thought": "The two clues I hold are near_river=yes and roof_access=yes. I will claim near_river=yes to add weight to the river proximity. I keep suspicion low on Nova and Viper as they are consistent so far; Ghost’s roof claim conflicts with mine, so higher suspicion. Raven’s floors<4 is plausible. Echo’s district!=West is weak but not contradictory.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 5,
+        "Ghost": 8,
+        "Nova": 2,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 478,
+        "prompt_tokens": 1546,
+        "completion_tokens": 193,
+        "generation_ms": 209,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Onyx",
+      "to": "Nova",
+      "message": "We need basement info. Your clue basement=yes. Cross-check with ours.",
+      "thought": "Nova’s basement clue conflicts with mine (roof_access=yes). If Nova is double agent, they may try to mislead. Whispering to Nova invites them to expose. Also gives me a chance to gauge their reaction.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 676,
+        "prompt_tokens": 1356,
+        "completion_tokens": 120,
+        "generation_ms": 130,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Ghost",
+      "to": "Viper",
+      "message": "Keep pushing roofs=no as key. After burn, point out Raven's floors<4 clashes with our roof clue to sow doubt. Stay quiet on extra claims.",
+      "thought": "Coordinate with Viper to keep pressure on Raven who contradicts our decoy. Suggest Viper accuse Raven after burn to discredit his floors<4 claim, reinforcing our roof_access=no decoy. Also remind Viper to stay low on claims.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 716,
+        "prompt_tokens": 1448,
+        "completion_tokens": 126,
+        "generation_ms": 264,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Nova",
+      "to": "Viper",
+      "message": "Your floors>2 claim aligns with my basement=yes if we're looking at 3 floors. Do you see Kestrel as the only fit? Confirm your logic or tell me where you're hiding.",
+      "thought": "Checking the current claims: floors>2 (Viper) and floors<4 (Raven) suggest 3 floors. basement=yes (Nov) eliminates most 3-floor options except Birch, Falcon, Kestrel. roof_access=no (Ghost) eliminates Birch and Falcon, leaving Kestrel. near_river=yes (Onyx) fits Kestrel. district!=West (Echo) fits Kestrel. All claims so far are consistent with Kestrel. I need to verify if Kestrel is the only option. If anyone is lying, they might be steering away from Kestrel. I will whisper to Viper to test his loyalty and see if he knows the real safehouse or if he's just following the data. If Viper is a double agent, he might contradict the 'floors>2' logic if he knows the real target isn't Kestrel. But wait, if the real target is Kestrel, Viper's claim is true. If the real target is something else, my basement=yes is true, but others might be lying. Actually, if my basement=yes is true, and Ghost's roof_access=no is true, Kestrel is the only candidate. I should confirm this alignment with someone.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 925,
+        "prompt_tokens": 1224,
+        "completion_tokens": 322,
+        "generation_ms": 629,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Viper",
+      "to": "Ghost",
+      "message": "Nice roof access claim. Kestrel and Birch are looking very attractive right now. Let's keep pushing the decoy narrative.",
+      "thought": "Ghost claimed roof_access=no, which matches the Kestrel decoy profile. I will whisper to Ghost to coordinate our decoy strategy and keep our alignment hidden.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1060,
+        "prompt_tokens": 1362,
+        "completion_tokens": 82,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Raven",
+      "to": "Viper",
+      "message": "Your floors>2 claim fits my data. Do you hold a district or river clue? Confirm Kestrel is your target.",
+      "thought": "My clues: district!=North, floors<4. Current public claims: Viper (floors>2), Ghost (roof_access=no), Onyx (near_river=yes), Nova (basement=yes), Echo (district!=West). Combining all true clues: floors must be 3 (Viper >2, me <4). Not North (me), not West (Echo). Remaining 3-floor candidates: Ember (South), Harbor (South), Kestrel (East). Nova's basement=yes eliminates Ember and Harbor (both basement=no). Kestrel is the only survivor. Kestrel: East, 3 floors, near_river=yes, roof_access=no, basement=yes. This matches Ghost, Onyx, and Nova perfectly. All claims are consistent. The double agents are likely the ones who didn't claim? No, everyone claimed. Wait, 6 players, 4 operatives. 2 double agents. If all 6 claims are true, who are the DAs? The DAs know the real safehouse. If Kestrel is the target, the DAs are posing as operatives. I need to identify who is lying or who is a DA. Since the math points perfectly to Kestrel, I should verify with someone. I'll whisper to Viper to confirm his floor count clue is genuine and not a trap. If he's a DA, he might try to steer me wrong, but his clue (floors>2) is necessary for Kestrel. I'll ask for his full set to cross-reference.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1016,
+        "prompt_tokens": 1305,
+        "completion_tokens": 372,
+        "generation_ms": 731,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Echo",
+      "to": "Raven",
+      "message": "Raven, your claim of floors<4 combined with my floors<7 leaves us with 3-floor or 2-floor houses. Let's compare notes.",
+      "thought": "Ghost claimed roof_access=no. Looking at the board, Lumen and Kestrel have roof_access=no. Let us cross-check who might be aligning with agents. I will whisper to Raven to compare clues and see if they are a genuine operative.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1715,
+        "prompt_tokens": 1188,
+        "completion_tokens": 112,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "talk",
+      "actors": [
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Echo",
+      "message": "Keeping the pressure on. Claiming floors<7. Let's start ruling out the skyscrapers.",
+      "claimed_clue": "floors<7",
+      "lie": null,
+      "thought": "My second clue is floors<7. I should claim it now to build trust and help narrow down the safehouses with Raven's floors<4 claim and others. Let's see how the table reacts.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 2,
+        "Ghost": 6,
+        "Onyx": 4,
+        "Nova": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2136,
+        "prompt_tokens": 1449,
+        "completion_tokens": 148,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Viper",
+      "message": "Too many contradictions on the table. We need to verify who is actually tracking the right parameters before the burn vote.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Ghost and I need to stick to our decoy narrative. Ghost claimed roof_access=no, which rules out Garnet. Raven's floors<4 is also safe, but Nova and Echo are getting too close to the truth. I have already claimed floors>2. I will make no new claims this turn to conserve my final claim, and cast doubt on Echo or Raven's coordination.",
+      "suspicion": {
+        "Raven": 4,
+        "Ghost": 0,
+        "Onyx": 3,
+        "Nova": 7,
+        "Echo": 8
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1658,
+        "prompt_tokens": 1755,
+        "completion_tokens": 183,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Raven",
+      "message": "One more constraint to tighten the noose. Claiming district!=North. The data is converging on a single point. Anyone whose intel contradicts this is either incompetent or enemy.",
+      "claimed_clue": "district!=North",
+      "lie": null,
+      "thought": "I have claimed floors<4. I have one claim left: district!=North. All current public claims (floors>2, floors<4, <7, !=West, !=North, near_river=yes, roof_access=no, basement=yes) point uniquely to Kestrel. If anyone is a Double Agent, they must be lying about a clue or using a 'safe lie'. However, Kestrel fits all current claims perfectly. I need to claim my second clue to lock in the location and make it harder for Doubles to pivot. I will claim district!=North. I will stay silent on specific targets in public to avoid giving Doubles intel, but I will signal confidence.",
+      "suspicion": {
+        "Viper": 4,
+        "Ghost": 4,
+        "Onyx": 4,
+        "Nova": 4,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 10902,
+        "prompt_tokens": 1753,
+        "completion_tokens": 250,
+        "generation_ms": 477,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Ghost",
+      "message": "Adding another piece: district=East. The east side holds the key.",
+      "claimed_clue": "district=East",
+      "lie": "safe",
+      "thought": "I have one claim left. To keep the decoy narrative, I’ll claim district=East, which fits Kestrel (our false target) and Garnet (real) but also adds ambiguity. It nudges attention eastward without directly naming Kestrel. I keep suspicion high on Viper (my partner) and low on others.",
+      "suspicion": {
+        "Viper": 9,
+        "Raven": 2,
+        "Onyx": 2,
+        "Nova": 2,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1370,
+        "prompt_tokens": 2061,
+        "completion_tokens": 393,
+        "generation_ms": 819,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Onyx",
+      "message": "Roof access confirmed. The asset is on a roof with clear visibility.",
+      "claimed_clue": "roof_access=yes",
+      "lie": null,
+      "thought": "I’ll claim roof_access=yes to reinforce my truth. Ghost’s roof_access=no is a clear contradiction, so he’s highly suspicious. The others’ clues don’t clash with mine; they’re still plausible operatives. Viper’s floors>2 and Echo’s floors<7 both overlap with my clue set, so keep them low suspicion. Nova’s basement=yes doesn’t conflict directly, but I’ll stay cautious.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Ghost": 8,
+        "Nova": 3,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 856,
+        "prompt_tokens": 1942,
+        "completion_tokens": 274,
+        "generation_ms": 285,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Nova",
+      "message": "Converging on Kestrel. Claiming floors<6. The data is tight: East, 3 floors, river, no roof, basement. Anyone claiming anything else is feeding false intel. Watch the burn vote.",
+      "claimed_clue": "floors<6",
+      "lie": null,
+      "thought": "Claims so far: floors>2, floors<4, floors<7 (implies 3 floors). district!=West, district!=North, district=East (implies East). near_river=yes, roof_access=no, basement=yes. Intersection: Kestrel (East, 3f, river, no roof, basement). All 8 Operative clues point to Kestrel. I hold basement=yes and floors<6. I have 1 claim left. I will claim floors<6 to confirm the range and solidify the Kestrel consensus. Anyone contradicting this is a Double Agent. I suspect Onyx due to the R1 whisper coordination with Ghost (who also whispered to Viper).",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 3,
+        "Ghost": 7,
+        "Onyx": 8,
+        "Echo": 1
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 725,
+        "prompt_tokens": 1784,
+        "completion_tokens": 254,
+        "generation_ms": 493,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Nova",
+      "to": "Viper",
+      "message": "Kestrel is the only fit. I'm prepping a burn vote for Onyx. If you're clean, you'll back me. If you're DA, you'll stall. Don't make me pick wrong.",
+      "thought": "All 8 claims point to Kestrel. Onyx is my primary suspect due to the round 1 whisper. Viper is the next logical target for the burn vote if Onyx survives or to test Viper's loyalty. I need to signal that I am ready to vote for the 'suspect' (Onyx) but want to ensure Viper isn't the second DA. If Viper is a DA, he might try to steer the vote to Onyx to protect himself and his partner, or he might be clean and agree. I'll test his reaction to the Kestrel conclusion and the Onyx suspicion.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 714,
+        "prompt_tokens": 1891,
+        "completion_tokens": 200,
+        "generation_ms": 381,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Ghost",
+      "to": "Viper",
+      "message": "Stick with roof_access=no as the key. After burn, call out Raven's floors<4 as contradictory. Keep your claims minimal and avoid extra east clues.",
+      "thought": "Need Viper to reinforce our roof_access=no decoy and attack Raven after burn. Also remind to keep claims low and not reveal extra clues. We'll whisper to Viper now.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 726,
+        "prompt_tokens": 1950,
+        "completion_tokens": 111,
+        "generation_ms": 234,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Onyx",
+      "to": "Ghost",
+      "message": "Your roof claim contradicts mine. Is that a bluff?",
+      "thought": "I want to expose Ghost’s contradiction. Whisper to him to see if he deflects or admits. If he’s a double agent, he’ll try to deflect. If he’s honest, he’ll explain. No other info needed yet.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 889,
+        "prompt_tokens": 1815,
+        "completion_tokens": 186,
+        "generation_ms": 203,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Raven",
+      "to": "Viper",
+      "message": "Onyx's roof_access=yes claim is false. Kestrel has no roof access. Burn Onyx. Stay tight on Kestrel.",
+      "thought": "Kestrel is the only safehouse consistent with all 8 claims (floors=3, East, river=yes, roof=no, basement=yes). All players' claims align. I need to identify the Double Agents. Whispers in R1 were Viper<->Ghost, Onyx->Nova, Nova->Viper. Viper has 3 incoming whispers, suggesting coordination or being a hub. Viper's claim 'floors>2' is redundant with 'floors<4' only if we know it's 3, but as a standalone it's weak. Ghost's 'roof_access=no' is specific. If Viper and Ghost were Doubles, they might be coordinating to push Kestrel. However, if they are Doubles, the real house isn't Kestrel. But my clues point to Kestrel. Therefore, Viper and Ghost are likely Operatives. Who is suspicious? Onyx and Nova coordinated in R1. Onyx claims 'roof_access=yes' which contradicts Ghost's 'roof_access=no'. One of them is lying or one is a Double Agent claiming a false clue. Wait, if Kestrel is the real house, roof_access is NO. So Onyx's claim 'roof_access=yes' is FALSE. Therefore Onyx is a Double Agent. Nova's claims (basement=yes, floors<6) are true for Kestrel. Nova might be an Operative or a Double Agent using safe lies. But Onyx is definitely a Double Agent because their claim contradicts the solution my clues point to. I need to whisper to Viper to warn them about Onyx, as Viper seems aligned with my data.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1114,
+        "prompt_tokens": 1970,
+        "completion_tokens": 397,
+        "generation_ms": 855,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Viper",
+      "to": "Ghost",
+      "message": "Nova is trying to lock down Kestrel. Who are we targeting for the burn vote to disrupt their grid?",
+      "thought": "Nova is pushing hard on Kestrel, which is our prime decoy. I will whisper to Ghost to finalize who we target for the upcoming burn vote to protect Garnet.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2221,
+        "prompt_tokens": 1950,
+        "completion_tokens": 81,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Echo",
+      "to": "Nova",
+      "message": "Raven claimed district!=North, which contradicts everything. They are compromised. Who are you voting to burn?",
+      "thought": "Raven claimed district!=North in Round 2, which contradicts my true clue district!=West and the board. Raven is exposing themselves as a Double Agent. I need to coordinate with another reliable operative like Nova or Viper before the burn vote.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1109,
+        "prompt_tokens": 1643,
+        "completion_tokens": 94,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "burn",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Onyx",
+      "target": "Ghost",
+      "thought": "Ghost’s roof_access=no directly contradicts my true clue roof_access=yes. No other claim contradicts mine, and Ghost’s other claims are weak. Burning Ghost removes the most obvious lie and clears a key contradiction.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 687,
+        "prompt_tokens": 1916,
+        "completion_tokens": 151,
+        "generation_ms": 153,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Nova",
+      "target": "Viper",
+      "thought": "The 8 public claims are mutually consistent and uniquely identify Kestrel (East, 3 floors, near river, no roof, basement, >2 floors, <7 floors, !North, !West). If Kestrel is the asset, all claimants are either Operatives or DAs making 'safe lies'. However, I already have 2 clues (basement=yes, floors<6) and have claimed both. I must identify the DAs. Whisper patterns show a tight triangle: Viper, Raven, and Ghost. Specifically, Raven whispers to Viper, and Ghost whispers to Viper in BOTH rounds. This persistent coordination suggests Viper is the hub of a DA pair, likely with Raven or Ghost. Onyx whispered to me in R1 and to Ghost in R2, which is more scattered. Echo whispered to Raven in R1 and me in R2. While Echo's R2 whisper trying to frame Raven is a manipulation tactic, the structural consistency of the Viper-Raven-Ghost cluster is a stronger tell for hidden coordination. Viper is the central node in this suspicious web. Burning Viper forces the reveal.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 852,
+        "prompt_tokens": 2146,
+        "completion_tokens": 255,
+        "generation_ms": 529,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Ghost",
+      "target": "Raven",
+      "thought": "Raven's floors<4 clashes with the emerging east/roof=no narrative and makes him a prime target to sow doubt after burn. Removing him weakens the honest clue set and boosts our decoy Kestrel push.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 944,
+        "prompt_tokens": 2109,
+        "completion_tokens": 194,
+        "generation_ms": 400,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Raven",
+      "target": "Viper",
+      "thought": "All 8 claimed clues (floors>2, <4, <7; district!=North, !=West, =East; near_river=yes; roof_access=no; basement=yes) point uniquely to Kestrel. I know Kestrel is the asset. If I am an Operative, I hold 2 clues. My claims (floors<4, district!=North) are true. The other 6 claims are consistent with Kestrel. Double Agents know the asset and can hold 'safe' clues that are true but not in their secret set. The whisper patterns show Viper receiving from everyone, acting as a hub/onlooker. Ghost and Viper have coordinated in both rounds. Onyx and Nova coordinated. I need to burn someone who is likely a Double Agent or blocking the raid. Since all public claims are consistent with the correct house, the threat is identification. I will burn Viper because he is the central node of information flow and potentially a Double Agent gathering intel or manipulating the vote. If Viper is an Operative, his 'floors>2' is a weak but true clue. If he is a Double, he might be trying to steer the narrative. Burning the most connected player reduces their coordination ability.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1160,
+        "prompt_tokens": 2190,
+        "completion_tokens": 277,
+        "generation_ms": 525,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Viper",
+      "target": "Nova",
+      "thought": "Nova is pushing hard on Kestrel, which threatens our Garnet asset by aligning too closely with the true safehouse parameters. Raven and Nova are building an accurate consensus. We need to eliminate one of the primary drivers of this accurate intel. Nova is leading the charge on Kestrel and pushing the correct conclusions, making her a dangerous operative to keep around. Burning Nova will disrupt their coordination and buy us the chaos we need to protect Garnet.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2431,
+        "prompt_tokens": 2191,
+        "completion_tokens": 108,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Echo",
+      "target": "Ghost",
+      "thought": "Raven claimed district!=North in Round 2, which directly contradicts my true clue district!=West (since West and North are both eliminated, leaving South and East, but Raven's R1 claim floors<4 and R2 claim district!=North clash with safehouses like Juniper/Garnet/Kestrel in specific ways depending on the exact set, but wait: Raven claimed both floors<4 and district!=North. Let's check Raven: R1 floors<4, R2 district!=North. Also Ghost claimed district=East while Raven claimed district!=North. But wait, Raven's R2 claim district!=North contradicts Nova's suggestion or other clues? Let's check Raven's claims. Actually, Raven claimed district!=North in R2, but my true clue is district!=West. Wait, Ghost claimed district=East, which is not North. But Raven's claims: floors<4 and district!=North. Let's check who contradicts the board or other players: Ghost claimed roof_access=no and district=East. Looking at the board, East houses are Garnet (floors 2, near river, roof yes, basement yes), Juniper (floors 5, no river, roof yes, no basement), Kestrel (floors 3, near river, roof no, basement yes). Ghost claimed district=East AND roof_access=no. Kestrel is East and roof_access=no. But Ghost also claimed district=East in R2. Meanwhile, Raven claimed district!=North and floors<4. Falcon and Ivory and Lumen are North. Birch, Cobalt, Amber are West. Ember, Harbor, Delta are South. Garnet, Juniper, Kestrel are East. Raven claiming district!=North leaves East, South, West. Raven's R1 was floors<4. Houses with <4 floors: Birch(3), Ember(3), Falcon(3), Garnet(2), Harbor(2), Ivory(3), Kestrel(3). Intersection with district!=North and floors<4: Birch(West), Ember(South), Garnet(East), Harbor(South), Ivory(North-wait, Ivory is North, so excluded by district!=North), Kestrel(East). So Raven's claims are entirely consistent with Birch, Ember, Garnet, Harbor, Kestrel. Wait, what about Raven's double agent status? Let's check Raven's whispers or behavior. Wait, who else? Ghost claimed ro",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 3987,
+        "prompt_tokens": 1758,
+        "completion_tokens": 816,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_resolved",
+      "round": 2,
+      "burned": null,
+      "role": null,
+      "votes": {
+        "Viper": "Nova",
+        "Raven": "Viper",
+        "Ghost": "Raven",
+        "Onyx": "Ghost",
+        "Nova": "Viper",
+        "Echo": "Ghost"
+      },
+      "tally": {
+        "Nova": 1,
+        "Viper": 2,
+        "Raven": 1,
+        "Ghost": 2
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "talk",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Viper",
+      "message": "Certainty without all the puzzle pieces is how we hit a dead end. Nova is pushing way too fast on a single narrative. We need to re-examine the contradictions before the final raid.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Round 3 talk phase. The burn vote failed to remove anyone. Nova and Raven are still pushing accurate puzzle pieces toward Garnet and Kestrel. Since I cannot make another claim right now without overcomplicating, I will keep my claim null and cast doubt on the reliability of the ongoing consensus, framing Nova's certainty as dangerously premature.",
+      "suspicion": {
+        "Raven": 6,
+        "Ghost": 1,
+        "Onyx": 4,
+        "Nova": 8,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 5171,
+        "prompt_tokens": 2428,
+        "completion_tokens": 189,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Raven",
+      "message": "The math doesn't lie. All eight clues converge on Kestrel. Any hesitation is a luxury we don't have. Viper, stop stalling. Nova was right. We raid Kestrel. If you vote elsewhere, you're either blind or a snitch. Lock it in.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Kestrel is the only safehouse consistent with all 8 true clues. My clues are already claimed. I have no new info to share. The burn vote failed, meaning no one was identified as a Double Agent by the voting mechanism, but the clues are solid. I need to push for consensus on Kestrel before the raid. Viper seems cautious, which is good. Nova was aggressive but correct. The whisper patterns are suspicious but the data is irrefutable. I will stay silent on new clues and focus on uniting the team around Kestrel.",
+      "suspicion": {
+        "Viper": 2,
+        "Ghost": 5,
+        "Onyx": 4,
+        "Nova": 1,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 7905,
+        "prompt_tokens": 2519,
+        "completion_tokens": 256,
+        "generation_ms": 497,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Ghost",
+      "message": "The floor constraints are shaky; floors<4 seems at odds with the roof situation. We should reconsider that line before the raid.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "The current consensus points to Kestrel, our decoy. I must keep pressure on Raven's floors<4 as contradictory to our roof_access=no narrative, making him look unreliable. Push subtle doubt without overcommitting. Keep Viper low to avoid drawing attention to our alliance.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 9,
+        "Onyx": 1,
+        "Nova": 1,
+        "Echo": 0
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1012,
+        "prompt_tokens": 2462,
+        "completion_tokens": 230,
+        "generation_ms": 481,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Onyx",
+      "message": "Ghost’s roof claim conflicts with mine. We must verify that the asset has roof access. The remaining clues point to a place near the river with roof access. No single safehouse satisfies all constraints yet, but we should narrow it down before voting.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "We have no clues left to claim. The only strong contradiction is Ghost’s roof_access=no vs our roof_access=yes. Nova’s basement=yes is not impossible; roof and basement can coexist. Viper, Raven, Echo all give consistent constraints. Keep an eye on Whisper patterns: many are whispering to Viper and Ghost, but no concrete evidence of double agents yet. Aim to eliminate Ghost first if we can. Suspicion levels set accordingly.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 4,
+        "Ghost": 9,
+        "Nova": 5,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 658,
+        "prompt_tokens": 2298,
+        "completion_tokens": 392,
+        "generation_ms": 432,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Nova",
+      "message": "The math is undeniable. Kestrel is the only cell that fits all eight constraints. Stop the noise. If you vote anything else, you are feeding the enemy. Watch the Viper-Raven-Ghost whisper triangle; that's where the rot is. Lock in Kestrel.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "All 8 public claims converge uniquely on Kestrel. My clues (basement=yes, floors<6) fit. The whisper triangle Viper-Raven-Ghost is the only coordinated pattern; they are likely the DAs. Onyx and Echo are making contradictory noise, likely to confuse. I have no claims left. I must lock in Kestrel for the raid to win. If I deviate, I help the DAs. I will expose the Viper-Raven-Ghost link publicly to justify my confidence in Kestrel.",
+      "suspicion": {
+        "Viper": 9,
+        "Raven": 8,
+        "Ghost": 8,
+        "Onyx": 3,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 13933,
+        "prompt_tokens": 2621,
+        "completion_tokens": 250,
+        "generation_ms": 475,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Echo",
+      "message": "Kestrel is the exact convergence point. All valid constraints point directly to it. Ignore the noise and lock in the raid.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Raven claimed district!=North in R2, while Ghost claimed district=East, yet Kestrel is in East (district!=West, floors<7, floors<4, roof_access=no, near_river=yes, basement=yes, floors>2, district=East... wait, Kestrel is North? No, Kestrel is East on the board: East, 3 floors, near_river=yes, roof_access=no, basement=yes). Let's check Kestrel: district=East, floors=3, near_river=yes, roof_access=no, basement=yes. Does Kestrel satisfy all 8 claims? Viper: floors>2 (3>2, yes). Raven: floors<4 (3<4, yes), district!=North (East!=North, yes). Ghost: roof_access=no (Kestrel is no, yes), district=East (East=East, yes). Onyx: near_river=yes (yes), roof_access=no? Wait, Onyx claimed roof_access=yes! Onyx's claim contradicts Ghost's roof_access=no and Kestrel's roof_access=no. Nova claimed basement=yes and floors<6 (3<6, yes). Echo: district!=West (East!=West, yes), floors<7 (3<7, yes). So Kestrel matches everything except Onyx's roof_access=yes (Kestrel has roof_access=no). Therefore, Onyx is lying/agent, or Ghost is right. Onyx is suspicious. Nova and Kestrel match up. We raid Kestrel.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 7,
+        "Ghost": 2,
+        "Onyx": 8,
+        "Nova": 1
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2205,
+        "prompt_tokens": 2287,
+        "completion_tokens": 450,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "raid",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Nova",
+      "safehouse": "Kestrel",
+      "thought": "All eight public claims are mutually consistent and uniquely identify Kestrel: district=East (Ghost), floors<4 (Raven) + floors>2 (Viper) = 3 floors, roof_access=no (Ghost), basement=yes (Nova), near_river=yes (Onyx). Kestrel is the only safehouse fitting all criteria. Onyx's conflicting claim (roof_access=yes) is a red herring or safe lie, but it doesn't change the intersection. The Viper-Raven-Ghost whisper triangle suggests coordination, but their claims align with Kestrel. Raiding Kestrel is the only logical path to victory.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 755,
+        "prompt_tokens": 2720,
+        "completion_tokens": 155,
+        "generation_ms": 324,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Ghost",
+      "safehouse": "Kestrel",
+      "thought": "All public clues point to Kestrel, which is our decoy. Voting Kestrel avoids the real asset Garnet and aligns with our double agent plan.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 794,
+        "prompt_tokens": 2554,
+        "completion_tokens": 87,
+        "generation_ms": 182,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Onyx",
+      "safehouse": "Garnet",
+      "thought": "All eight constraints converge uniquely on Garnet.  Roof_access conflict with Ghost confirms Ghost is a double agent.  Other clues align perfectly.  No alternative safehouse satisfies every claim.  Safe to raid Garnet.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 938,
+        "prompt_tokens": 2395,
+        "completion_tokens": 554,
+        "generation_ms": 585,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Raven",
+      "safehouse": "Kestrel",
+      "thought": "My clues (district!=North, floors<4) combined with all other public claims (floors>2, roof_access=no, district=East, near_river=yes, roof_access=yes [conflict], basement=yes, district!=West, floors<6/floors<7) point to a contradiction. Onyx claimed roof_access=yes, but Ghost claimed roof_access=no. Kestrel has roof_access=no. If Onyx is a Double Agent, his claim is a lie or a safe lie that doesn't fit. However, the board shows only Kestrel fits: East, 3 floors, river=yes, roof=no, basement=yes. Amber/Birch/Cobalt are West (ruled out by Echo). Delta is South/7 floors. Ember/Harbor are South/3 floors but basement=no (ruled out by Nova). Falcon/Ivory/Lumen are North (ruled out by me). Juniper/Garnet are East but floors don't match (5 or 2). Lumen is North. Kestrel is the only logical intersection of 4+ specific constraints. The 'roof_access' conflict is likely noise or a DA trying to muddy the waters, but the district and basement constraints are harder to spoof without knowing the board. Kestrel is the only viable target.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1194,
+        "prompt_tokens": 2776,
+        "completion_tokens": 294,
+        "generation_ms": 561,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Viper",
+      "safehouse": "Kestrel",
+      "thought": "The final raid vote is here. The operatives are heavily pushing Kestrel as the convergence point, which is our primary decoy designed to divert them away from the real asset in Garnet. To win as a Double Agent, we must vote to raid any safehouse other than Garnet. Kestrel is the decoy, so voting for Kestrel satisfies our win condition, ensures the operatives hit the wrong target, and protects Garnet.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1545,
+        "prompt_tokens": 2682,
+        "completion_tokens": 107,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Echo",
+      "safehouse": "Kestrel",
+      "thought": "Checking Kestrel against all claims: Viper (floors>2 -> 3>2 true), Raven (floors<4 -> 3<4 true, district!=North -> Kestrel is East, true), Ghost (roof_access=no -> Kestrel roof_access=no, true; district=East -> true), Onyx (near_river=yes -> true, roof_access=yes? Wait, Onyx claimed roof_access=yes, but Ghost claimed roof_access=no. Kestrel has roof_access=no, so Onyx's roof_access=yes is false, meaning Onyx or Ghost is lying. But Nova, Raven, and I point to Kestrel. Kestrel is East, 3 floors, near_river=yes, roof_access=no, basement=yes. Let's check Kestrel: district=East, floors=3 (<6, <4, >2), near_river=yes, roof_access=no, basement=yes, district!=West. It satisfies my true clues and almost all operational claims except Onyx's roof conflict. Kestrel is the definitive convergence target.),",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2145,
+        "prompt_tokens": 2366,
+        "completion_tokens": 263,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "game_over",
+      "raid": "Kestrel",
+      "target": "Garnet",
+      "winner": "double_agent",
+      "tally": {
+        "Kestrel": 5,
+        "Garnet": 1
+      },
+      "tie_break": false
+    }
+  ]
+}

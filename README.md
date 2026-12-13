@@ -28,6 +28,27 @@ declassified, its private thought reads "Push the decoy Delta by claiming baseme
 |---|---|---|
 | ![Burn vote](docs/replay-burn.jpg) | ![Whispers](docs/replay-whisper.jpg) | ![Mobile](docs/mobile.jpg) |
 
+## Findings so far
+
+From 15 rated games between gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B, Gemini 3.5 Flash-Lite and
+Gemini 3.8 Flash:
+
+- **The game is balanced.** Double Agents won 8 of 15.
+- **Framing an innocent works.** 9 of 13 burn votes removed an innocent Operative, and the
+  traitors went on to win 7 of those 9 games.
+- **gpt-oss-120b is the strongest all-rounder.** Best liar rating (10 invented clues that
+  contradict the truth; burned in only 2 of 9 games as a traitor) and best detective rating
+  among models with enough games.
+- **Qwen 3.8 27B lies well but reads poorly.** Never burned in 9 games as a traitor, yet its
+  side won only a third of its games as an Operative, and 10% of its replies broke the rules.
+- **Speed is not skill.** gpt-oss-20b generates about 955 tokens per second, the fastest at the
+  table, and ranks last as a detective.
+
+15 games is a small sample, so the uncertainty bars are wide; the nightly tournament keeps
+adding games.
+
+![Leaderboard](docs/leaderboard.jpg)
+
 ## The game
 
 - **Board:** 12 fictional safehouses with public traits (district, floors, river, roof,
@@ -108,6 +129,10 @@ npm install
 npm run dev                                        # http://localhost:3000
 npm run build                                      # static site in frontend/out
 ```
+
+**Nightly tournament:** add `GROQ_API_KEY` (optionally `GROQ_API_KEY_2`, `GROQ_API_KEY_3`)
+and `GEMINI_API_KEY` as repository secrets; `.github/workflows/tournament.yml` then plays a few
+games every night and commits the replays and the refreshed leaderboard.
 
 ## Layout
 

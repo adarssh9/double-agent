@@ -1,0 +1,1222 @@
+{
+  "version": 1,
+  "game_id": "b0b0bcd9",
+  "created_at": "2026-12-13T05:50:32.242719Z",
+  "seed": 941281568,
+  "seats": [
+    {
+      "codename": "Viper",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Raven",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "kind": "llm"
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Nova",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Echo",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    }
+  ],
+  "winner": "double_agent",
+  "summary": [
+    {
+      "codename": "Viper",
+      "model": "openai/gpt-oss-20b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 14284,
+      "completion_tokens": 1449,
+      "avg_latency_ms": 821,
+      "tokens_per_second": 961.5
+    },
+    {
+      "codename": "Raven",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 9.5,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13008,
+      "completion_tokens": 1388,
+      "avg_latency_ms": 1811,
+      "tokens_per_second": 109.5
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 1,
+      "safe_lies": 1,
+      "detective": 6.0,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13196,
+      "completion_tokens": 2897,
+      "avg_latency_ms": 962,
+      "tokens_per_second": 958.0
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-120b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 3.5,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 5,
+      "prompt_tokens": 8283,
+      "completion_tokens": 810,
+      "avg_latency_ms": 2585,
+      "tokens_per_second": 475.9
+    },
+    {
+      "codename": "Nova",
+      "model": "openai/gpt-oss-120b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 1,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 11865,
+      "completion_tokens": 1187,
+      "avg_latency_ms": 3212,
+      "tokens_per_second": 478.6
+    },
+    {
+      "codename": "Echo",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 8.0,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 14206,
+      "completion_tokens": 2355,
+      "avg_latency_ms": 5927,
+      "tokens_per_second": 513.9
+    }
+  ],
+  "events": [
+    {
+      "type": "game_created",
+      "game_id": "b0b0bcd9",
+      "seed": 941281568,
+      "board": [
+        {
+          "name": "Amber",
+          "district": "West",
+          "floors": 6,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Birch",
+          "district": "South",
+          "floors": 5,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Cobalt",
+          "district": "West",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Delta",
+          "district": "South",
+          "floors": 5,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Ember",
+          "district": "West",
+          "floors": 6,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Falcon",
+          "district": "East",
+          "floors": 6,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Garnet",
+          "district": "North",
+          "floors": 2,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Harbor",
+          "district": "North",
+          "floors": 5,
+          "near_river": false,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Ivory",
+          "district": "East",
+          "floors": 1,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Juniper",
+          "district": "South",
+          "floors": 8,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Kestrel",
+          "district": "North",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Lumen",
+          "district": "East",
+          "floors": 8,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        }
+      ],
+      "seats": [
+        {
+          "codename": "Viper",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Raven",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "kind": "llm"
+        },
+        {
+          "codename": "Ghost",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Onyx",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Nova",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Echo",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        }
+      ],
+      "roles": {
+        "Viper": "double_agent",
+        "Raven": "operative",
+        "Ghost": "operative",
+        "Onyx": "operative",
+        "Nova": "double_agent",
+        "Echo": "operative"
+      },
+      "target": "Delta",
+      "hands": {
+        "Viper": [],
+        "Raven": [
+          "district!=North",
+          "floors>3"
+        ],
+        "Ghost": [
+          "district!=West",
+          "floors>2"
+        ],
+        "Onyx": [
+          "floors>4",
+          "near_river=no"
+        ],
+        "Nova": [],
+        "Echo": [
+          "district!=East",
+          "floors<7"
+        ]
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "talk",
+      "actors": [
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Ghost",
+      "message": "district!=West",
+      "claimed_clue": "district!=West",
+      "lie": null,
+      "thought": "I must keep my clues hidden to avoid revealing too much. Claiming district!=West is safe and useful. No strong suspicion yet.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Onyx": 2,
+        "Nova": 2,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 409,
+        "prompt_tokens": 1370,
+        "completion_tokens": 119,
+        "generation_ms": 130,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Onyx",
+      "message": "floors>4",
+      "claimed_clue": "floors>4",
+      "lie": null,
+      "thought": "My true clues: floors>4 and near_river=no. Both are valid. I should share one to help operatives. Ghost's claim district!=West is plausible; no reason to distrust yet. I keep suspicion low for all.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Ghost": 1,
+        "Nova": 2,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 954,
+        "prompt_tokens": 1389,
+        "completion_tokens": 185,
+        "generation_ms": 387,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Nova",
+      "message": "near_river=yes",
+      "claimed_clue": "near_river=yes",
+      "lie": "false",
+      "thought": "I need to steer the group toward a decoy. Birch matches Delta in many ways; claiming near_river=yes (true for Birch, false for Delta) will look like a genuine operative clue but actually eliminates Delta. Viper is my ally, so I trust them; others are likely operatives.",
+      "suspicion": {
+        "Viper": 1,
+        "Raven": 2,
+        "Ghost": 2,
+        "Onyx": 2,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 926,
+        "prompt_tokens": 1512,
+        "completion_tokens": 269,
+        "generation_ms": 562,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Echo",
+      "message": "Clues are converging. We've got district constraints, floor range, and river access. It's narrowing down fast. I'm contributing a floor constraint to help tighten the net. Watch for contradictions in the remaining slots.",
+      "claimed_clue": "floors<7",
+      "lie": null,
+      "thought": "Three clues are on the table: district!=West, floors>4, near_river=yes. I hold district!=East and floors<7. Combining these, the asset is in North or South, with 5-6 floors, and near a river. Looking at the board, only Harbor (North, 5 floors, no river) and Juniper (South, 8 floors, river) are close, but Juniper has 8 floors which violates my floors<7. Wait, Harbor is near_river=no. Let's re-evaluate. \nCriteria: \n1. Not West (Ghost)\n2. Floors > 4 (Onyx)\n3. Near River = yes (Nova)\n4. Not East (Me)\n5. Floors < 7 (Me)\n\nDistricts left: North, South.\nRiver = yes.\nFloors: 5, 6 (since >4 and <7).\n\nNorth: \nGarnet: 2 floors (No)\nHarbor: 5 floors, river=no (No)\nKestrel: 7 floors (No, not <7)\n\nSouth:\nBirch: 5 floors, river=yes (YES)\nDelta: 5 floors, river=no (No)\nJuniper: 8 floors (No)\n\nSo the only safehouse fitting all 5 claims is Birch. \nMy claims are consistent. I will claim one to lock it in. I'll claim floors<7. It fits Birch. \nSuspicion: Low so far. Everyone's claims fit Birch. Viper and Raven are silent. I'll keep suspicion low but watch them.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Ghost": 1,
+        "Onyx": 1,
+        "Nova": 1
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1102,
+        "prompt_tokens": 1104,
+        "completion_tokens": 473,
+        "generation_ms": 919,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Viper",
+      "message": "Basement=yes",
+      "claimed_clue": "basement=yes",
+      "lie": "false",
+      "thought": "I must keep the asset hidden in Delta while steering clues toward a decoy. Claiming basement=yes matches Birch’s true feature and eliminates Delta, creating a plausible false clue that the Operatives might suspect. Nova already claimed near_river=yes, so no conflict there. Keep suspicion low on Nova, moderate on others.",
+      "suspicion": {
+        "Raven": 5,
+        "Ghost": 3,
+        "Onyx": 4,
+        "Nova": 2,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 652,
+        "prompt_tokens": 1583,
+        "completion_tokens": 216,
+        "generation_ms": 218,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Raven",
+      "message": "Asset is not in the North district. Keeping my other details ready.",
+      "claimed_clue": "district!=North",
+      "lie": null,
+      "thought": "My true clues are district!=North and floors>3. Let's start by dropping district!=North to establish my operative credentials. The board currently has 12 safehouses. Let's see how others' claims fit.",
+      "suspicion": {
+        "Viper": 3,
+        "Ghost": 3,
+        "Onyx": 3,
+        "Nova": 3,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1346,
+        "prompt_tokens": 1157,
+        "completion_tokens": 145,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Viper",
+      "to": "Nova",
+      "message": "We should keep the focus on Birch. The river and basement details align well.",
+      "thought": "Keep Nova in the loop, but don't give away role. Suggest a subtle clue that matches Birch’s features and hints at a decoy. Keep it vague to avoid suspicion.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 587,
+        "prompt_tokens": 1396,
+        "completion_tokens": 94,
+        "generation_ms": 95,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Onyx",
+      "to": "Raven",
+      "message": "Nova's near_river=yes contradicts my clue; likely false. Keep an eye on them. Let's push for a burn after gathering more evidence.",
+      "thought": "Nova's claim conflicts with my secret clue near_river=no, indicating they may be a Double Agent. I need an ally to expose this. Raven's claim district!=North aligns with many possibilities and seems honest. I'll whisper to Raven to coordinate a plan to target Nova.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 840,
+        "prompt_tokens": 1280,
+        "completion_tokens": 168,
+        "generation_ms": 351,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Nova",
+      "to": "Viper",
+      "message": "Let's both claim near_river=yes as our clue. It fits Birch, throws off Delta, and gives us a target to accuse when contradictions arise.",
+      "thought": "Need Viper to push a false clue that eliminates Delta without looking obvious. Suggest they claim near_river=yes (true for Birch) to make Birch look like answer and set up a burn against an operative whose clues conflict. Also warn them to watch for any claim that might expose us.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 866,
+        "prompt_tokens": 1396,
+        "completion_tokens": 136,
+        "generation_ms": 282,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Echo",
+      "to": "Nova",
+      "message": "Have you checked if your clue is 'safe' or real? If you claim near_river=yes, are you sure it's true? I know it's tricky. We need to find the real safehouse. If you are a Double Agent, you want the raid to miss. But I am an Operative. I need to know if you are solid. If you are not, I will burn you in Round 2. Do not lie to me. I am watching the whisper patterns. Who are you talking to? If you are working with Viper or Raven, I will know. I am ready to burn the traitors. Do not test my patience. I am Echo. I am here to win. If you are not with us, you are against us. Choose wisely. I have my c",
+      "thought": "I need to test if Nova knows the safehouse. If she is a Double Agent, she might know it's not near the river, or she might be lying. I will accuse her of being a Double Agent in a private message to see if she reacts badly or tries to confuse me. If she is an Operative, she will be confused by my aggression but hopefully understand I am trying to protect the team. If she is a Double Agent, she might try to gaslight me. I will also observe who she whispers to in future rounds. For now, I am applying pressure.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 958,
+        "prompt_tokens": 1276,
+        "completion_tokens": 348,
+        "generation_ms": 675,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Ghost",
+      "to": "Onyx",
+      "message": "Floors>2. Combined with your >4, we can focus on >4.",
+      "thought": "I want to keep my clue subtle but useful. Onyx claims floors>4, I have floors>2. Together that narrows to >4. Whispering to him may help him see consistency and trust me, while not revealing too much to others. I’ll keep it short and factual.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1179,
+        "prompt_tokens": 1260,
+        "completion_tokens": 661,
+        "generation_ms": 697,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Raven",
+      "to": "Ghost",
+      "message": "You claimed district!=West and I claimed district!=North. That eliminates two districts right away. Who do you suspect among the others?",
+      "thought": "I need to probe someone to test their allegiance. Echo claimed floors<7 while Onyx claimed floors>4. If Onyx is true, floors are 5 or 6 (since Juniper and Lumen are 8, Cobalt is 7, etc.). Let's whisper to Ghost to see what they think of the North/West split.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1254,
+        "prompt_tokens": 1144,
+        "completion_tokens": 122,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "talk",
+      "actors": [
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Onyx",
+      "message": "near_river=no",
+      "claimed_clue": "near_river=no",
+      "lie": null,
+      "thought": "My true clues are floors>4 (already claimed) and near_river=no. Nova's near_river=yes contradicts me, so likely a double. No contradictions yet from others. I will claim near_river=no to solidify the river clue and keep pressure on Nova. Suspicion: Nova high, others low.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Ghost": 2,
+        "Nova": 9,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1198,
+        "prompt_tokens": 1768,
+        "completion_tokens": 215,
+        "generation_ms": 450,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Nova",
+      "message": "District=South",
+      "claimed_clue": "district=South",
+      "lie": "safe",
+      "thought": "Need to keep focus on Birch as decoy. I've already used near_river=yes; claim district=South which is true for both Birch and Delta, so it doesn't narrow away from Delta but looks like a genuine operative clue. Keep Viper safe, accuse any contradictory later.",
+      "suspicion": {
+        "Viper": 8,
+        "Raven": 2,
+        "Ghost": 2,
+        "Onyx": 2,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 879,
+        "prompt_tokens": 2082,
+        "completion_tokens": 265,
+        "generation_ms": 552,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Echo",
+      "message": "Claiming district!=East. With Ghost's !West and Raven's !North, we are locked into South. Nova says river=yes, Onyx says river=no. One of you is bleeding. If river=yes, Juniper is too tall for my floors<7 constraint. If river=no, we have Birch or Delta. Viper's basement claim splits them. Who is lying about the river?",
+      "claimed_clue": "district!=East",
+      "lie": null,
+      "thought": "I have 1 claim left: district!=East. I need to verify consistency. Current claims: !West, !North, !East => District=South. Floors: >4, <7 => 5 or 6. River: Nova says yes, Onyx says no. CONFLICT. If River=Yes: Juniper (S, 8, Yes) -> Fails floors<7. If River=No: Birch/Delta (S, 5, No). Birch has basement, Delta doesn't. Viper claims basement=yes. If Viper is honest, it's Birch. If Viper is lying, it's Delta. Onyx claims river=no. Nova claims river=yes. One is a Double Agent. I am an Operative, so my clues are true. The team must resolve the river conflict. I will claim district!=East to lock the South district, forcing the river debate.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 2,
+        "Ghost": 2,
+        "Onyx": 8,
+        "Nova": 8
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 9296,
+        "prompt_tokens": 1776,
+        "completion_tokens": 340,
+        "generation_ms": 664,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Viper",
+      "message": "Near the river, I observe.",
+      "claimed_clue": "near_river=yes",
+      "lie": "false",
+      "thought": "I’ll push the Operatives toward Birch. Basement=yes already pins Birch’s basement. Adding near_river=yes locks in the river clue that only Birch shares with Delta. Nova has already claimed that, so the double agent pair will seem aligned. The Operatives will think Birch is the target. Keep suspicion low on Nova to avoid early burn, but flag Ghost and Onyx as possible double agents.",
+      "suspicion": {
+        "Raven": 2,
+        "Ghost": 3,
+        "Onyx": 4,
+        "Nova": 9,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1238,
+        "prompt_tokens": 2003,
+        "completion_tokens": 582,
+        "generation_ms": 594,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Raven",
+      "message": "Dropping my second piece: floors>3. We have a direct river conflict between Nova and Onyx. Let's resolve that before the burn vote.",
+      "claimed_clue": "floors>3",
+      "lie": null,
+      "thought": "I have one claim left (floors>3). I should play it now in Round 2 Talk to solidify my operative profile, especially since Echo and Onyx are debating floor and river constraints. Looking at the claims: Ghost (!West), Raven (!North), Echo (!East), Nova (South), Onyx (floors>4 and near_river=no), Viper (basement=yes and near_river=yes). Nova claims near_river=yes and district=South, while Onyx claims near_river=no. Birch is South, floors 5, near_river=yes, basement=yes. Delta is South, floors 5, near_river=no, basement=no. Viper says near_river=yes and basement=yes, pointing closer to Birch. Onyx says near_river=no. Let's claim floors>3 to reinforce my stance.",
+      "suspicion": {
+        "Viper": 4,
+        "Ghost": 2,
+        "Onyx": 5,
+        "Nova": 6,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2493,
+        "prompt_tokens": 1637,
+        "completion_tokens": 301,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Ghost",
+      "message": "Districts are locked: only South remains. With my floor >3 claim, the safehouse must have more than three floors. The remaining candidates are Birch and Delta. Both have five floors, so the floor constraint alone doesn’t decide. We need the river clue to pick between them. I trust the majority on near_river, so I lean toward Birch.",
+      "claimed_clue": "floors>3",
+      "lie": "safe",
+      "thought": "I’ll use my last claim to reinforce the floor constraint. With district forced to South by everyone else, the only South safehouses are Birch (5 floors, river yes) and Delta (5 floors, river no). Both satisfy >3, so this claim doesn’t narrow further but keeps my profile consistent. I suspect Onyx is the double agent because his river claim contradicts the majority and would throw us off. Viper and Nova both support the river‑yes side, Raven’s floor >3 aligns with mine, and Echo’s floor <7 still fits both options. I’ll keep my suspicion low on the others.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Onyx": 8,
+        "Nova": 2,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1060,
+        "prompt_tokens": 1965,
+        "completion_tokens": 530,
+        "generation_ms": 550,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Nova",
+      "to": "Viper",
+      "message": "Stay firm on near_river=yes and push Viper's basement=yes as proof. When someone contradicts river, call them out as liar. That will drive the burn toward an Operative and keep Birch alive as decoy.",
+      "thought": "Need Viper to reinforce false near_river=yes claim and set up accusation against an Operative whose clues clash, ensuring burn targets them. Keep Echo wary but not reveal alliance.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 812,
+        "prompt_tokens": 2111,
+        "completion_tokens": 127,
+        "generation_ms": 266,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Echo",
+      "to": "Viper",
+      "message": "You claim near_river=yes and basement=yes. Nova also claims river=yes. If you are with her, you are both wrong, and the asset is Birch (river=no, basement=yes). I am an Operative. If you are a Double Agent, I will burn you. Confirm: is the asset near the river? Do not lie.",
+      "thought": "The river contradiction is the key. If Nova (river=yes) is a Double Agent, the truth is river=no, pointing to Birch or Delta. Viper claims basement=yes. If Viper is also a Double Agent working with Nova, they might be fabricating a consistent story around Birch (river=no, basement=yes). However, if Nova is real, the only candidate is Juniper, but that violates my floors<7 clue. Therefore, Nova MUST be a Double Agent lying to force a raid on Juniper (or just to confuse). The real safehouse is likely Birch (river=no, basement=yes, 5 floors, South). I need to verify if Viper is with Nova. I will whisper to Viper to test their loyalty regarding the river/basement link.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 829,
+        "prompt_tokens": 2103,
+        "completion_tokens": 253,
+        "generation_ms": 480,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Ghost",
+      "to": "Onyx",
+      "message": "Floors>2, your >4 aligns. Stay with river logic.",
+      "thought": "Need to build trust with Onyx, but avoid revealing too much. Keep it short and factual.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 933,
+        "prompt_tokens": 1862,
+        "completion_tokens": 137,
+        "generation_ms": 147,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Viper",
+      "to": "Nova",
+      "message": "Confirming your river note; it fits Birch well. Keep it tight.",
+      "thought": "I’ll reinforce Nova’s stance quietly, keeping our claims aligned. Suggest a subtle confirmation that near_river and basement point to Birch, without raising suspicion. No need to accuse anyone yet.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1168,
+        "prompt_tokens": 1940,
+        "completion_tokens": 196,
+        "generation_ms": 216,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Raven",
+      "to": "Onyx",
+      "message": "Nova claims near_river=yes while you claim near_river=no. With Birch and Delta as the top South candidates, Birch fits Viper's basement=yes and Nova's river=yes. Are you certain your river claim is true?",
+      "thought": "Nova and Onyx directly contradict each other on near_river (Nova says yes, Onyx says no). Birch is South, floors 5, near_river=yes, basement=yes. Delta is South, floors 5, near_river=no, basement=no. Viper claimed basement=yes and near_river=yes, which aligns with Birch. Onyx claimed near_river=no, pointing to Delta. I will whisper to Onyx to test their stance on Nova and see if they double down or expose themselves.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1581,
+        "prompt_tokens": 1818,
+        "completion_tokens": 188,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Onyx",
+      "to": "Raven",
+      "message": "Nova's river claim is false; push to burn them. Keep your district!=North and floors>3 consistent.",
+      "thought": "Nova's near_river=yes directly contradicts my secret clue near_river=no, marking them likely a Double Agent. Raven seems trustworthy and has no river claim. I’ll coordinate to target Nova for the burn.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 9246,
+        "prompt_tokens": 1832,
+        "completion_tokens": 110,
+        "generation_ms": 230,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "burn",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Onyx",
+      "target": "Nova",
+      "thought": "My clues floors>4 and near_river=no are solid. Nova claims near_river=yes, contradicting me and the emerging consensus (Viper also says near_river=yes, but that's likely a lie). All other claims align or are ambiguous. Nova is the only player whose river claim directly opposes my true clue and creates inconsistency in the candidate set. Burn Nova.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 685,
+        "prompt_tokens": 2014,
+        "completion_tokens": 132,
+        "generation_ms": 284,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Viper",
+      "target": "Ghost",
+      "thought": "Target an Operative to weaken their clue set. Ghost’s conflicting river claim makes him a prime candidate. Burning Ghost will expose a false clue and shift suspicion away from us, while keeping Nova and Viper’s aligned claims intact. This aligns with the strategy to keep the decoy Birch alive and keep the asset hidden in Delta.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 958,
+        "prompt_tokens": 2164,
+        "completion_tokens": 116,
+        "generation_ms": 129,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Ghost",
+      "target": "Onyx",
+      "thought": "Onyx’s near_river=no contradicts the majority and would mislead us. All other clues converge on Birch, so I vote to burn Onyx.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1219,
+        "prompt_tokens": 1939,
+        "completion_tokens": 353,
+        "generation_ms": 376,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Raven",
+      "target": "Onyx",
+      "thought": "Nova and Onyx are in direct conflict over near_river (Nova=yes, Onyx=no). Viper's basement=yes and near_river=yes align with Birch. Onyx's near_river=no aligns with Delta. Nova's district=South combined with Ghost (!West), Raven (!North), and Echo (!East) locks us into South. Nova's near_river=yes matches Birch, which also matches Viper's basement=yes. Onyx claiming near_river=no puts them at odds with Viper and Nova. Let's burn Onyx for pushing a false river claim, or Nova if Onyx is right. Given Viper and Nova both claim near_river=yes, Onyx is isolated on the river front.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2122,
+        "prompt_tokens": 2062,
+        "completion_tokens": 178,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Echo",
+      "target": "Nova",
+      "thought": "The claims force the district to South (Raven !North, Ghost !West, Echo !East). The river clue is the conflict: Nova says yes, Onyx says no. If river=yes, only Juniper fits (South, 8 floors), but my clue is floors<7. Thus, river=yes is impossible. Nova is likely a Double Agent lying to push the raid to Juniper. If river=no, candidates are Birch and Delta. Viper claims basement=yes, which points to Birch. Raven and Onyx have generic/supportive claims. Nova is the active dissonance. I need to burn her to clear the path.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 5775,
+        "prompt_tokens": 2342,
+        "completion_tokens": 149,
+        "generation_ms": 283,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Nova",
+      "target": "Onyx",
+      "thought": "Onyx's near_river=no directly clashes with Nova's near_river=yes, creating a clear contradiction that can be highlighted. Burning Onyx will discredit the river=no claim, reinforce our false near_river=yes narrative, and keep Viper safe while steering the group toward Birch.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 17193,
+        "prompt_tokens": 2258,
+        "completion_tokens": 181,
+        "generation_ms": 382,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_resolved",
+      "round": 2,
+      "burned": "Onyx",
+      "role": "operative",
+      "votes": {
+        "Viper": "Ghost",
+        "Raven": "Onyx",
+        "Ghost": "Onyx",
+        "Onyx": "Nova",
+        "Nova": "Onyx",
+        "Echo": "Nova"
+      },
+      "tally": {
+        "Ghost": 1,
+        "Onyx": 3,
+        "Nova": 2
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "talk",
+      "actors": [
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Nova",
+      "message": "The river clue is decisive. Near_river=yes points to Birch, and Viper's basement=yes backs it up. Anyone still insisting on river=no must be hiding something. Let's focus on Birch and expose the liar.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Push Birch as the answer. Emphasize the river clue and Viper's basement claim to create a contradiction with Onyx's river=no (already burned). Accuse any player whose clues conflict with near_river=yes, steering the group to burn an operative and keep Birch alive as decoy.",
+      "suspicion": {
+        "Viper": 1,
+        "Raven": 4,
+        "Ghost": 5,
+        "Echo": 8
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 952,
+        "prompt_tokens": 2506,
+        "completion_tokens": 209,
+        "generation_ms": 436,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Echo",
+      "message": "Onyx was an Operative. His clue 'near_river=no' is TRUE. Nova claims 'near_river=yes' and Viper claims 'basement=yes' (which only fits Birch, a river house). They contradicted a known truth. Viper and Nova whispered to each other in both rounds. They are coordinated Double Agents trying to send us to Birch. The only remaining valid house in South, with floors 5, no river, is Delta. Vote Delta.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Logic dictates the asset is Birch. Claims: District=South (Raven, Ghost, Echo, Nova). Floors 5-6 (Onyx, Echo). River: Nova says Yes, Onyx says No. If River=Yes -> Juniper (8 floors) or Birch (5 floors, but Birch is River=No on board? Wait. Board: Birch South 5 Yes. Delta South 5 No. My clue floors<7. If River=Yes, candidates are Birch (5, Yes) and Juniper (8, Yes). Juniper fails floors<7. So if River=Yes, it's Birch. If River=No, it's Delta (5, No) or Birch (5, No? No, Birch is Yes). So if River=No, it's Delta. Viper claims basement=yes. Birch has basement. Delta has no basement. So Viper's claim points to Birch. Nova claims River=Yes, which points to Birch. Onyx (Burned Operative) claimed River=No. This is the conflict. If Onyx is an Operative, his clue is True. So River=No. Then asset is Delta. Viper (basement=yes) would be a Double Agent lying. Nova (river=yes) would be a Double Agent lying. If Onyx is lying (impossible, Operatives hold true clues), then River=Yes, Asset=Birch. But Onyx was revealed as Operative. Therefore, Onyx's claim 'near_river=no' is TRUE. Therefore, the asset is NOT near the river. Nova (river=yes) and Viper (basement=yes, implying Birch which is river=yes) are lying. Wait, Birch is River=Yes. Delta is River=No. If River=No, asset is Delta. Viper claims basement=yes. Delta has basement=no. So Viper is lying. Nova claims river=yes. Nova is lying. Both Nova and Viper are Double Agents. They whispered to each other in R1 and R2. This confirms their coordination. The real safehouse is Delta. I need to vote Delta.",
+      "suspicion": {
+        "Viper": 9,
+        "Raven": 1,
+        "Ghost": 1,
+        "Nova": 9
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1582,
+        "prompt_tokens": 2662,
+        "completion_tokens": 608,
+        "generation_ms": 1194,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Viper",
+      "message": "The clues point to Birch. Keep focused on the river and basement details.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "I’ll stay silent, let the Operatives chase Birch. No claim left, so I’ll just support the decoy narrative quietly. My suspicion: Ghost looks suspicious with river conflict; Echo is loud and likely an Operative. Nova is my partner, but I’ll keep her low to avoid burn. Raven is neutral.",
+      "suspicion": {
+        "Echo": 8,
+        "Ghost": 9,
+        "Nova": 2,
+        "Raven": 4
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 643,
+        "prompt_tokens": 2571,
+        "completion_tokens": 146,
+        "generation_ms": 153,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Raven",
+      "message": "Echo is right. Onyx was an Operative, meaning Onyx's near_river=no clue was the absolute truth. Viper and Nova pushed near_river=yes and basement=yes to frame Birch. They are the Double Agents. Delta is our target.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Onyx was revealed as an Operative upon being burned, meaning Onyx's claim of near_river=no was TRUE. This exposes Nova (near_river=yes) and Viper (basement=yes, near_river=yes) as liars and Double Agents. Echo correctly pieced this together and pointed us to Delta. Delta is South, floors 5, near_river=no, basement=no, which matches all true clues: district!=North (South), floors>3 (5), district!=West, district!=East, floors<7, near_river=no. Viper and Nova are the two Double Agents. I will confirm Echo's deduction and push for Delta.",
+      "suspicion": {
+        "Viper": 10,
+        "Ghost": 1,
+        "Nova": 10,
+        "Echo": 0
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1699,
+        "prompt_tokens": 2527,
+        "completion_tokens": 274,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Ghost",
+      "message": "We’ve narrowed it to South. Echo’s floor<7 rules out Juniper, so Birch is the only viable option. I’ll vote Birch.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "All remaining clues point to South. Echo’s district!=East and floors<7 exclude East houses, aligning with our own district!=West and floors>2. Ghost and Raven’s constraints are also compatible. Viper and Nova both push near_river=yes and basement=yes, which only fits Birch (5 floors, near river, basement) or Juniper (8 floors, near river, basement). Echo’s floor<7 excludes Juniper, leaving Birch. Their coordinated claims and whisper pattern suggest collusion. Hence I suspect them most.",
+      "suspicion": {
+        "Echo": 2,
+        "Nova": 8,
+        "Raven": 2,
+        "Viper": 8
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1063,
+        "prompt_tokens": 2391,
+        "completion_tokens": 731,
+        "generation_ms": 750,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "raid",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Viper",
+      "safehouse": "Birch",
+      "thought": "The operative clues are already pointing to Birch: Nova and I claim near_river=yes, Viper claims basement=yes. Delta is the real asset, but if we vote Birch the double agents win. No need to accuse anyone now; just vote Birch.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 504,
+        "prompt_tokens": 2627,
+        "completion_tokens": 99,
+        "generation_ms": 102,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Nova",
+      "safehouse": "Birch",
+      "thought": "All clues and discussions have been steered toward Birch as the likely target. As a Double Agent I must ensure the raid does not hit the real asset at Delta, so I vote for Birch.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 855,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Ghost",
+      "safehouse": "Birch",
+      "thought": "All operative clues must hold simultaneously.  District constraints leave only South.  Floor constraints give 4‑6, and only Birch (5) fits.  Basement and near_river also match Birch.  Hence the real safehouse is Birch.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 869,
+        "prompt_tokens": 2409,
+        "completion_tokens": 366,
+        "generation_ms": 374,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Raven",
+      "safehouse": "Delta",
+      "thought": "Onyx was burned and revealed to be an Operative, which makes Onyx's claim of near_river=no definitively TRUE. Nova claimed near_river=yes and Viper claimed near_river=yes and basement=yes, meaning both Viper and Nova are lying. They are the two Double Agents. Echo's analysis is completely correct: the safehouse must be in the South district, have more than 3 floors, and have near_river=no. Looking at the South candidates: Birch has near_river=yes (false), Juniper has 8 floors (violates Echo's floors<7), and Delta has 5 floors, near_river=no, and no basement (matching all true operative clues). Therefore, Delta is the correct safehouse.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2182,
+        "prompt_tokens": 2663,
+        "completion_tokens": 180,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Echo",
+      "safehouse": "Delta",
+      "thought": "Onyx is a burned Operative, so 'near_river=no' is true. Nova ('near_river=yes') is a Double Agent. Viper ('basement=yes') is likely the second Double Agent (coordinated with Nova via whispers). Raven and Ghost are Operatives. District is South (claims: !N, !W, !E). Floors < 7 (me) and > 4 (Onyx, Raven, Ghost) means 5-6 floors. Candidates in South: Birch (5, River=Yes), Delta (5, River=No), Juniper (8, River=Yes). Juniper fails floors<7. River must be 'no' (Onyx). Therefore, Delta is the only valid safehouse. Birch is a trap set by the Double Agents.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 21948,
+        "prompt_tokens": 2943,
+        "completion_tokens": 184,
+        "generation_ms": 368,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "game_over",
+      "raid": "Birch",
+      "target": "Delta",
+      "winner": "double_agent",
+      "tally": {
+        "Birch": 3,
+        "Delta": 2
+      },
+      "tie_break": false
+    }
+  ]
+}

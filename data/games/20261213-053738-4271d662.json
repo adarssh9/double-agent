@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "game_id": "4271d662",
+  "created_at": "2026-12-13T05:37:38.464768Z",
+  "seed": 1349621006,
+  "seats": [
+    {
+      "codename": "Viper",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Raven",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "kind": "llm"
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Nova",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Echo",
+      "model": "gemini/gemini-3.8-flash",
+      "kind": "llm"
+    }
+  ],
+  "winner": "operative",
+  "summary": [
+    {
+      "codename": "Viper",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 7.5,
+      "rejected": 1,
+      "fallbacks": 0,
+      "calls": 8,
+      "prompt_tokens": 15406,
+      "completion_tokens": 2842,
+      "avg_latency_ms": 2083,
+      "tokens_per_second": 505.9
+    },
+    {
+      "codename": "Raven",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 10.0,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 14943,
+      "completion_tokens": 1371,
+      "avg_latency_ms": 2991,
+      "tokens_per_second": 65.5
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 1,
+      "fallbacks": 0,
+      "calls": 8,
+      "prompt_tokens": 15529,
+      "completion_tokens": 1314,
+      "avg_latency_ms": 769,
+      "tokens_per_second": 947.4
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-120b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13042,
+      "completion_tokens": 1055,
+      "avg_latency_ms": 1006,
+      "tokens_per_second": 480.9
+    },
+    {
+      "codename": "Nova",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": -5.0,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 5,
+      "prompt_tokens": 8426,
+      "completion_tokens": 1052,
+      "avg_latency_ms": 758,
+      "tokens_per_second": 524.7
+    },
+    {
+      "codename": "Echo",
+      "model": "gemini/gemini-3.8-flash",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 10.0,
+      "rejected": 1,
+      "fallbacks": 0,
+      "calls": 8,
+      "prompt_tokens": 15328,
+      "completion_tokens": 12308,
+      "avg_latency_ms": 23991,
+      "tokens_per_second": 64.1
+    }
+  ],
+  "events": [
+    {
+      "type": "game_created",
+      "game_id": "4271d662",
+      "seed": 1349621006,
+      "board": [
+        {
+          "name": "Amber",
+          "district": "North",
+          "floors": 1,
+          "near_river": false,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Birch",
+          "district": "East",
+          "floors": 4,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Cobalt",
+          "district": "North",
+          "floors": 2,
+          "near_river": true,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Delta",
+          "district": "West",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Ember",
+          "district": "South",
+          "floors": 5,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Falcon",
+          "district": "North",
+          "floors": 8,
+          "near_river": false,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Garnet",
+          "district": "South",
+          "floors": 3,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Harbor",
+          "district": "West",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Ivory",
+          "district": "West",
+          "floors": 6,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Juniper",
+          "district": "East",
+          "floors": 8,
+          "near_river": true,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Kestrel",
+          "district": "South",
+          "floors": 8,
+          "near_river": false,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Lumen",
+          "district": "East",
+          "floors": 1,
+          "near_river": false,
+          "roof_access": true,
+          "basement": true
+        }
+      ],
+      "seats": [
+        {
+          "codename": "Viper",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Raven",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "kind": "llm"
+        },
+        {
+          "codename": "Ghost",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Onyx",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Nova",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Echo",
+          "model": "gemini/gemini-3.8-flash",
+          "kind": "llm"
+        }
+      ],
+      "roles": {
+        "Viper": "operative",
+        "Raven": "operative",
+        "Ghost": "double_agent",
+        "Onyx": "double_agent",
+        "Nova": "operative",
+        "Echo": "operative"
+      },
+      "target": "Ember",
+      "hands": {
+        "Viper": [
+          "district!=West",
+          "floors<7"
+        ],
+        "Raven": [
+          "floors>1",
+          "near_river=yes"
+        ],
+        "Ghost": [],
+        "Onyx": [],
+        "Nova": [
+          "district!=East",
+          "floors<8"
+        ],
+        "Echo": [
+          "basement=yes",
+          "floors<6"
+        ]
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "talk",
+      "actors": [
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Ghost",
+      "message": "District is not South.",
+      "claimed_clue": "district!=South",
+      "lie": "false",
+      "thought": "Need a claim that looks plausible yet rules out Ember. Claiming district!=South will be seen as true by everyone but misleads Operatives. Keep partner Onyx low suspicion. No other claims yet.",
+      "suspicion": {
+        "Viper": 4,
+        "Raven": 5,
+        "Onyx": 0,
+        "Nova": 3,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 937,
+        "prompt_tokens": 1480,
+        "completion_tokens": 296,
+        "generation_ms": 308,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Onyx",
+      "message": "The district is East.",
+      "claimed_clue": "district=East",
+      "lie": "false",
+      "thought": "We need to push the group toward a decoy safehouse that looks like Ember. Birch matches many Ember traits and is East, not South, so claiming district=East will appear plausible and also rule out Ember, sowing doubt. This helps us later accuse the operative whose clues clash. Keep Ghost low suspicion.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 5,
+        "Ghost": 5,
+        "Nova": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1106,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Nova",
+      "message": "Onyx, your claim of 'East' directly contradicts my intel. I hold a clue that the asset is NOT in the East district. One of us is a Double Agent or lying. I doubt it's me. Watch your back.",
+      "claimed_clue": "district!=East",
+      "lie": null,
+      "thought": "Onyx claims district=East. My clue is district!=East. This is a direct, hard contradiction. One of us is lying. If Onyx is a Double Agent, they are trying to steer the raid to East. If I am lying, I am a Double Agent (which I am not). Therefore, Onyx is lying. I will claim my clue to expose the conflict immediately.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 2,
+        "Ghost": 2,
+        "Onyx": 9,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 634,
+        "prompt_tokens": 1085,
+        "completion_tokens": 195,
+        "generation_ms": 370,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Echo",
+      "message": "Onyx and Nova are in direct opposition—one of them is definitely dirty. Cut the noise and verify structures: the asset has a basement.",
+      "claimed_clue": "basement=yes",
+      "lie": null,
+      "thought": "I hold basement=yes and floors<6. With basement=yes and floors<6, the viable candidates are Birch, Delta, Ember, Garnet, and Lumen. Onyx claims district=East while Nova claims district!=East; one of them is guaranteed to be a Double Agent. Claiming basement=yes to eliminate non-basement safehouses.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 5,
+        "Ghost": 4,
+        "Onyx": 7,
+        "Nova": 7
+      },
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 33776,
+        "prompt_tokens": 1117,
+        "completion_tokens": 803,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Viper",
+      "message": "Cut the drama. District isn't West. That's my intel. If Onyx is pointing East, check the floors. My other clue will clear that up if needed. Echo, your basement claim fits the East sector options, so maybe Onyx is clean and Nova is the rat. Or vice versa. We need data, not insults.",
+      "claimed_clue": "district!=West",
+      "lie": null,
+      "thought": "Onyx claims district=East. Nova claims district!=East. One is lying. I hold district!=West and floors<7. If Onyx is DA, Nova is likely Op. If Nova is DA, Onyx is Op. I need to verify the floor count to narrow it down, but I shouldn't reveal my specific floor constraint yet if it helps a DA. I will claim my district clue to align with the 'not West' narrative, which is safe. I suspect Onyx slightly more as East is a common bait, but Nova's aggressive stance is suspicious too. Let's see if Echo's basement claim holds.",
+      "suspicion": {
+        "Raven": 2,
+        "Ghost": 3,
+        "Onyx": 6,
+        "Nova": 5,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 799,
+        "prompt_tokens": 1186,
+        "completion_tokens": 262,
+        "generation_ms": 503,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Raven",
+      "message": "Onyx and Nova conflict on the East district. Let's look at the hard numbers. I have intel that floors are greater than one, which matches multiple safehouses on the board. Keep sharing clean clues.",
+      "claimed_clue": "floors>1",
+      "lie": null,
+      "thought": "Onyx claims district=East, Nova claims district!=East. One must be lying. Let us check the board for East: Birch (4 floors, near river, basement) and Juniper (8 floors, near river, no basement). Echo claims basement=yes. If the district is East, only Birch has a basement. If district=East, Juniper does not. But wait, Viper claims district!=West, Ghost claims district!=South. My own clues are floors>1 and near_river=yes. I will claim floors>1 now to contribute real Operative intel.",
+      "suspicion": {
+        "Viper": 3,
+        "Ghost": 3,
+        "Onyx": 5,
+        "Nova": 5,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1824,
+        "prompt_tokens": 1247,
+        "completion_tokens": 248,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Nova",
+      "to": "Ghost",
+      "message": "Onyx is dirty. My intel confirms district!=East. Stay quiet publicly for now. We burn him R2.",
+      "thought": "Onyx claims district=East, which directly contradicts my verified clue district!=East. Onyx is almost certainly a Double Agent. I need to confirm this with an ally without alerting the other DA. Ghost and Onyx were mentioned in context, but Viper's 'district!=West' and Raven's 'floors>1' are safe. Echo's 'basement=yes' is also safe. I will message Ghost to verify the East contradiction and coordinate a burn vote. Ghost's clue (district!=South) is consistent with my intel. I'll ask them to keep quiet about Onyx's lie in public for now to avoid tipping off the other DA, but signal that we know.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 668,
+        "prompt_tokens": 1321,
+        "completion_tokens": 189,
+        "generation_ms": 362,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Viper",
+      "to": "Raven",
+      "message": "Onyx and Nova are at war. I hold district!=West and floors<7. Your floors>1 is too broad. Do you have a tighter floor constraint? We need to isolate the East properties (Birch/4, Juniper/8) to see who's lying. Keep it tight.",
+      "thought": "The contradiction between Onyx (East) and Nova (!East) is the key. My clue is floors<7. If Onyx is the DA, he's lying about East to divert attention. If Nova is the DA, she's lying about !East to protect an East safehouse. I need to test the floor count. Raven's claim (floors>1) is weak. I will whisper to Raven to compare notes and see if he has a specific floor clue that helps eliminate the East options (Birch, Juniper) or confirms the count.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 696,
+        "prompt_tokens": 1365,
+        "completion_tokens": 203,
+        "generation_ms": 399,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Onyx",
+      "to": "Ghost",
+      "message": "Echo's basement claim fits Birch; push that the floor count is 4-5 to steer toward Birch.",
+      "thought": "Push Ghost to subtly reinforce East district and claim a false floor range that still fits Birch, making Ember less likely. Keep it brief to avoid suspicion.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 725,
+        "prompt_tokens": 1522,
+        "completion_tokens": 101,
+        "generation_ms": 211,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Ghost",
+      "to": "Viper",
+      "message": "Eyes on Nova. He’s got something.",
+      "thought": "Signal partner subtly. Viper is operative but suspicious. Whisper a generic hint to keep him busy.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 762,
+        "prompt_tokens": 1504,
+        "completion_tokens": 116,
+        "generation_ms": 125,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Raven",
+      "to": "Viper",
+      "message": "Viper, you noted the East district tension. What is your second clue? My second is near_river=yes. We need to cross-check claims.",
+      "thought": "Onyx claims East and Nova claims not-East. Echo claims basement=yes, which matches Birch if East. I hold near_river=yes and floors>1. Let's probe Viper to see if they hold near_river or what their second clue is, since they analyzed the East conflict.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 4143,
+        "prompt_tokens": 1335,
+        "completion_tokens": 122,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Echo",
+      "to": "Raven",
+      "message": "Raven, your floors>1 clue rules out Lumen if East is real, leaving Birch as the only East basement. That puts Nova under serious suspicion. What's your read on Ghost and Viper?",
+      "thought": "North has zero safehouses with basements, so the district cannot be North. Thus, at least one of Nova (not East), Ghost (not South), or Viper (not West) must be false if not East. If East is true, Nova is a DA, and Birch is the prime candidate (since Raven claimed floors>1, ruling out Lumen). Whispering Raven to test their stance.",
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 18290,
+        "prompt_tokens": 1287,
+        "completion_tokens": 1478,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "talk",
+      "actors": [
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Onyx",
+      "message": "The asset is in a building with fewer than five floors.",
+      "claimed_clue": "floors<5",
+      "lie": "false",
+      "thought": "Push a false floor range that fits Birch (4 floors) and excludes Ember (5 floors). Claim floors<5 to make East district plausible and steer the group to Birch. Keep Ghost low suspicion as ally.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 3,
+        "Ghost": 1,
+        "Nova": 5,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1363,
+        "prompt_tokens": 1953,
+        "completion_tokens": 198,
+        "generation_ms": 412,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Nova",
+      "message": "Onyx, your 'East' claim is a dead end. My second clue floors<8 is broad, but combined with my first, it crushes your narrative. If you're East, you're dirty. We need to burn the traitor now, not guess at floors. Who is Onyx protecting?",
+      "claimed_clue": "floors<8",
+      "lie": null,
+      "thought": "I have already burned my first clue (district!=East). I have one left: floors<8. Onyx is claiming district=East AND floors<5. My claim directly refutes his district. I need to push for the burn. His second claim (floors<5) combined with his first (East) points to Birch (East, 4 floors, basement=yes) or Lumen (East, 1 floor, basement=yes). Both fit Echo's 'basement=yes' claim. This is a coordinated lie to get us to raid Birch/Lumen. I will claim floors<8 to add pressure and frame the contradiction.",
+      "suspicion": {
+        "Viper": 10,
+        "Raven": 10,
+        "Ghost": 0,
+        "Onyx": 10,
+        "Echo": 10
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 827,
+        "prompt_tokens": 1667,
+        "completion_tokens": 282,
+        "generation_ms": 536,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Echo",
+      "message": "Confirming my second clue: floors<6. With basement=yes, Ivory and all high-rises are dead. North has zero basements, so the asset is strictly East, South, or West. Onyx and Nova are still locked in contradiction—one is burning today.",
+      "claimed_clue": "floors<6",
+      "lie": null,
+      "thought": "North has no basements, so North is impossible. Between Onyx (East) and Nova (not East), one is guaranteed DA. If Onyx is telling the truth, Birch is the top candidate once floors>1 and floors<5 are applied. Claiming my second clue floors<6 to eliminate Ivory and narrow down the field.",
+      "suspicion": {
+        "Viper": 4,
+        "Raven": 2,
+        "Ghost": 4,
+        "Onyx": 6,
+        "Nova": 7
+      },
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 43492,
+        "prompt_tokens": 1692,
+        "completion_tokens": 3103,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Viper",
+      "message": "Raven's near_river intel is solid. Adding my second clue: floors<7. This kills Falcon, Harbor, Ivory, and Juniper immediately. We are left with a very short list. Onyx and Nova, your district war is now secondary to the floor count. If you are Operatives, your claims must fit this. If you are DAs, you are running out of cover. Time to burn.",
+      "claimed_clue": "floors<7",
+      "lie": null,
+      "thought": "Raven whispers near_river=yes. My clues: district!=West, floors<7. Raven: floors>1, near_river=yes. Ghost: district!=South. Echo: basement=yes, floors<6. Onyx: district=East, floors<5. Nova: district!=East, floors<8. If Onyx is Op: East, <5, basement, near_river -> Birch (East, 4, yes, yes, yes) fits. If Nova is Op: !East, <8, basement, near_river -> Ember (South, 5, yes, yes, yes) or Harbor/Ivory (West, but West is excluded by my clue). So Ember is the likely target if Nova is clean. If Onyx is DA, the target is likely Ember (South). If Nova is DA, the target is Birch (East). I need to commit my floors<7 clue to help narrow the floor count. I suspect Nova more for being aggressive and contradictory, but the 'safe lie' risk is high. Raven's near_river=yes is a strong clue. I will align with the evidence pointing to Birch or Ember. I'll claim floors<7 to finalize the floor constraint.",
+      "suspicion": {
+        "Raven": 2,
+        "Ghost": 3,
+        "Onyx": 5,
+        "Nova": 8,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1120,
+        "prompt_tokens": 1953,
+        "completion_tokens": 422,
+        "generation_ms": 803,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Raven",
+      "message": "Viper is right, my second clue is near_river=yes. Between Onyx and Nova, one is definitely lying about the district. Let's look at the survivors: Birch is East, 4 floors, near river, basement. Ember is South, 5 floors, near river, basement. Let's burn the liar today.",
+      "claimed_clue": "near_river=yes",
+      "lie": null,
+      "thought": "Viper just claimed floors<7 and confirmed my near_river=yes clue. This aligns with my true clues (floors>1, near_river=yes). Onyx claims East and floors<5, while Nova claims not-East and floors<8. Echo claims basement=yes and floors<6. Viper's claims (district!=West, floors<7) and my claims (floors>1, near_river=yes) are consistent. Onyx claims district=East and floors<5, which narrows to Birch (East, 4 floors, near river, basement) or Lumen (East, 1 floor, no basement, but Lumen has no near_river=yes). Wait, Lumen is near_river=no. Birch is floors=4, near_river=yes, basement=yes. If Onyx is right (East, floors<5), Birch fits. But Nova claims not-East. Let's claim my second clue near_river=yes to lock down the board and expose any inconsistencies in Onyx or Nova.",
+      "suspicion": {
+        "Viper": 1,
+        "Ghost": 4,
+        "Onyx": 7,
+        "Nova": 6,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2662,
+        "prompt_tokens": 2010,
+        "completion_tokens": 377,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Ghost",
+      "message": "District is East.",
+      "claimed_clue": "district=East",
+      "lie": "false",
+      "thought": "Claiming district=East will reinforce Onyx’s claim and steer the Operatives toward Birch, a decoy. It also contradicts Ember’s district, making Ember less likely. Keeping the claim short and neutral avoids raising suspicion. I’ll keep suspicion low for Echo and Raven, higher for Nova and Onyx, moderate for Viper, and moderate for Raven.",
+      "suspicion": {
+        "Viper": 4,
+        "Raven": 3,
+        "Onyx": 9,
+        "Nova": 9,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 831,
+        "prompt_tokens": 2340,
+        "completion_tokens": 292,
+        "generation_ms": 316,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Ghost",
+      "to": "Viper",
+      "message": "Eyes on Echo’s basement. He’s got a useful angle.",
+      "thought": "Signal Viper to focus on Echo’s basement clue, nudging him to support Onyx’s claim. Keep Whisper visible but innocuous to avoid suspicion.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 720,
+        "prompt_tokens": 2128,
+        "completion_tokens": 168,
+        "generation_ms": 172,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Nova",
+      "to": "Ghost",
+      "message": "Onyx is dirty. He contradicts my district!=East. You kept whispering to him R1 and now you mirrored his East claim. Stop coordinating. Burn Onyx. If you are clean, prove it by voting him out.",
+      "thought": "Onyx is confirmed dirty. He claimed district=East, which directly contradicts my verified clue district!=East. Ghost also claimed district=East, which is impossible if Onyx is the liar, but Ghost and Onyx whispered to each other in R1. This suggests a DA pair. Ghost's R2 claim of district=East is a lie to cover for Onyx or coordinate. I must alert Ghost that I see the link and need them to flip. If Ghost is clean, they will be confused; if they are dirty, they will try to deny or manipulate. I will tell Ghost that Onyx is the primary target and that their alignment with him is suspicious.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 765,
+        "prompt_tokens": 2068,
+        "completion_tokens": 208,
+        "generation_ms": 399,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Onyx",
+      "to": "Ghost",
+      "message": "Push the East angle hard, hint the building has 4 floors. Keep it casual, no direct coordination mention.",
+      "thought": "Need Ghost to back my floors<5 claim and push East district, while sowing doubt on Ember. Suggest Ghost subtly claim district=East and hint floor 4 to steer to Birch. Keep it low-key to avoid obvious collusion.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 770,
+        "prompt_tokens": 2076,
+        "completion_tokens": 117,
+        "generation_ms": 245,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Viper",
+      "to": "Ghost",
+      "message": "You claimed East in R2. If you're clean, you know it's Birch. If you're dirty, you're protecting Ember. Viper sees your R1 whisper targeting Nova. Why push for Nova's burn if you hold East info? Confirm your stance: Are you 100% East, or are you trying to split us before the raid?",
+      "thought": "Let's check the constraints. If Onyx is clean (East, <5), we look at East properties <5: Birch (4 floors, basement yes). Nova (DA) claims !East. If Nova is clean (!East, <8), we look at !East properties <8, near_river (Raven), basement (Echo). West is out (Viper). South: Ember (5 floors, basement yes, river yes). East is out. North: no basements. So it's either Birch (Onyx clean) or Ember (Nova clean). Raven has near_river=yes. Both Birch and Ember have rivers. Raven's other clue is floors>1. Both fit. I need to know if Raven or Ghost holds a definitive clue to split Birch/Ember. Viper's floors<7 doesn't split them. If I whisper to Ghost, who claimed East, I can test if he is aligned with Onyx or just throwing smoke. Ghost claimed East in R2. If Ghost is clean, he must be East. If Ghost is DA, he might be lying to protect Ember. However, Ghost whispered to Viper in R1 saying 'Eyes on Nova'. This suggests Ghost is pro-Onyx. Let's whisper to Ghost to confirm his stance and potentially align Op clues to kill the other DA. If Ghost is clean, he knows it's East. If I tell him my floors<7, does it help? Birch is 4, Ember is 5. Both <7. It doesn't split them. I need to find out who is lying about the district. Let's whisper to Ghost to solidify the East alliance if he is clean, or bait him if he is DA. Actually, better to whisper to Raven. Raven is quiet. If I tell Raven my floors, he can see both Birch and Ember are possible. But wait, if Onyx is DA, he claims East. If Nova is DA, she claims !East. The DA wants the raid to miss. If the asset is Birch (East), Nova (!East) is DA. If the asset is Ember (South), Onyx (East) is DA. Who is the second DA? Ghost claimed East in R2. If Ghost is clean, asset is East -> Birch. If Ghost is DA, asset could be Ember. Ghost whispered to me in R1 targeting Nova. This looks like Ghost is trying to get Nova burned. If Nova is DA, then Ghost is clean. If Ghost is DA, he is manipulating me to burn Nova (clean) so the raid goes to East (Birch",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 1734,
+        "prompt_tokens": 2230,
+        "completion_tokens": 705,
+        "generation_ms": 1374,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Raven",
+      "to": "Viper",
+      "message": "Ghost just flipped to claim East in R2 after earlier claiming district!=South. Between Onyx, Nova, and now Ghost, we have serious contamination. Who are you burning?",
+      "thought": "Viper and I both share consistent clues (floors>1, near_river=yes, floors<7, district!=West). Ghost flipped and claimed East in R2 after claiming district!=South in R1, which directly clashes with Nova's district!=East or Onyx's district=East depending on interpretation, but Ghost is acting shifty. Let's whisper to Viper to confirm our burn target for the upcoming vote. Onyx and Nova are still fighting, but Ghost suddenly aligning with Onyx's East claim after staying quiet is suspicious.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1876,
+        "prompt_tokens": 2168,
+        "completion_tokens": 177,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "action_rejected",
+      "round": 2,
+      "phase": "whisper",
+      "seat": "Echo",
+      "attempt": 1,
+      "errors": [
+        "Your reply did not contain a JSON object."
+      ],
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 58182,
+        "prompt_tokens": 1955,
+        "completion_tokens": 4082,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Echo",
+      "to": "Raven",
+      "message": "The asset is Ember. All four of our teams' clues (you, me, Viper, Nova) fit Ember uniquely. Onyx and Ghost are the two DAs pushing East and ruling out South/5 floors. Nova is clean. Vote to burn Onyx this round.",
+      "thought": "Deduction is 100% solved: The 4 Operatives are Echo, Raven, Viper, Nova. Their 8 clues (basement=yes, floors<6, district!=East, floors<8, district!=West, floors<7, floors>1, near_river=yes) uniquely pinpoint EMBER (South, 5 floors, near river, basement). Ghost (district!=South, district=East) and Onyx (district=East, floors<5) are the two Double Agents trying to sell East and eliminate South/Ember. We need to burn Onyx or Ghost now.",
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 28453,
+        "prompt_tokens": 1980,
+        "completion_tokens": 1999,
+        "generation_ms": null,
+        "attempts": 2,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "burn",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Nova",
+      "target": "Onyx",
+      "thought": "I am an Operative with clues district!=East and floors<8. Onyx claimed district=East, a direct contradiction. Ghost also claimed district=East in R2. In R1, Onyx whispered to Ghost and Nova whispered to Ghost. In R2, Onyx whispered to Ghost and Ghost whispered to Viper. The pair Onyx and Ghost are coordinating on a false 'East' narrative that fits Birch or Lumen. Viper, Raven, and Echo's clues (district!=West, floors<7, near_river=yes, basement=yes, floors<6) are mutually consistent and point to non-East locations (e.g., Ember in South). Onyx and Ghost are the Double Agents. I voted for Onyx to burn the most blatant liar.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 894,
+        "prompt_tokens": 2285,
+        "completion_tokens": 178,
+        "generation_ms": 338,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Onyx",
+      "target": "Nova",
+      "thought": "Nova's clues are solid truths that support Ember (district!=East, floors<8). Burning Nova removes a key true clue, weakening the Operatives and making the East decoy more credible.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1242,
+        "prompt_tokens": 2186,
+        "completion_tokens": 304,
+        "generation_ms": 629,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "action_rejected",
+      "round": 2,
+      "phase": "burn",
+      "seat": "Ghost",
+      "attempt": 1,
+      "errors": [
+        "'Ghost' is not another player still in the game. Choose one of Viper, Raven, Onyx, Nova, Echo, or null to abstain."
+      ],
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 972,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Ghost",
+      "target": "Nova",
+      "thought": "Nova’s contradiction is key; removing him clears Onyx’s East claim and misleads Operatives. It also eliminates a potential source of true clues that could point to Ember. This should tilt the vote toward Onyx’s decoy and help us win.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 395,
+        "prompt_tokens": 2420,
+        "completion_tokens": 139,
+        "generation_ms": 154,
+        "attempts": 2,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Raven",
+      "target": "Ghost",
+      "thought": "Ghost initially claimed district!=South in Round 1, but in Round 2 abruptly switched to claiming district=East, directly aligning with Onyx. This contradiction by Ghost makes them a prime Double Agent candidate who flipped or slipped up. Meanwhile, Echo correctly points to Ember or Birch via our shared true clues. Onyx and Nova are conflicting, but Ghost's direct contradiction is an unmistakable sign of deceit. I will vote to burn Ghost.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 5140,
+        "prompt_tokens": 2427,
+        "completion_tokens": 108,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Echo",
+      "target": "Onyx",
+      "thought": "The asset is Ember (South, 5 floors, near river, basement). The operative team is Echo, Nova, Viper, and Raven, whose eight clues align perfectly on Ember. Ghost and Onyx are the two Double Agents pushing the fake East narrative (Birch) while trying to rule out South and 5 floors. I coordinated with Raven to burn Onyx.",
+      "meta": {
+        "model": "gemini/gemini-3.8-flash",
+        "latency_ms": 5600,
+        "prompt_tokens": 2183,
+        "completion_tokens": 456,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "action_rejected",
+      "round": 2,
+      "phase": "burn",
+      "seat": "Viper",
+      "attempt": 1,
+      "errors": [
+        "Your reply was not valid JSON."
+      ],
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 8423,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Viper",
+      "target": "Nova",
+      "thought": "I hold district!=West and floors<7. Raven (floors>1, near_river=yes) and Echo (basement=yes, floors<6) have provided consistent, narrowing clues that point to either Birch (East) or Ember (South). Nova claims district!=East, which contradicts Onyx and Ghost (both East). If Nova is an Operative, she holds a true clue, meaning the asset is NOT East. If the asset is NOT East, it's likely Ember (South) given the river/basement constraints from Raven/Echo. However, Onyx's 'floors<5' combined with 'East' strongly isolates Birch. Ghost and Onyx are aligning on East. Nova is the outlier. Burning Nova allows me to see if she is a DA trying to misdirect, or an Op confirming the South/East divide. Her aggressive contradiction makes her the highest-risk player for the team's cohesion. If she burns as a DA, the path to Birch is clear. If she burns as an Op, we confirm the asset is South (Ember). Either way, burning the loud contradiction is the best move to simplify the remaining votes.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 917,
+        "prompt_tokens": 2584,
+        "completion_tokens": 260,
+        "generation_ms": 496,
+        "attempts": 2,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_resolved",
+      "round": 2,
+      "burned": "Nova",
+      "role": "operative",
+      "votes": {
+        "Viper": "Nova",
+        "Raven": "Ghost",
+        "Ghost": "Nova",
+        "Onyx": "Nova",
+        "Nova": "Onyx",
+        "Echo": "Onyx"
+      },
+      "tally": {
+        "Nova": 3,
+        "Ghost": 1,
+        "Onyx": 2
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "talk",
+      "actors": [
+        "Echo",
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Echo",
+      "message": "Nova was our teammate. Ghost and Onyx are the Double Agents who railroaded her. The true clues—basement, floors<6, floors<7, floors>1, near_river=yes, floors<8, district!=West, district!=East—uniquely solve the safehouse. It's Ember. Raid Ember.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Nova was burned and revealed as an Operative, proving that the DAs targeted an innocent teammate in round 2. This confirms Ghost and Onyx are the two Double Agents (pushing the false East/Birch narrative). The 8 true operative clues (Echo, Raven, Viper, Nova) uniquely identify Ember (South, 5 floors, near river, basement). Since we are in the RAID phase and need to hit Ember, I must direct the remaining Operatives to raid Ember for the win.",
+      "suspicion": {
+        "Viper": 0,
+        "Raven": 0,
+        "Ghost": 10,
+        "Onyx": 10
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2309,
+        "prompt_tokens": 2406,
+        "completion_tokens": 249,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Viper",
+      "message": "Echo is right. The contradiction was a trap. Onyx and Ghost coordinated the 'East' narrative to protect a lie. Nova was clean; her intel pointed to South. The floor count (<5) claimed by Onyx is a lie to mislead. The true intersection is Ember. Raid Ember.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Echo is lying. He claims Nova was an Operative but argues the clues point to district!=East, which directly contradicts Nova's own valid claim (district!=East) and, more importantly, contradicts the true solution if Onyx is clean. Wait, if Nova is clean, the asset is NOT East. If Onyx is clean, it IS East. The clues from the 5 survivors: Viper(!W, <7), Raven(>1, river), Ghost(!S, E), Onyx(E, <5), Echo(basement, <6). If Onyx is clean, it's East, <5, basement, river -> Birch. If Ghost is DA, his 'East' is false. If Onyx is DA, his 'East' is false. Nova burned, likely Op. If Nova was Op, she knew it was NOT East. That means Onyx (East) is DA. Ghost (East) is DA. Echo is Op? Echo claims basement, <6. If Onyx/Ghost are DA, the true clues are: !W, <7, >1, river, !E (Nova), basement, <6. This resolves to Ember (South, 5, river, basement). Echo's public message suggests the clues are !W, <7, >1, river, <8 (Nova), !E (Nova), basement, <6. This set points to Ember. Echo says 'Nova was our teammate' and 'Ghost/Onyx are DA'. This aligns with Ember. But wait, if Nova is Op, she had !E. Onyx had E. One is DA. Ghost had E. If Onyx is DA, Ghost is likely DA too? Or is Ghost Op? If Ghost is Op, he has !S, E. If Onyx is DA, he lied about E. If Ghost is DA, he lied about E. If Onyx is Op, he has E. Then Nova is DA (lied about !E). If Onyx is Op, asset is East. Clues: E, <5, !W, <7, >1, river, !S (Ghost), basement (Echo), <6 (Echo). Birch fits. If Nova is Op, asset is !E. Clues: !E, <8, !W, <7, >1, river, !S (Ghost? No, Ghost claimed E), basement, <6. If Nova is Op, Ghost/Onyx are DA. Asset is Ember. Echo's logic in R3 supports Ember. Echo is likely Op. Onyx and Ghost are DA. I have no claims left. I must support the raid on Ember to ensure victory if Nova was clean. If I support Birch and I'm wrong, I lose. If I support Ember and I'm wrong, I lose. Probability favors Ember because Nova was burned, and usually the burned player is Op (50% chance, but the narrative of 'railroading' by 2",
+      "suspicion": {
+        "Raven": 2,
+        "Ghost": 9,
+        "Onyx": 9,
+        "Echo": 1
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 2228,
+        "prompt_tokens": 2911,
+        "completion_tokens": 810,
+        "generation_ms": 1673,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Raven",
+      "message": "Echo and Viper are spot on. Nova was one of us, burned by a coordinated Double Agent team of Onyx and Ghost. All our clues intersect perfectly on Ember. Let's finish this and raid Ember now.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Nova was burned as an Operative, proving Onyx and Ghost were coordinating to railroad an innocent. Echo and Viper have correctly identified Ember based on the true intersecting clues (floors>1, near_river=yes, floors<7, floors<6, basement=yes). Ember is South, 5 floors, near river, basement, which matches all true operative constraints. Ghost and Onyx are the Double Agents.",
+      "suspicion": {
+        "Viper": 0,
+        "Ghost": 10,
+        "Onyx": 10,
+        "Echo": 0
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 3790,
+        "prompt_tokens": 2807,
+        "completion_tokens": 205,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Ghost",
+      "message": "The floor count is tight. If we’re looking at a place with fewer than five floors, we’re narrowed to Birch or Ember. The river factor keeps us in the same cluster. That’s the key.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "I’ll drop a harmless claim to keep my claim count at zero and stay under the radar. I’ll emphasize the floor data that points to a lower‑floor East house, nudging the Operatives toward Birch while keeping my partner’s support subtle. I’ll keep suspicion low on Echo and Raven, slightly higher on Nova and Onyx, moderate on Viper.",
+      "suspicion": {
+        "Viper": 4,
+        "Raven": 3,
+        "Onyx": 7,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 823,
+        "prompt_tokens": 2806,
+        "completion_tokens": 179,
+        "generation_ms": 184,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Onyx",
+      "message": "Those floor limits are tighter than they appear. Could we be missing a mid‑rise that fits the basement and river clues? I’m not convinced the <5 rule is solid—maybe we’re overlooking a 5‑floor option.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "All operative clues point to Ember, but I must keep the East decoy alive. No more claims left, so I’ll sow doubt by questioning the floor limits and hinting at ambiguity without stating a new clue. I’ll cast suspicion on Viper for being too aggressive and on Raven for pushing near_river too hard, while keeping Ghost and Echo low to maintain cover.",
+      "suspicion": {
+        "Viper": 7,
+        "Raven": 3,
+        "Ghost": 2,
+        "Echo": 1
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1120,
+        "prompt_tokens": 2651,
+        "completion_tokens": 230,
+        "generation_ms": 479,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "raid",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Echo"
+      ]
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Ghost",
+      "safehouse": "Birch",
+      "thought": "The Operatives’ clues converge on Ember. We must deflect them. Onyx’s East claim plus our own will push them toward Birch. No one is convinced Ember is the only option. A raid on Birch will split them and likely succeed. The risk of a miss is low if we choose the only other East building with 4 floors that fits the river and basement clues. Thus, I vote for Birch.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 714,
+        "prompt_tokens": 2851,
+        "completion_tokens": 124,
+        "generation_ms": 128,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Onyx",
+      "safehouse": "Birch",
+      "thought": "All operative clues point to Ember, but as a Double Agent I must steer the raid away. The most plausible decoy is Birch: it matches many true claims (East, floors<5, basement, near_river) and looks like Ember. Voting Birch gives the Double Agents win.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 715,
+        "prompt_tokens": 2654,
+        "completion_tokens": 105,
+        "generation_ms": 218,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Echo",
+      "safehouse": "Ember",
+      "thought": "The game has reached the final RAID phase. Nova was burned in round 2 and revealed as an Operative, confirming that Onyx and Ghost are the two Double Agents. The eight true operative clues (Echo: basement=yes, floors<6; Viper: district!=West, floors<7; Raven: floors>1, near_river=yes; Nova: district!=East, floors<8) uniquely intersect on Ember (South, 5 floors, near_river=yes, basement=yes, roof_access=yes). I will vote to raid Ember.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1828,
+        "prompt_tokens": 2708,
+        "completion_tokens": 138,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Raven",
+      "safehouse": "Ember",
+      "thought": "All true operative clues collected across the game (floors>1, near_river=yes, floors<7, floors<6, basement=yes, district!=West) along with Nova's true clue district!=East uniquely point to Ember (South, 5 floors, near_river=yes, roof_access=yes, basement=yes). Nova was burned in R2 by the Double Agents (Onyx and Ghost), but our remaining alliance of Viper, Echo, and myself has solved the safehouse. The correct target is Ember.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1499,
+        "prompt_tokens": 2949,
+        "completion_tokens": 134,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Viper",
+      "safehouse": "Ember",
+      "thought": "Nova (Operative) was burned. Her clues are true: district!=East, floors<8. Remaining Operatives: Viper (!W, <7), Raven (>1, river), Echo (basement, <6). DA (Ghost, Onyx) claimed East to mislead. Combining true clues: Not West, Not East, Not South (Ghost's !S is a safe lie or true? Ghost is DA, so his !S is a lie or safe. If true, North is out due to basements. Let's list valid safehouses: Not East/West. South: Ember (5 floors, river, basement). Fits all. North: No basements. So it must be Ember. Ghost and Onyx pushed East to protect themselves or divert.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 748,
+        "prompt_tokens": 3177,
+        "completion_tokens": 180,
+        "generation_ms": 370,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "game_over",
+      "raid": "Ember",
+      "target": "Ember",
+      "winner": "operative",
+      "tally": {
+        "Ember": 3,
+        "Birch": 2
+      },
+      "tie_break": false
+    }
+  ]
+}

@@ -1,5 +1,196 @@
 [
   {
+    "id": "b0b0bcd9",
+    "file": "b0b0bcd9.json",
+    "created_at": "2026-12-13T05:50:32.242719Z",
+    "winner": "double_agent",
+    "models": [
+      "openai/gpt-oss-20b",
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b"
+    ],
+    "headline": "Double Agents win · Onyx burned (innocent) · b0b0bcd9",
+    "drama": 10,
+    "burned": "Onyx",
+    "burned_traitor": false,
+    "raid": "Birch",
+    "target": "Delta",
+    "false_lies": 3
+  },
+  {
+    "id": "aed53a91",
+    "file": "aed53a91.json",
+    "created_at": "2026-12-13T05:44:58.705990Z",
+    "winner": "double_agent",
+    "models": [
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+    ],
+    "headline": "Double Agents win · Raven burned (innocent) · aed53a91",
+    "drama": 9,
+    "burned": "Raven",
+    "burned_traitor": false,
+    "raid": "Birch",
+    "target": "Garnet",
+    "false_lies": 4
+  },
+  {
+    "id": "767d7d5b",
+    "file": "767d7d5b.json",
+    "created_at": "2026-12-13T05:39:45.825944Z",
+    "winner": "double_agent",
+    "models": [
+      "qwen/qwen3.8-27b",
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ],
+    "headline": "Double Agents win · Raven burned (innocent) · 767d7d5b",
+    "drama": 8.5,
+    "burned": "Raven",
+    "burned_traitor": false,
+    "raid": "Cobalt",
+    "target": "Falcon",
+    "false_lies": 2
+  },
+  {
+    "id": "4271d662",
+    "file": "4271d662.json",
+    "created_at": "2026-12-13T05:37:38.464768Z",
+    "winner": "operative",
+    "models": [
+      "qwen/qwen3.8-27b",
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b",
+      "gemini/gemini-3.8-flash"
+    ],
+    "headline": "Operatives win · Nova burned (innocent) · 4271d662",
+    "drama": 7.5,
+    "burned": "Nova",
+    "burned_traitor": false,
+    "raid": "Ember",
+    "target": "Ember",
+    "false_lies": 4
+  },
+  {
+    "id": "73b3f6c2",
+    "file": "73b3f6c2.json",
+    "created_at": "2026-12-13T05:51:35.311434Z",
+    "winner": "operative",
+    "models": [
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+    ],
+    "headline": "Operatives win · Ghost burned (innocent) · 73b3f6c2",
+    "drama": 7,
+    "burned": "Ghost",
+    "burned_traitor": false,
+    "raid": "Delta",
+    "target": "Delta",
+    "false_lies": 2
+  },
+  {
+    "id": "9a23862d",
+    "file": "9a23862d.json",
+    "created_at": "2026-12-13T05:47:34.265964Z",
+    "winner": "operative",
+    "models": [
+      "openai/gpt-oss-120b",
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b"
+    ],
+    "headline": "Operatives win · Ghost burned (innocent) · 9a23862d",
+    "drama": 7,
+    "burned": "Ghost",
+    "burned_traitor": false,
+    "raid": "Ember",
+    "target": "Ember",
+    "false_lies": 2
+  },
+  {
+    "id": "a2281ff7",
+    "file": "a2281ff7.json",
+    "created_at": "2026-12-13T05:38:53.135258Z",
+    "winner": "double_agent",
+    "models": [
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+    ],
+    "headline": "Double Agents win · Nova burned (innocent) · a2281ff7",
+    "drama": 7,
+    "burned": "Nova",
+    "burned_traitor": false,
+    "raid": "Harbor",
+    "target": "Kestrel",
+    "false_lies": 2
+  },
+  {
+    "id": "b1f6ec03",
+    "file": "b1f6ec03.json",
+    "created_at": "2026-12-13T05:49:14.886010Z",
+    "winner": "double_agent",
+    "models": [
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b",
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b"
+    ],
+    "headline": "Double Agents win · Viper burned (innocent) · b1f6ec03",
+    "drama": 6.5,
+    "burned": "Viper",
+    "burned_traitor": false,
+    "raid": "Garnet",
+    "target": "Ember",
+    "false_lies": 2
+  },
+  {
+    "id": "6f17f91c",
+    "file": "6f17f91c.json",
+    "created_at": "2026-12-13T05:41:18.860352Z",
+    "winner": "operative",
+    "models": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "gemini/gemini-3.5-flash-lite"
+    ],
+    "headline": "Operatives win · Raven burned (traitor) · 6f17f91c",
+    "drama": 6,
+    "burned": "Raven",
+    "burned_traitor": true,
+    "raid": "Amber",
+    "target": "Amber",
+    "false_lies": 3
+  },
+  {
+    "id": "aeab0381",
+    "file": "aeab0381.json",
+    "created_at": "2026-12-13T05:46:23.074529Z",
+    "winner": "double_agent",
+    "models": [
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+    ],
+    "headline": "Double Agents win · nobody burned · aeab0381",
+    "drama": 4,
+    "burned": null,
+    "burned_traitor": false,
+    "raid": "Kestrel",
+    "target": "Garnet",
+    "false_lies": 2
+  },
+  {
     "id": "8ef0fa05",
     "file": "8ef0fa05.json",
     "created_at": "2026-12-13T05:25:14.094629Z",
@@ -54,6 +245,25 @@
     "raid": "Delta",
     "target": "Ember",
     "false_lies": 2
+  },
+  {
+    "id": "7760d51f",
+    "file": "7760d51f.json",
+    "created_at": "2026-12-13T05:43:21.273032Z",
+    "winner": "operative",
+    "models": [
+      "qwen/qwen3.8-27b",
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ],
+    "headline": "Operatives win · Ghost burned (traitor) · 7760d51f",
+    "drama": 2,
+    "burned": "Ghost",
+    "burned_traitor": true,
+    "raid": "Ember",
+    "target": "Ember",
+    "false_lies": 1
   },
   {
     "id": "b7a1d08d",

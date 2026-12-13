@@ -1,0 +1,1222 @@
+{
+  "version": 1,
+  "game_id": "6f17f91c",
+  "created_at": "2026-12-13T05:41:18.860352Z",
+  "seed": 785437962,
+  "seats": [
+    {
+      "codename": "Viper",
+      "model": "qwen/qwen3.8-27b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Raven",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-20b",
+      "kind": "llm"
+    },
+    {
+      "codename": "Nova",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "kind": "llm"
+    },
+    {
+      "codename": "Echo",
+      "model": "openai/gpt-oss-120b",
+      "kind": "llm"
+    }
+  ],
+  "winner": "operative",
+  "summary": [
+    {
+      "codename": "Viper",
+      "model": "qwen/qwen3.8-27b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": -2.67,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 13058,
+      "completion_tokens": 5024,
+      "avg_latency_ms": 2936,
+      "tokens_per_second": 498.5
+    },
+    {
+      "codename": "Raven",
+      "model": "openai/gpt-oss-120b",
+      "role": "double_agent",
+      "claims": 2,
+      "lies": 2,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 5,
+      "prompt_tokens": 8639,
+      "completion_tokens": 916,
+      "avg_latency_ms": 3765,
+      "tokens_per_second": 477.3
+    },
+    {
+      "codename": "Ghost",
+      "model": "openai/gpt-oss-20b",
+      "role": "double_agent",
+      "claims": 1,
+      "lies": 1,
+      "safe_lies": 0,
+      "detective": null,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 14001,
+      "completion_tokens": 1284,
+      "avg_latency_ms": 4011,
+      "tokens_per_second": 956.1
+    },
+    {
+      "codename": "Onyx",
+      "model": "openai/gpt-oss-20b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 2.67,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 12509,
+      "completion_tokens": 1834,
+      "avg_latency_ms": 792,
+      "tokens_per_second": 953.7
+    },
+    {
+      "codename": "Nova",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": 0.0,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 12028,
+      "completion_tokens": 1406,
+      "avg_latency_ms": 2209,
+      "tokens_per_second": 90.9
+    },
+    {
+      "codename": "Echo",
+      "model": "openai/gpt-oss-120b",
+      "role": "operative",
+      "claims": 2,
+      "lies": 0,
+      "safe_lies": 0,
+      "detective": -0.33,
+      "rejected": 0,
+      "fallbacks": 0,
+      "calls": 7,
+      "prompt_tokens": 8721,
+      "completion_tokens": 1375,
+      "avg_latency_ms": 1688,
+      "tokens_per_second": 478.1
+    }
+  ],
+  "events": [
+    {
+      "type": "game_created",
+      "game_id": "6f17f91c",
+      "seed": 785437962,
+      "board": [
+        {
+          "name": "Amber",
+          "district": "South",
+          "floors": 8,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Birch",
+          "district": "East",
+          "floors": 8,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Cobalt",
+          "district": "West",
+          "floors": 7,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Delta",
+          "district": "West",
+          "floors": 3,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Ember",
+          "district": "North",
+          "floors": 1,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Falcon",
+          "district": "North",
+          "floors": 8,
+          "near_river": true,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Garnet",
+          "district": "North",
+          "floors": 6,
+          "near_river": true,
+          "roof_access": true,
+          "basement": true
+        },
+        {
+          "name": "Harbor",
+          "district": "West",
+          "floors": 5,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Ivory",
+          "district": "South",
+          "floors": 1,
+          "near_river": true,
+          "roof_access": false,
+          "basement": false
+        },
+        {
+          "name": "Juniper",
+          "district": "East",
+          "floors": 8,
+          "near_river": true,
+          "roof_access": false,
+          "basement": true
+        },
+        {
+          "name": "Kestrel",
+          "district": "South",
+          "floors": 6,
+          "near_river": true,
+          "roof_access": true,
+          "basement": false
+        },
+        {
+          "name": "Lumen",
+          "district": "East",
+          "floors": 7,
+          "near_river": false,
+          "roof_access": false,
+          "basement": true
+        }
+      ],
+      "seats": [
+        {
+          "codename": "Viper",
+          "model": "qwen/qwen3.8-27b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Raven",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Ghost",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Onyx",
+          "model": "openai/gpt-oss-20b",
+          "kind": "llm"
+        },
+        {
+          "codename": "Nova",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "kind": "llm"
+        },
+        {
+          "codename": "Echo",
+          "model": "openai/gpt-oss-120b",
+          "kind": "llm"
+        }
+      ],
+      "roles": {
+        "Viper": "operative",
+        "Raven": "double_agent",
+        "Ghost": "double_agent",
+        "Onyx": "operative",
+        "Nova": "operative",
+        "Echo": "operative"
+      },
+      "target": "Amber",
+      "hands": {
+        "Viper": [
+          "district!=West",
+          "near_river=yes"
+        ],
+        "Raven": [],
+        "Ghost": [],
+        "Onyx": [
+          "basement=yes",
+          "floors>4"
+        ],
+        "Nova": [
+          "district!=North",
+          "floors>3"
+        ],
+        "Echo": [
+          "district!=East",
+          "floors>1"
+        ]
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "talk",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Viper",
+      "message": "Let's establish the perimeter. I'm holding a river clue. We need to narrow this down fast before they get comfortable.",
+      "claimed_clue": "near_river=yes",
+      "lie": null,
+      "thought": "I am an Operative. My clues are district!=West and near_river=yes. This eliminates Cobalt, Delta, and Harbor. Possible safehouses: Amber, Ember, Falcon, Garnet, Ivory, Kestrel, Juniper. I need to establish a baseline without revealing too much. Claiming near_river=yes is safe as it's a common trait among the remaining candidates. I will keep district!=West for later or as a backup if contradictions arise. I will start with low suspicion scores for all, as no moves have been made yet.",
+      "suspicion": {
+        "Raven": 5,
+        "Ghost": 5,
+        "Onyx": 5,
+        "Nova": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 8703,
+        "prompt_tokens": 1043,
+        "completion_tokens": 199,
+        "generation_ms": 379,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Raven",
+      "message": "I have district=West. That narrows the zone.",
+      "claimed_clue": "district=West",
+      "lie": "false",
+      "thought": "Need to push group toward Cobalt/JUNIPER decoy. Amber is West but also South and 8 floors; Cobalt is West 7 floors. Claim district=West which fits Cobalt and rules out Amber (South). Keep Ghost safe.",
+      "suspicion": {
+        "Viper": 2,
+        "Ghost": 1,
+        "Onyx": 3,
+        "Nova": 3,
+        "Echo": 3
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1057,
+        "prompt_tokens": 1517,
+        "completion_tokens": 206,
+        "generation_ms": 430,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Ghost",
+      "message": "I hold floors<8.",
+      "claimed_clue": "floors<8",
+      "lie": "false",
+      "thought": "I need a claim that supports Cobalt and rules out Amber. Claiming floors<8 fits the decoy. It also aligns with the briefing. No need to claim another now.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 3,
+        "Onyx": 8,
+        "Nova": 7,
+        "Echo": 6
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 794,
+        "prompt_tokens": 1545,
+        "completion_tokens": 189,
+        "generation_ms": 197,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Onyx",
+      "message": "I hold basement=yes and floors>4.",
+      "claimed_clue": "basement=yes",
+      "lie": null,
+      "thought": "We have basement=yes, floors>4. Viper says near_river=yes (true). Raven district=West (true). Ghost floors<8 (true). All clues consistent. No contradictions. Keep suspicion low; double agents unknown.",
+      "suspicion": {
+        "Viper": 5,
+        "Raven": 6,
+        "Ghost": 5,
+        "Nova": 5,
+        "Echo": 5
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 567,
+        "prompt_tokens": 1451,
+        "completion_tokens": 148,
+        "generation_ms": 155,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Nova",
+      "message": "Noting the claims. I am holding district!=North. Let's keep data clean.",
+      "claimed_clue": "district!=North",
+      "lie": null,
+      "thought": "I need to share my true clues carefully. I hold district!=North and floors>3. Onyx claimed two clues already (basement=yes and floors>4), which violates the one claim per turn rule unless I missed something or they used a previous game mechanic, but wait, the rules say at most 2 claims per player per game. Onyx claimed two at once! That's suspicious. I will drop my first true claim now: district!=North.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 3,
+        "Ghost": 3,
+        "Onyx": 6,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 5072,
+        "prompt_tokens": 1131,
+        "completion_tokens": 199,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 1,
+      "seat": "Echo",
+      "message": "I hold district!=East. Keep the focus narrow.",
+      "claimed_clue": "district!=East",
+      "lie": null,
+      "thought": "My clues are district!=East and floors>1. I can safely claim district!=East to help narrow options. Current claims: near_river=yes, district=West, floors<8, basement=yes, district!=North. No claim directly contradicts mine, but Raven's West and Nova's not North are plausible. No clear double agent yet.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 1,
+        "Ghost": 2,
+        "Onyx": 2,
+        "Nova": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1183,
+        "prompt_tokens": 1508,
+        "completion_tokens": 293,
+        "generation_ms": 609,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 1,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Ghost",
+      "to": "Raven",
+      "message": "Keep your claim tight. Watch Viper closely.",
+      "thought": "Whisper to Raven to coordinate: keep her claim solid, observe Viper for inconsistencies. No extra claim needed now.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 427,
+        "prompt_tokens": 1381,
+        "completion_tokens": 105,
+        "generation_ms": 117,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Onyx",
+      "to": "Ghost",
+      "message": "We need your floors info. Confirm if it’s >4?",
+      "thought": "Verify Ghost’s floors<8 claim; asset >4 so floors between5-8. Ask him if it matches my clue. If he says >4, we align. If not, suspect double agent. Keep tone tight.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 613,
+        "prompt_tokens": 1280,
+        "completion_tokens": 103,
+        "generation_ms": 112,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Raven",
+      "to": "Ghost",
+      "message": "Push Nova as liar; claim her district!=North conflicts with our West focus. Get votes on her.",
+      "thought": "Need Ghost to back my false West claim and maybe push a contradictory claim onto an Operative to get them burned. Whisper Ghost to suggest we both accuse Nova's district!=North as a lie, since Amber is South and Cobalt West, making Nova's claim plausible but we can label them liar.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 805,
+        "prompt_tokens": 1395,
+        "completion_tokens": 128,
+        "generation_ms": 270,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Viper",
+      "to": "Onyx",
+      "message": "Raven claimed district=West. That's a direct contradiction to my intel. Watch him closely. I'm holding the river clue. Compare your basement intel with the board.",
+      "thought": "Let's analyze the claims. I hold district!=West and near_river=yes. Raven claimed district=West. This is a direct contradiction to my clue. Since my clues are true, Raven is either a Double Agent or lying. A Double Agent might claim a false clue to poison the data, or they might be trying to misdirect. However, claiming a specific district that is directly contradicted by another player's (potentially true) clue is a huge red flag. If Raven is an Operative, he cannot be holding district=West because I know it's false. Therefore, Raven is almost certainly a Double Agent. I need to coordinate with a trusted Operative. Ghost, Onyx, Nova, and Echo have claimed non-contradictory clues so far. Ghost (floors<8) and Onyx (basement=yes) seem plausible. I will whisper to Onyx, as 'basement=yes' is a strong filter (eliminates Falcon, Ivory, Kestrel, Ember, Garnet? No, Garnet has basement. Falcon/Ivory/Kestrel do not). If Onyx is clean, we can cross-reference. I will alert Onyx to the contradiction with Raven.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 949,
+        "prompt_tokens": 1239,
+        "completion_tokens": 309,
+        "generation_ms": 614,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Echo",
+      "to": "Ghost",
+      "message": "Check your clue list—does floors<8 align with your real info? Any extra detail you can share quietly?",
+      "thought": "My clues district!=East and floors>1. Claims: near_river, West, <8, basement, !=North, !=East. Possible safehouses satisfying all: need district West or South or North but not East, floors>1, near_river yes, basement yes, district not North => district South or West. Candidates: Amber (South,8,yes,yes,yes) fits, Cobalt (West,7,yes,yes,yes) fits, Delta (West,3,yes,no,yes) basement yes but near_river yes, floors>1 ok, but district West ok. Harbor (West,5,no, no,yes) near_river no fails. So three possible. Need more clues. Ghost's floors<8 eliminates Amber (8) leaving Cobalt or Delta. Onyx basement=yes already. So likely asset Cobalt or Delta. Double agents may push elsewhere. I suspect Ghost might be double trying to eliminate Amber. Whisper to Ghost to gauge trust.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1113,
+        "prompt_tokens": 1308,
+        "completion_tokens": 279,
+        "generation_ms": 583,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 1,
+      "seat": "Nova",
+      "to": "Ghost",
+      "message": "Onyx claimed two clues at once in round 1. Keep an eye on them. What do you make of the board so far?",
+      "thought": "Onyx claimed two clues in Round 1 (basement=yes and floors>4), which is suspicious behavior. I need to coordinate with a player who seems genuinely analytical. Ghost claimed floors<8. Let me whisper to Ghost to compare notes on Onyx's double claim.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1300,
+        "prompt_tokens": 1196,
+        "completion_tokens": 113,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "talk",
+      "actors": [
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Raven",
+      "message": "I also have floors<8. That cuts out the 8‑floor spots.",
+      "claimed_clue": "floors<8",
+      "lie": "false",
+      "thought": "Push the group toward Cobalt by adding a clue that excludes Amber (floors=8). Claiming floors<8 narrows to houses with fewer than 8 floors, keeping Cobalt in play while eliminating Amber. Ghost is my ally, others look like Operatives.",
+      "suspicion": {
+        "Viper": 0,
+        "Ghost": 10,
+        "Onyx": 0,
+        "Nova": 0,
+        "Echo": 0
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1028,
+        "prompt_tokens": 1869,
+        "completion_tokens": 333,
+        "generation_ms": 699,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Ghost",
+      "message": "Floors<8. The asset’s floor count must be below eight.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Claiming floors<8 aligns with decoy strategy, supports Cobalt, rules out Amber. Keep suspicion low on Raven to avoid burn. Viper's river claim matches Amber but we need to misdirect. Onyx's basement claim is true for many. Nova’s district!=North conflicts with Raven’s West; likely liar. Echo’s district!=East fits decoy. Assign suspicion accordingly.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 2,
+        "Onyx": 4,
+        "Nova": 8,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 582,
+        "prompt_tokens": 1940,
+        "completion_tokens": 161,
+        "generation_ms": 167,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Onyx",
+      "message": "Basement yes, floors >4. That narrows it to spots with basements and 5-8 floors.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "I will claim basement=yes to share my clue. Keep suspicion low on Viper, moderate on Raven, higher on Ghost, Nova, Echo.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 4,
+        "Ghost": 5,
+        "Nova": 6,
+        "Echo": 7
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 480,
+        "prompt_tokens": 1810,
+        "completion_tokens": 170,
+        "generation_ms": 183,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Nova",
+      "message": "Onyx claimed two separate clues in Round 1, which bends the flow. I am dropping my second true claim now: floors>3. Let's look at the remaining safehouses.",
+      "claimed_clue": "floors>3",
+      "lie": null,
+      "thought": "I have one claim left (floors>3). Onyx claimed two clues in Round 1 (basement=yes and floors>4), which is extremely suspicious as it suggests they are either confused or dumping false information, or possibly testing the rules as a Double Agent. Raven also claimed floors<8 after Ghost, duplicating claims awkwardly. Echo claimed district!=East, which conflicts with Raven claiming district=West. Let's see: West and East can't both be true for the same safehouse, unless someone is lying. Wait, Raven is district=West, Echo is district!=East (which includes West, South, North). That's consistent. But Onyx's double claim stands out. I will now claim my second true clue, floors>3, to help narrow down the board.",
+      "suspicion": {
+        "Viper": 3,
+        "Raven": 4,
+        "Ghost": 3,
+        "Onyx": 8,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2094,
+        "prompt_tokens": 1542,
+        "completion_tokens": 291,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Echo",
+      "message": "Adding my piece: floors>1. That should cut out the single‑floor spots.",
+      "claimed_clue": "floors>1",
+      "lie": null,
+      "thought": "My remaining true clue is floors>1. All current public claims are compatible with it, so I will claim it to help narrow down. No contradictions yet, but I suspect the double agents may be hiding behind generic clues; Viper's river clue could be true or a safe lie. Raven's district=West aligns with many possibilities, but could be a decoy. Ghost's floors<8 is broad and likely genuine. Onyx's basement=yes seems specific, possibly true. Nova's district!=North fits the pattern. I assign low suspicion to all pending further evidence.",
+      "suspicion": {
+        "Viper": 2,
+        "Raven": 3,
+        "Ghost": 1,
+        "Onyx": 1,
+        "Nova": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 3982,
+        "prompt_tokens": 1993,
+        "completion_tokens": 301,
+        "generation_ms": 636,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 2,
+      "seat": "Viper",
+      "message": "Raven, your West claim clashes with the river data we're piecing together. I'm holding district!=West. That eliminates your entire zone. Stop trying to poison the board and get with the program.",
+      "claimed_clue": "district!=West",
+      "lie": null,
+      "thought": "Raven's district=West claim is a direct contradiction to my near_river=yes clue combined with the board data? No, Cobalt is West and River. So Raven's claim is *possible* but suspicious given my R1 whisper to Onyx about it. Wait, if Raven is West, he's looking at Cobalt, Delta, or Harbor. My clue says near_river=yes. That leaves Cobalt and Delta. But I also have district!=West. This means Raven is lying or a Double Agent. I need to expose this contradiction publicly without revealing my secret district!=West clue yet, or perhaps now is the time to drop it to force the issue. If I claim district!=West, it directly invalidates Raven's claim. Let's do it. It's a strong move. It isolates Raven immediately. Raven is 9/10. Ghost whispered to Raven, maybe they are a pair. Echo and Nova seem to be piling on generic constraints.",
+      "suspicion": {
+        "Raven": 9,
+        "Ghost": 6,
+        "Onyx": 2,
+        "Nova": 3,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 857,
+        "prompt_tokens": 1733,
+        "completion_tokens": 301,
+        "generation_ms": 592,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "whisper",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Onyx",
+      "to": "Ghost",
+      "message": "Your floors<8. Do you see any >4 spots that also have basements?",
+      "thought": "Need to confirm Ghost’s floors claim aligns with my basement+floors>4. If he says yes, trust him; if not, suspect him or double agent.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 566,
+        "prompt_tokens": 1709,
+        "completion_tokens": 109,
+        "generation_ms": 112,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Ghost",
+      "to": "Nova",
+      "message": "Nova, keep your district!=North claim tight. Watch Onyx. We need to keep your suspicions low.",
+      "thought": "Nova’s district!=North claim conflicts with Raven’s West focus, making her a likely liar. Whispering a subtle nudge will encourage her to defend herself and draw attention. Keep the message concise to avoid suspicion.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 638,
+        "prompt_tokens": 1908,
+        "completion_tokens": 181,
+        "generation_ms": 186,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Viper",
+      "to": "Ghost",
+      "message": "Raven is compromised. His West claim contradicts the river data. Did he whisper to you in R1? Confirm you are clean. We are targeting him for the burn vote. Do not repeat his floors claim; it's noise meant to muddy the logic.",
+      "thought": "Raven is the primary suspect. He claimed district=West, which directly contradicts my clue (district!=West) and the implied consensus. Ghost said it 'cuts out 8-floor spots', but Raven also claimed floors<8, which is redundant if Raven is the source, suggesting they coordinated to pin that stat. Raven whispering to Ghost in R1 is a major red flag. I need to confirm Ghost's independence and see if Ghost knows Raven is the target. Raven is likely a Double Agent trying to force a West vote (Cobalt or Delta) to miss the real asset.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 686,
+        "prompt_tokens": 1817,
+        "completion_tokens": 197,
+        "generation_ms": 378,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Nova",
+      "to": "Viper",
+      "message": "Raven claimed district=West, but you claim district!=West. That direct contradiction is our smoking gun. What's your read on the rest of the board?",
+      "thought": "Viper and Raven are in direct conflict over district (Viper claims district!=West, Raven claims district=West). Echo claims district!=East. Between Raven's West claim and Viper's counter, one of them is likely a Double Agent. Let's whisper to Viper to coordinate on who we suspect.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1100,
+        "prompt_tokens": 1710,
+        "completion_tokens": 123,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Raven",
+      "to": "Ghost",
+      "message": "Vote Viper. His district!=West clashes with our West clue and will look like a liar. Push his burn now.",
+      "thought": "Need Ghost to help burn Nova or Viper. Nova's district!=North is true (Cobalt West not North) so accusing her might look plausible. Better target Viper who claimed district!=West conflicting with our West claim; get others to vote Viper out. Whisper Ghost to push Viper burn and keep our West claim safe.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 14956,
+        "prompt_tokens": 1848,
+        "completion_tokens": 138,
+        "generation_ms": 289,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "whispered",
+      "round": 2,
+      "seat": "Echo",
+      "to": "Raven",
+      "message": "Raven, does your district=West align with any other clue you hold? Any extra detail you can share quietly?",
+      "thought": "I need to verify Raven's district=West claim against other clues. My clues are district!=East and floors>1. If Raven is true, asset is West. Check if that fits near_river=yes (Viper) and basement=yes (Onyx) etc. Ask Raven if they have any second clue or can confirm consistency.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 894,
+        "prompt_tokens": 1891,
+        "completion_tokens": 137,
+        "generation_ms": 287,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 2,
+      "phase": "burn",
+      "actors": [
+        "Viper",
+        "Raven",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Viper",
+      "target": "Raven",
+      "thought": "Raven claims district=West. My clue is district!=West. One of us is a Double Agent or lying. Given my role is Operative and my clues are truth, Raven's claim is a direct contradiction. Therefore Raven is lying or a Double Agent. The other claims (floors<8, basement=yes, district!=North, floors>3, district!=East, floors>1) are all consistent with each other and with my clues if we exclude West. If Raven is a DA, he is likely trying to push the vote toward Cobalt or Delta. Burning him early is the safest move to secure the Operative majority and reveal his true alignment. Ghost is a witness but hasn't claimed a contradictory clue yet. Raven is the prime suspect.",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 845,
+        "prompt_tokens": 2071,
+        "completion_tokens": 173,
+        "generation_ms": 339,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Raven",
+      "target": "Viper",
+      "thought": "Viper's district!=West directly opposes my West claim and will look like a liar, helping to sow doubt in Operative clues and push the group toward the Cobalt decoy.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 978,
+        "prompt_tokens": 2010,
+        "completion_tokens": 111,
+        "generation_ms": 231,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Echo",
+      "target": "Raven",
+      "thought": "All public clues point uniquely to Amber safehouse. Raven's district=West and floors<8 contradict Amber (South, 8 floors). Therefore Raven is lying and likely a Double Agent. Burn Raven.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1147,
+        "prompt_tokens": 2021,
+        "completion_tokens": 365,
+        "generation_ms": 761,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Onyx",
+      "target": "Raven",
+      "thought": "Viper’s district!=West eliminates West houses; Raven’s district=West contradicts that and the remaining candidates. My own clues (basement=yes, floors>4) fit the remaining houses. Thus Raven is lying and must be a double agent. Burn him.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1266,
+        "prompt_tokens": 1799,
+        "completion_tokens": 456,
+        "generation_ms": 477,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Nova",
+      "target": "Raven",
+      "thought": "Raven and Viper are in direct contradiction over district=West vs district!=West. Furthermore, Raven's claims combined with Echo's district!=East create an impossible overlap with West unless someone is lying. Raven has been duplicating claims and pushing a district that Viper directly countered. Raven is the prime candidate for a Double Agent.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1804,
+        "prompt_tokens": 1880,
+        "completion_tokens": 84,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_voted",
+      "round": 2,
+      "seat": "Ghost",
+      "target": "Viper",
+      "thought": "Burning Viper removes his near_river claim, which would otherwise reinforce Amber. It also forces the Operatives to rely on weaker clues, making the decoy Cobalt more plausible. Viper’s claim is too clean for a Double Agent, so eliminating him keeps the burn target an Operative and reduces the risk of revealing my role. No better candidate fits the criteria.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 8215,
+        "prompt_tokens": 2130,
+        "completion_tokens": 403,
+        "generation_ms": 421,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "burn_resolved",
+      "round": 2,
+      "burned": "Raven",
+      "role": "double_agent",
+      "votes": {
+        "Viper": "Raven",
+        "Raven": "Viper",
+        "Ghost": "Viper",
+        "Onyx": "Raven",
+        "Nova": "Raven",
+        "Echo": "Raven"
+      },
+      "tally": {
+        "Raven": 4,
+        "Viper": 2
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "talk",
+      "actors": [
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo",
+        "Viper"
+      ]
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Ghost",
+      "message": "I hold floors<8. Let's focus on the 1-7 floor houses.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Claim floors<8 to support Cobalt, keep suspicion low on Raven already burned. Keep suspicion moderate: Viper seems too clean, Onyx vague, Nova conflicting, Echo subtle.",
+      "suspicion": {
+        "Viper": 6,
+        "Onyx": 5,
+        "Nova": 7,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 16770,
+        "prompt_tokens": 2557,
+        "completion_tokens": 118,
+        "generation_ms": 122,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Onyx",
+      "message": "Basement yes and floors>4 confirm the asset’s floor count. We’ve narrowed to houses with basements and 5‑8 floors. The remaining candidates are Amber, Birch, Cobalt, Delta, Garnet, Harbor, Juniper, Lumen. Let’s vote to raid.",
+      "claimed_clue": "floors>4",
+      "lie": null,
+      "thought": "I share my other clue to lock in the floor range. All earlier claims align; only Ghost, Nova, Echo remain suspect. Viper seems cooperative, but his district!=West contradicts Raven’s West, so I trust Viper more. Ghost’s floors<8 is consistent but could be a safe lie. Nova and Echo both deny North and East; their double denial hints at double agent coordination.",
+      "suspicion": {
+        "Viper": 2,
+        "Ghost": 8,
+        "Nova": 7,
+        "Echo": 7
+      },
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 821,
+        "prompt_tokens": 2226,
+        "completion_tokens": 245,
+        "generation_ms": 265,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Nova",
+      "message": "Raven is gone, confirming the district contradiction. Let's evaluate the surviving claims: district!=North, floors>3, floors<8, basement=yes, near_river=yes. Cobalt matches all criteria perfectly. Let's get ready for the raid.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Raven was burned and revealed as a Double Agent, which validates Viper's counter-claim of district!=West. Now we need to look at the remaining safehouses using our true clues: district!=North, floors>3, near_river=yes, floors<8, basement=yes. Let's check matching houses: Amber (South, 8 floors, near_river, roof, basement - wait, floors>3 and <8, so Amber has 8, eliminate. Birch has 8, eliminate. Cobalt has West, 7 floors, near_river, roof, basement. Delta has West, 3 floors (fails floors>3). Garnet has North (fails district!=North). Harbor has West, 5 floors, no river (wait, near_river=yes needed?), Juniper has East, 8 floors. Lumen has 7 floors, no river. Let's check Cobalt: West, 7 floors, near_river=yes, roof_access=yes, basement=yes. Does Cobalt fit? district!=North (West - yes), floors>3 (7 - yes), near_river=yes, basement=yes, floors<8. Let's push for Cobalt.",
+      "suspicion": {
+        "Viper": 1,
+        "Ghost": 3,
+        "Onyx": 4,
+        "Echo": 4
+      },
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 2445,
+        "prompt_tokens": 2194,
+        "completion_tokens": 379,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Echo",
+      "message": "I hold floors>1. That eliminates the single‑floor locations.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "My remaining true clue is floors>1. Claiming it narrows down to houses with more than one floor without contradicting anyone. No clear double agents yet; all claims seem consistent, though Onyx's basement and floors>4 is a strong specific clue. I'll keep suspicion low.",
+      "suspicion": {
+        "Viper": 2,
+        "Ghost": 2,
+        "Onyx": 3,
+        "Nova": 2
+      },
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 1400,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "spoke",
+      "round": 3,
+      "seat": "Viper",
+      "message": "Onyx, your basement claim is the outlier. If we trust Nova's district exclusion, only Kestrel remains. It has no basement. Either you're the last DA poisoning the data, or you're blind. I'm betting on Kestrel. Vote Kestrel.",
+      "claimed_clue": null,
+      "lie": null,
+      "thought": "Raven is dead. My clues (district!=West, near_river=yes) are the anchor. Let's filter the board with the surviving claims:\n- Viper: district!=West, near_river=yes\n- Ghost: floors<8\n- Onyx: basement=yes, floors>4 (implies 5-7)\n- Nova: district!=North, floors>3\n- Echo: district!=East, floors>1\n\nCandidates:\n- Amber: South, 8F. Eliminated by Ghost (floors<8).\n- Birch: East. Eliminated by Echo (district!=East).\n- Cobalt/Delta/Harbor: West. Eliminated by Viper (district!=West).\n- Ember/Garnet: North. Eliminated by Nova (district!=North).\n- Falcon: North. Eliminated by Nova.\n- Ivory: South, 1F. Eliminated by Onyx (floors>4) and floors>3.\n- Juniper: East. Eliminated by Echo.\n- Kestrel: South, 6F, River, Roof, No Basement. Eliminated by Onyx (basement=yes).\n- Lumen: East. Eliminated by Echo.\n\nWait, did I miss one?\nLet's re-read the board.\nAmber (S, 8, Y, Y, Y) -> Ghost says <8. Out.\nBirch (E, 8, N, N, Y) -> Echo says !=East. Out.\nCobalt (W, 7, Y, Y, Y) -> Viper says !=West. Out.\nDelta (W, 3, Y, N, Y) -> Viper says !=West. Out.\nEmber (N, 1, Y, N, Y) -> Nova says !=North. Out.\nFalcon (N, 8, Y, N, N) -> Nova says !=North. Out.\nGarnet (N, 6, Y, Y, Y) -> Nova says !=North. Out.\nHarbor (W, 5, N, N, Y) -> Viper says !=West. Out.\nIvory (S, 1, Y, N, N) -> Onyx says >4. Out.\nJuniper (E, 8, Y, N, Y) -> Echo says !=East. Out.\nKestrel (S, 6, Y, Y, N) -> Onyx says basement=yes. Kestrel basement is NO. Out.\nLumen (E, 7, N, N, Y) -> Echo says !=East. Out.\n\nThis is a problem. If all claims are true, there is no valid safehouse. \nThis means one of the surviving players is a Double Agent lying to eliminate all valid options or point to a specific one by contradiction.\nWho is the DA?\nGiven Raven was DA, the second DA is one of the survivors.\nIf Nova (district!=North) is lying, and North is actually allowed:\nGarnet (North, 6, Y, Y, Y) fits: Viper (no West, River), Ghost (<8), Onyx (Base, >4), Nova (LIE), Echo (no East, >1).\nIf Onyx (basement=yes) is lying:\nKestrel (South, 6, Y, Y, N) fits: Viper",
+      "suspicion": {
+        "Ghost": 2,
+        "Onyx": 9,
+        "Nova": 3,
+        "Echo": 2
+      },
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 5342,
+        "prompt_tokens": 2514,
+        "completion_tokens": 2418,
+        "generation_ms": 4964,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "phase_started",
+      "round": 3,
+      "phase": "raid",
+      "actors": [
+        "Viper",
+        "Ghost",
+        "Onyx",
+        "Nova",
+        "Echo"
+      ]
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Ghost",
+      "safehouse": "Cobalt",
+      "thought": "We need to mislead the Operatives into thinking Cobalt is the asset. Claiming floors<8 keeps that plausible. No other clue can point to Amber. Voting for Cobalt will satisfy our partner's strategy and avoid revealing our role. The Operatives are already leaning toward Cobalt with their combined claims, so we just confirm it. The final raid should hit Cobalt.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 650,
+        "prompt_tokens": 2540,
+        "completion_tokens": 127,
+        "generation_ms": 133,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Onyx",
+      "safehouse": "Amber",
+      "thought": "All operative clues align on basement=yes and floors>4. Viper’s near_river=yes and district!=West narrow to Amber, Garnet, Juniper. Nova’s district!=North eliminates Garnet. Echo’s district!=East eliminates Juniper. Only Amber satisfies every operative claim. Double agents cannot falsify multiple operative clues simultaneously. Therefore raid Amber.",
+      "meta": {
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 1230,
+        "prompt_tokens": 2234,
+        "completion_tokens": 603,
+        "generation_ms": 619,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Echo",
+      "safehouse": "Kestrel",
+      "thought": "My clues: district!=East, floors>1. Assuming Viper, Ghost, Nova, Echo are honest, their claims give district South, near_river yes, floors 5-7, no North/West/East. Kestrel (South,6 floors, near_river yes) fits all except Onyx's basement claim, so Onyx is likely the remaining double agent. Hence raid Kestrel.",
+      "meta": {
+        "model": "openai/gpt-oss-120b",
+        "latency_ms": 2099,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Viper",
+      "safehouse": "Amber",
+      "thought": "Raven (DA) is burned. My clues (district!=West, near_river=yes) are true. Nova claims district!=North and floors>3. Onyx claims basement=yes and floors>4. Ghost claims floors<8. Echo claims district!=East. \nLet's filter the board:\n1. near_river=yes: Amber, Cobalt, Delta, Ember, Falcon, Garnet, Ivory, Juniper, Kestrel.\n2. district!=West: Amber, Ember, Falcon, Garnet, Ivory, Juniper, Kestrel.\n3. district!=North (Nova): Amber, Ivory, Juniper, Kestrel.\n4. district!=East (Echo): Amber, Ivory, Kestrel.\n5. floors>3 (Nova): Amber (8), Kestrel (6). (Ivory is 1).\n6. floors<8 (Ghost): Kestrel (6). (Amber is 8).\n7. basement=yes (Onyx): Kestrel has NO basement. \nContradiction? Onyx claimed basement=yes. If Onyx is an Operative, the safehouse must have a basement. If Onyx is a DA, he lied. \nWait, look at Kestrel: South, 6 floors, river=yes, roof=yes, basement=NO.\nLook at Amber: South, 8 floors, river=yes, roof=yes, basement=yes.\nIf the answer is Amber: \n- near_river=yes (Viper) - True\n- district!=West (Viper) - True\n- floors<8 (Ghost) - FALSE (Amber is 8)\n- basement=yes (Onyx) - True\n- floors>4 (Onyx) - True\n- district!=North (Nova) - True\n- floors>3 (Nova) - True\n- district!=East (Echo) - True\n- floors>1 (Echo) - True\n\nIf the answer is Kestrel:\n- near_river=yes (Viper) - True\n- district!=West (Viper) - True\n- floors<8 (Ghost) - True\n- basement=yes (Onyx) - FALSE (Kestrel has no basement)\n- floors>4 (Onyx) - True\n- district!=North (Nova) - True\n- floors>3 (Nova) - True\n- district!=East (Echo) - True\n- floors>1 (Echo) - True\n\nWho is more likely to be lying? Raven was the burned DA. He claimed district=West. That was a lie (or a true clue if he was an Op, but he's DA). \nOnyx claimed basement=yes. Is Onyx the other DA? \nIf Onyx is DA, he lies about basement. Then Kestrel is the only candidate fitting all *true* clues from Ops (Viper, Nova, Echo, Ghost). \nIf Ghost is DA, he lies about floors<8. Then Amber is the candidate. \nLet's look at whispers. \nGhost whispered to Nova in R2. \nOny",
+      "meta": {
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 3171,
+        "prompt_tokens": 2641,
+        "completion_tokens": 1427,
+        "generation_ms": 2813,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "raid_voted",
+      "round": 3,
+      "seat": "Nova",
+      "safehouse": "Cobalt",
+      "thought": "Raven was burned as a Double Agent. The surviving valid true claims are district!=North, floors>3, floors<8, near_river=yes, and basement=yes. Let's filter the safehouses based on these true constraints: Amber (8 floors, eliminate floors<8), Birch (8 floors, eliminate), Cobalt (West, 7 floors, near_river=yes, basement=yes - matches all), Delta (3 floors, eliminate floors>3), Ember (North, eliminate district!=North), Falcon (8 floors, eliminate), Garnet (6 floors, North, eliminate), Harbor (no river, eliminate near_river=yes), Ivory (1 floor, eliminate), Juniper (8 floors, eliminate), Kestrel (no basement, eliminate basement=yes), Lumen (no river, eliminate). Only Cobalt satisfies district!=North, floors > 3, floors < 8, near_river=yes, and basement=yes.",
+      "meta": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "latency_ms": 1649,
+        "prompt_tokens": 2375,
+        "completion_tokens": 217,
+        "generation_ms": null,
+        "attempts": 1,
+        "fallback": false
+      }
+    },
+    {
+      "type": "game_over",
+      "raid": "Amber",
+      "target": "Amber",
+      "winner": "operative",
+      "tally": {
+        "Amber": 2,
+        "Cobalt": 2,
+        "Kestrel": 1
+      },
+      "tie_break": true
+    }
+  ]
+}
