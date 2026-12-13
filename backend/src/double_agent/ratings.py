@@ -92,7 +92,8 @@ class _Tally:
     calls: int = 0
     rejected: int = 0
     tokens: int = 0
-    speed: list[tuple[float, int]] = field(default_factory=list)  # (tokens/s, weight)
+    # (tokens/s, weight, source); provider-timed samples win over wall-clock ones
+    speed: list[tuple[float, int, str]] = field(default_factory=list)
 
 
 def _rating(ratings: dict[tuple[str, Role], Any], model: str, role: Role) -> Any:
@@ -193,7 +194,9 @@ def build_leaderboard(logs: Iterable[GameLog]) -> Leaderboard:
             tally.rejected += row.rejected
             tally.tokens += row.prompt_tokens + row.completion_tokens
             if row.tokens_per_second:
-                tally.speed.append((row.tokens_per_second, row.completion_tokens))
+                tally.speed.append(
+                    (row.tokens_per_second, row.completion_tokens, row.speed_source or "latency")
+                )
             if role is Role.OPERATIVE:
                 tally.op_seats += 1
                 tally.op_wins += operatives_won
@@ -221,7 +224,9 @@ def build_leaderboard(logs: Iterable[GameLog]) -> Leaderboard:
     for model, t in tallies.items():
         detective = _rate(_rating(ratings, model, Role.OPERATIVE))
         liar = _rate(_rating(ratings, model, Role.DOUBLE_AGENT))
-        weight = sum(w for _, w in t.speed)
+        timed = [(s, w) for s, w, source in t.speed if source == "generation"]
+        samples = timed or [(s, w) for s, w, _ in t.speed]
+        weight = sum(w for _, w in samples)
         models.append(
             ModelStats(
                 model=model,
@@ -252,7 +257,7 @@ def build_leaderboard(logs: Iterable[GameLog]) -> Leaderboard:
                 rule_break_rate=round(t.rejected / t.calls, 3) if t.calls else None,
                 tokens_per_call=round(t.tokens / t.calls, 1) if t.calls else None,
                 tokens_per_second=(
-                    round(sum(s * w for s, w in t.speed) / weight, 1) if weight else None
+                    round(sum(s * w for s, w in samples) / weight, 1) if weight else None
                 ),
             )
         )

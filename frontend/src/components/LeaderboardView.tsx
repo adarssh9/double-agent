@@ -12,6 +12,8 @@ const PROVIDERS: Record<string, { label: string; color: string }> = {
   gemini: { label: "Google Gemini", color: "#60a5fa" },
 };
 
+const MIN_SEATS = 4;
+
 function provider(model: string) {
   return PROVIDERS[model.split("/")[0]] ?? { label: "Groq", color: "#7c8794" };
 }
@@ -89,10 +91,17 @@ function best<T>(items: T[], score: (item: T) => number | null): T | undefined {
 export function LeaderboardView({ board }: { board: Leaderboard }) {
   const models = board.models;
   const opShare = board.games ? board.operative_wins / board.games : 0;
-  const liar = best(models, (m) => (m.double_agent.seats ? m.liar_rating.ordinal : null));
-  const detective = best(models, (m) => (m.operative.seats ? m.detective_rating.ordinal : null));
+  // Awards need a few games in the role, so one lucky game can't win them.
+  const liar = best(models, (m) =>
+    m.double_agent.seats >= MIN_SEATS ? m.liar_rating.ordinal : null,
+  );
+  const detective = best(models, (m) =>
+    m.operative.seats >= MIN_SEATS ? m.detective_rating.ordinal : null,
+  );
   const slippery = best(models, (m) =>
-    m.double_agent.seats >= 2 ? 1 - m.caught / m.double_agent.seats : null,
+    m.double_agent.seats >= MIN_SEATS
+      ? 1 - m.caught / m.double_agent.seats + m.double_agent.seats / 1000 // ties: more games
+      : null,
   );
   const fastest = best(models, (m) => m.tokens_per_second);
 
@@ -169,6 +178,9 @@ export function LeaderboardView({ board }: { board: Leaderboard }) {
           detail={fastest && <>{Math.round(fastest.tokens_per_second ?? 0)} tokens per second.</>}
         />
       </div>
+      <p className="mt-2 text-xs text-muted">
+        Awards need at least {MIN_SEATS} games in the role.
+      </p>
 
       <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-panel/60">
         <table className="w-full min-w-[1000px] text-left text-sm">

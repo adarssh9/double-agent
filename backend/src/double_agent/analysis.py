@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from .engine import GameState, Role, Spoke
@@ -24,6 +26,9 @@ class SeatSummary(BaseModel):
     completion_tokens: int
     avg_latency_ms: int | None
     tokens_per_second: float | None
+    #: "generation": the provider's own timing (excludes network and queueing);
+    #: "latency": wall-clock time per call, for providers that don't report timing.
+    speed_source: Literal["generation", "latency"] | None = None
 
 
 def detective_score(state: GameState, seat: str) -> float | None:
@@ -56,11 +61,12 @@ def summarize(state: GameState) -> list[SeatSummary]:
         timed = [m for m in llm_metas if m.generation_ms and m.completion_tokens]
         gen_tokens = sum(m.completion_tokens or 0 for m in timed)
         gen_ms = sum(m.generation_ms or 0 for m in timed)
-        speed = (
-            round(gen_tokens / (gen_ms / 1000), 1)
-            if gen_ms
-            else (round(completion / (latency / 1000), 1) if latency else None)
-        )
+        speed: float | None = None
+        source: Literal["generation", "latency"] | None = None
+        if gen_ms:
+            speed, source = round(gen_tokens / (gen_ms / 1000), 1), "generation"
+        elif latency:
+            speed, source = round(completion / (latency / 1000), 1), "latency"
         out.append(
             SeatSummary(
                 codename=name,
@@ -77,6 +83,7 @@ def summarize(state: GameState) -> list[SeatSummary]:
                 completion_tokens=completion,
                 avg_latency_ms=round(latency / len(llm_metas)) if llm_metas else None,
                 tokens_per_second=speed,
+                speed_source=source,
             )
         )
     return out
