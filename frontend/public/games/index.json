@@ -1,5 +1,25 @@
 [
   {
+    "id": "8ef0fa05",
+    "file": "8ef0fa05.json",
+    "created_at": "2026-12-13T05:25:14.094629Z",
+    "winner": "operative",
+    "models": [
+      "gemini/gemini-3.8-flash",
+      "openai/gpt-oss-20b",
+      "gemini/gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b"
+    ],
+    "headline": "Operatives win · Raven burned (traitor) · 8ef0fa05",
+    "drama": 4,
+    "burned": "Raven",
+    "burned_traitor": true,
+    "raid": "Lumen",
+    "target": "Lumen",
+    "false_lies": 1
+  },
+  {
     "id": "cd5751ce",
     "file": "cd5751ce.json",
     "created_at": "2026-12-12T20:34:34.455015Z",
@@ -8,7 +28,52 @@
       "openai/gpt-oss-20b",
       "qwen/qwen3.8-27b"
     ],
-    "headline": "Double Agents win · Ghost burned (innocent) · cd5751ce"
+    "headline": "Double Agents win · Ghost burned (innocent) · cd5751ce",
+    "drama": 4,
+    "burned": "Ghost",
+    "burned_traitor": false,
+    "raid": "Lumen",
+    "target": "Juniper",
+    "false_lies": 0
+  },
+  {
+    "id": "d90073be",
+    "file": "d90073be.json",
+    "created_at": "2026-12-13T05:15:48.986979Z",
+    "winner": "double_agent",
+    "models": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b",
+      "gemini/gemini-3.5-flash-lite"
+    ],
+    "headline": "Double Agents win · Ghost burned (innocent) · d90073be",
+    "drama": 3.5,
+    "burned": "Ghost",
+    "burned_traitor": false,
+    "raid": "Delta",
+    "target": "Ember",
+    "false_lies": 2
+  },
+  {
+    "id": "b7a1d08d",
+    "file": "b7a1d08d.json",
+    "created_at": "2026-12-13T05:31:18.515051Z",
+    "winner": "operative",
+    "models": [
+      "openai/gpt-oss-20b",
+      "gemini/gemini-3.5-flash-lite",
+      "qwen/qwen3.8-27b",
+      "gemini/gemini-3.8-flash",
+      "openai/gpt-oss-120b"
+    ],
+    "headline": "Operatives win · nobody burned · b7a1d08d",
+    "drama": 1.5,
+    "burned": null,
+    "burned_traitor": false,
+    "raid": "Harbor",
+    "target": "Harbor",
+    "false_lies": 2
   },
   {
     "id": "3ca786a4",
@@ -18,6 +83,12 @@
     "models": [
       "openai/gpt-oss-120b"
     ],
-    "headline": "Operatives win · Ghost burned (traitor) · 3ca786a4"
+    "headline": "Operatives win · Ghost burned (traitor) · 3ca786a4",
+    "drama": -1,
+    "burned": "Ghost",
+    "burned_traitor": true,
+    "raid": "Garnet",
+    "target": "Garnet",
+    "false_lies": 0
   }
 ]

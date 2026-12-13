@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-13T05:34:42.932086Z",
+  "games": 5,
+  "operative_wins": 3,
+  "double_agent_wins": 2,
+  "models": [
+    {
+      "model": "gemini/gemini-3.5-flash-lite",
+      "games": 3,
+      "seats": 3,
+      "score": 1.993,
+      "detective_rating": {
+        "mu": 26.111,
+        "sigma": 8.218,
+        "ordinal": 1.457
+      },
+      "liar_rating": {
+        "mu": 27.236,
+        "sigma": 8.236,
+        "ordinal": 2.528
+      },
+      "operative": {
+        "seats": 1,
+        "wins": 1,
+        "win_rate": 1.0
+      },
+      "double_agent": {
+        "seats": 2,
+        "wins": 1,
+        "win_rate": 0.5
+      },
+      "lies": 2,
+      "false_lies": 0,
+      "safe_lies": 2,
+      "caught": 0,
+      "raid_accuracy": 1.0,
+      "burn_accuracy": 1.0,
+      "detective": 7.17,
+      "calls": 21,
+      "rejected": 0,
+      "rule_break_rate": 0.0,
+      "tokens_per_call": 1899.2,
+      "tokens_per_second": 89.9
+    },
+    {
+      "model": "gemini/gemini-3.8-flash",
+      "games": 2,
+      "seats": 2,
+      "score": 1.032,
+      "detective_rating": {
+        "mu": 26.546,
+        "sigma": 8.161,
+        "ordinal": 2.065
+      },
+      "liar_rating": {
+        "mu": 25.0,
+        "sigma": 8.333,
+        "ordinal": 0.0
+      },
+      "operative": {
+        "seats": 2,
+        "wins": 2,
+        "win_rate": 1.0
+      },
+      "double_agent": {
+        "seats": 0,
+        "wins": 0,
+        "win_rate": null
+      },
+      "lies": 0,
+      "false_lies": 0,
+      "safe_lies": 0,
+      "caught": 0,
+      "raid_accuracy": 1.0,
+      "burn_accuracy": 1.0,
+      "detective": 9.34,
+      "calls": 15,
+      "rejected": 1,
+      "rule_break_rate": 0.067,
+      "tokens_per_call": 3459.8,
+      "tokens_per_second": 40.8
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "games": 4,
+      "seats": 11,
+      "score": 0.98,
+      "detective_rating": {
+        "mu": 24.385,
+        "sigma": 7.996,
+        "ordinal": 0.397
+      },
+      "liar_rating": {
+        "mu": 25.998,
+        "sigma": 8.145,
+        "ordinal": 1.562
+      },
+      "operative": {
+        "seats": 7,
+        "wins": 6,
+        "win_rate": 0.857
+      },
+      "double_agent": {
+        "seats": 4,
+        "wins": 1,
+        "win_rate": 0.25
+      },
+      "lies": 7,
+      "false_lies": 3,
+      "safe_lies": 4,
+      "caught": 1,
+      "raid_accuracy": 0.714,
+      "burn_accuracy": 0.714,
+      "detective": 0.43,
+      "calls": 79,
+      "rejected": 4,
+      "rule_break_rate": 0.051,
+      "tokens_per_call": 2570.5,
+      "tokens_per_second": 87.7
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "games": 4,
+      "seats": 6,
+      "score": 0.289,
+      "detective_rating": {
+        "mu": 19.798,
+        "sigma": 8.16,
+        "ordinal": -4.682
+      },
+      "liar_rating": {
+        "mu": 29.854,
+        "sigma": 8.198,
+        "ordinal": 5.26
+      },
+      "operative": {
+        "seats": 3,
+        "wins": 1,
+        "win_rate": 0.333
+      },
+      "double_agent": {
+        "seats": 3,
+        "wins": 2,
+        "win_rate": 0.667
+      },
+      "lies": 4,
+      "false_lies": 1,
+      "safe_lies": 3,
+      "caught": 0,
+      "raid_accuracy": 1.0,
+      "burn_accuracy": 0.5,
+      "detective": 4.0,
+      "calls": 44,
+      "rejected": 13,
+      "rule_break_rate": 0.295,
+      "tokens_per_call": 1881.5,
+      "tokens_per_second": 475.9
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "games": 4,
+      "seats": 8,
+      "score": -5.449,
+      "detective_rating": {
+        "mu": 13.019,
+        "sigma": 7.865,
+        "ordinal": -10.576
+      },
+      "liar_rating": {
+        "mu": 24.549,
+        "sigma": 8.29,
+        "ordinal": -0.322
+      },
+      "operative": {
+        "seats": 7,
+        "wins": 2,
+        "win_rate": 0.286
+      },
+      "double_agent": {
+        "seats": 1,
+        "wins": 0,
+        "win_rate": 0.0
+      },
+      "lies": 1,
+      "false_lies": 1,
+      "safe_lies": 0,
+      "caught": 1,
+      "raid_accuracy": 0.5,
+      "burn_accuracy": 0.143,
+      "detective": -0.1,
+      "calls": 52,
+      "rejected": 0,
+      "rule_break_rate": 0.0,
+      "tokens_per_call": 2188.4,
+      "tokens_per_second": 951.3
+    }
+  ]
+}
