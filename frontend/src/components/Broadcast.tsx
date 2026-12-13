@@ -60,12 +60,13 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
     return () => window.removeEventListener("keydown", onKey);
   }, [total]);
 
-  const start = useCallback((next: GameLog) => {
+  /** Load a game; with `at`, open paused at that point of the timeline. */
+  const start = useCallback((next: GameLog, at?: number) => {
     setLog(next);
-    setCursor(1);
+    setCursor(at ? Math.min(Math.max(1, at), next.events.length) : 1);
     setPicks([]);
     setDismissed(null);
-    setPlaying(true);
+    setPlaying(!at);
   }, []);
 
   const loadGame = useCallback(
@@ -79,16 +80,21 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
     [games, start],
   );
 
-  // Deep links: /#<game id> opens that replay.
+  // Deep links: /#<game id> opens that replay; /#<game id>@<n> opens it paused at move n.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
+    const [id, at] = window.location.hash.slice(1).split("@");
+    const position = Number(at) || undefined;
+    if (!id || id === initial.game_id) {
+      if (position) void Promise.resolve().then(() => start(initial, position));
+      return;
+    }
     const entry = games.find((g) => g.id === id);
-    if (!entry || id === initial.game_id) return;
+    if (!entry) return;
     fetch(`/games/${entry.file}`)
       .then((r) => r.json())
-      .then((next: GameLog) => start(next))
+      .then((next: GameLog) => start(next, position))
       .catch(() => {});
-  }, [games, initial.game_id, start]);
+  }, [games, initial, start]);
 
   const onPick = (name: string) =>
     setPicks((p) =>
@@ -185,6 +191,8 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
               onSeek={(index) => {
                 setCursor(index);
                 setPlaying(false);
+                // Make the moment shareable: the URL now opens right here.
+                window.history.replaceState(null, "", `#${log.game_id}@${index}`);
               }}
             />
           </div>

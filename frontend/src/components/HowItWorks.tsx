@@ -18,7 +18,9 @@ const UNDER_THE_HOOD = [
   ["Information firewall", "Each model sees only a per-player view built by the engine. Property-based tests play thousands of random games and prove no secret ever leaks into a prompt."],
   ["Event-sourced engine", "Models only propose moves. A deterministic engine validates them and appends events; the state, this replay and the analytics all come from folding that log."],
   ["Constrained decoding", "Every move is generated against a strict JSON schema built from the current view, so a model cannot name a player who isn't there or a clue that doesn't exist."],
-  ["LangGraph match loop", "Talk turns run in sequence; whispers and votes fan out in parallel with Send. Groq serves gpt-oss and Qwen at hundreds of tokens per second."],
+  ["LangGraph match loop", "Talk turns run in sequence; whispers and votes fan out in parallel with Send. An interrupted game resumes from its event log and ends identically."],
+  ["Multi-provider", "gpt-oss and Qwen on Groq, Gemini on Google. Groq calls rotate across API keys and fail over instantly when one hits a rate limit."],
+  ["Ratings", "OpenSkill ratings per model and per role (liar and detective), from tournaments that rotate models through the seats."],
 ];
 
 export function HowItWorks() {
@@ -70,18 +72,21 @@ export function HowItWorks() {
         </div>
 
         <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-panel/60 p-5 font-mono text-xs leading-relaxed text-zinc-400">
-          <pre>{`  Groq models ──► GroqPlayer ──(strict JSON schema)──► proposed move
-                                                          │
-  PlayerView ◄── observe(state, seat) ◄── GameState ◄── replay(events)
-       │                                     ▲
-       └──► prompt                           │ validated event
-                                             │
-  LangGraph: advance ─► talk (one at a time) ┤
-                     └► act × N (parallel)  ─┘──► event log ──► this replay`}</pre>
+          <pre>{`  Groq key pool ─┐
+                 ├─► LLMPlayer ──(JSON schema from the seat's view)──► proposed move
+  Gemini ────────┘        ▲                                               │
+                          │ prompt                                        ▼
+  PlayerView ◄── observe(state, seat) ◄── GameState ◄── replay(events) ◄── engine validates
+                                                                          │
+  LangGraph: advance ─► talk (one at a time) ─┐                            ▼
+                     └► act × N (parallel)  ───┴──────────────────► event log ──► replays, ratings`}</pre>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-zinc-400">
-          <span>Python · uv · LangGraph · Pydantic · Groq · LangSmith · Next.js · Tailwind · Motion</span>
+          <span>
+            Python · uv · LangGraph · Pydantic · Groq · Gemini · OpenSkill · LangSmith · Next.js ·
+            Tailwind · Motion
+          </span>
           {REPO_URL && (
             <a
               href={REPO_URL}
