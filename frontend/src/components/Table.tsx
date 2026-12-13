@@ -158,7 +158,7 @@ export function Table({
             <div className="mt-1 text-xs font-semibold md:text-sm" style={{ color }}>
               {name}
             </div>
-            <div className="hidden font-mono text-[9px] text-muted sm:block md:text-[10px]">
+            <div className="max-w-full font-mono text-[9px] leading-tight text-muted sm:leading-normal md:text-[10px]">
               {shortModel(seat.model)}
             </div>
             <AnimatePresence>
