@@ -264,7 +264,7 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
                 type="button"
                 data-sound-toggle
                 onClick={() => void sound.toggle()}
-                className="relative z-20 mx-auto mt-2 flex w-fit items-center gap-2 rounded-full border border-line bg-panel-2/90 px-4 py-1.5 text-xs whitespace-nowrap text-zinc-200 shadow-lg backdrop-blur transition hover:border-zinc-500 hover:text-white sm:absolute sm:top-9 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2"
+                className="relative z-20 mx-auto mt-2 flex w-fit items-center gap-2 rounded-full border border-line bg-panel-2/90 px-4 py-1.5 text-xs whitespace-nowrap text-zinc-200 shadow-lg backdrop-blur transition hover:border-zinc-500 hover:text-white xl:absolute xl:top-9 xl:left-1/2 xl:mt-0 xl:-translate-x-1/2"
               >
                 <SpeakerIcon on={false} />
                 Turn on sound for the full broadcast
