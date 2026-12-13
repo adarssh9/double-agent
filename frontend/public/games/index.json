@@ -153,6 +153,25 @@
     "false_lies": 2
   },
   {
+    "id": "802b7ef2",
+    "file": "802b7ef2.json",
+    "created_at": "2026-12-13T13:23:07.816922Z",
+    "winner": "double_agent",
+    "models": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "gemini/gemini-3.5-flash-lite"
+    ],
+    "headline": "Double Agents win · Viper burned (innocent) · 802b7ef2",
+    "drama": 6,
+    "burned": "Viper",
+    "burned_traitor": false,
+    "raid": "Delta",
+    "target": "Ember",
+    "false_lies": 1
+  },
+  {
     "id": "6f17f91c",
     "file": "6f17f91c.json",
     "created_at": "2026-12-13T05:41:18.860352Z",
