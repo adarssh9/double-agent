@@ -66,6 +66,8 @@ async function main() {
   for (const log of chosen) {
     const file = `${log.game_id}.json`;
     await writeFile(path.join(target, file), JSON.stringify(log));
+    const burn = log.events.find((e) => e.type === "burn_resolved");
+    const over = log.events.find((e) => e.type === "game_over");
     index.push({
       id: log.game_id,
       file,
@@ -74,6 +76,11 @@ async function main() {
       models: [...new Set(log.seats.map((seat) => seat.model))],
       headline: headline(log),
       drama: drama(log),
+      burned: burn?.burned ?? null,
+      burned_traitor: burn?.role === "double_agent",
+      raid: over?.raid ?? null,
+      target: over?.target ?? null,
+      false_lies: log.events.filter((e) => e.type === "spoke" && e.lie === "false").length,
     });
   }
   await writeFile(path.join(target, "index.json"), JSON.stringify(index, null, 2));

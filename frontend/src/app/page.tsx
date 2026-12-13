@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Broadcast } from "@/components/Broadcast";
+import { GameGallery } from "@/components/GameGallery";
 import { HowItWorks } from "@/components/HowItWorks";
 import type { GameIndexEntry, GameLog } from "@/lib/types";
 
@@ -37,6 +38,7 @@ export default async function Home() {
   return (
     <>
       <Broadcast games={data.index} initial={data.first} />
+      <GameGallery games={data.index} />
       <HowItWorks />
     </>
   );

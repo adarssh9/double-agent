@@ -198,4 +198,9 @@ export interface GameIndexEntry {
   models: string[];
   headline: string;
   drama?: number;
+  burned?: string | null;
+  burned_traitor?: boolean;
+  raid?: string | null;
+  target?: string | null;
+  false_lies?: number;
 }

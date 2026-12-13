@@ -81,19 +81,32 @@ export function Broadcast({ games, initial }: { games: GameIndexEntry[]; initial
   );
 
   // Deep links: /#<game id> opens that replay; /#<game id>@<n> opens it paused at move n.
+  // Also follows hash changes, e.g. a click in the game gallery below.
   useEffect(() => {
-    const [id, at] = window.location.hash.slice(1).split("@");
-    const position = Number(at) || undefined;
-    if (!id || id === initial.game_id) {
-      if (position) void Promise.resolve().then(() => start(initial, position));
-      return;
-    }
-    const entry = games.find((g) => g.id === id);
-    if (!entry) return;
-    fetch(`/games/${entry.file}`)
-      .then((r) => r.json())
-      .then((next: GameLog) => start(next, position))
-      .catch(() => {});
+    const open = (fromLink: boolean) => {
+      const [id, at] = window.location.hash.slice(1).split("@");
+      const position = Number(at) || undefined;
+      const entry = games.find((g) => g.id === id);
+      if (!entry) {
+        if (position && (!id || id === initial.game_id)) {
+          void Promise.resolve().then(() => start(initial, position));
+        }
+        return;
+      }
+      if (fromLink) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (entry.id === initial.game_id) {
+        void Promise.resolve().then(() => start(initial, position));
+        return;
+      }
+      fetch(`/games/${entry.file}`)
+        .then((r) => r.json())
+        .then((next: GameLog) => start(next, position))
+        .catch(() => {});
+    };
+    open(false);
+    const onHash = () => open(true);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, [games, initial, start]);
 
   const onPick = (name: string) =>
