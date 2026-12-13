@@ -58,12 +58,14 @@ class GeminiBackend:
         *,
         temperature: float = 0.8,
         max_output_tokens: int = 4096,
+        timeout_s: float = 120.0,
     ) -> None:
         self.model = model if model.startswith(PREFIX) else PREFIX + model
         self.api_model = self.model.removeprefix(PREFIX)
         self.client = client
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
+        self.timeout_s = timeout_s
 
     async def complete(self, messages: list[dict[str, str]], schema: dict[str, Any]) -> Completion:
         system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
@@ -79,13 +81,20 @@ class GeminiBackend:
         for _ in range(8):
             started = time.perf_counter()
             try:
-                response = await self._generate(
-                    contents=user,
-                    generation_config=config,
-                    langsmith_extra={
-                        "metadata": {"ls_provider": "google", "ls_model_name": self.api_model}
-                    },
+                # A hung connection must not freeze the game: give up on the call and retry.
+                response = await asyncio.wait_for(
+                    self._generate(
+                        contents=user,
+                        generation_config=config,
+                        langsmith_extra={
+                            "metadata": {"ls_provider": "google", "ls_model_name": self.api_model}
+                        },
+                    ),
+                    timeout=self.timeout_s,
                 )
+            except TimeoutError:
+                delay = min(delay * 2, 60)
+                continue
             except errors.ClientError as exc:
                 text = str(exc)
                 if exc.code == 429:

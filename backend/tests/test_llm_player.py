@@ -78,6 +78,22 @@ def test_gemini_backend_plays_a_move() -> None:
     assert "DOUBLE AGENT" in call["config"].system_instruction
 
 
+def test_gemini_call_that_hangs_is_abandoned_and_retried() -> None:
+    class Hangs(FakeGemini):
+        async def generate_content(self, **kwargs):
+            if not self.calls:
+                self.calls.append(kwargs)
+                await asyncio.sleep(10)  # never answers in time
+            return await super().generate_content(**kwargs)
+
+    state = started_game()
+    speaker = state.actors[0]
+    backend = GeminiBackend("gemini-3.8-flash", Hangs([GOOD_TALK]), timeout_s=0.05)
+    player = LLMPlayer(speaker, backend, limiter=asyncio.Semaphore(1))
+    action, _ = asyncio.run(player.act(observe(state, speaker)))
+    assert action.public_message == "I hold floors>3."  # type: ignore[union-attr]
+
+
 def test_gemini_daily_cap_stops_the_game_for_resume() -> None:
     state = started_game()
     speaker = state.actors[0]
